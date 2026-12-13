@@ -41,6 +41,8 @@ const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in windo
 const DISMISS_KEY = "harbor.update.dismissed";
 const PENDING_KEY = "harbor.update.pending";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
+// tauri-plugin-updater's TargetsNotFound: the release has no build for this platform (macOS Intel may be skipped).
+const NO_BUILD_FOR_PLATFORM = /fallback platforms .* were found in the response `platforms` object/;
 
 export type UpdateStatus =
   | "idle"
@@ -363,6 +365,10 @@ export async function checkForUpdate(manual = false): Promise<void> {
     });
   } catch (e) {
     if (currentRequest(request, selected)) {
+      if (selected !== "experimental" && NO_BUILD_FOR_PLATFORM.test(String(e))) {
+        set({ status: "uptodate", version: null, notes: null, handoff: null });
+        return;
+      }
       set({
         status: "error",
         error:

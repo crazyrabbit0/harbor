@@ -72,6 +72,8 @@ jobs:
     needs: prepare
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 120
+    # Homebrew stopped building Intel bottles in September 2026, so a release ships without Intel when that build fails.
+    continue-on-error: ${{ matrix.platform.target == 'x86_64-apple-darwin' }}
     strategy:
       fail-fast: false
       matrix:
@@ -126,6 +128,8 @@ jobs:
 
       - name: Install Mac deps
         if: contains(matrix.platform.runner, 'macos')
+        # Without bottles brew compiles mpv's dependency tree, which never fits the job.
+        timeout-minutes: 30
         run: |
           brew install mpv ffmpeg pkg-config
           # Make pkg-config find libmpv and the libav* libraries (ffmpeg/ffprobe are bundled from the same keg)
