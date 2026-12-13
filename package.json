@@ -1,6 +1,6 @@
 {
   "name": "harbor",
-  "version": "0.9.244",
+  "version": "0.9.245",
   "private": true,
   "license": "MIT",
   "type": "module",
