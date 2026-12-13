@@ -385,7 +385,6 @@ Harbor keeps your data on your machine. This fork runs no server of its own.
 - **Watch parties and casting stay yours.** Watch party relays deploy to your own Cloudflare account. Casting runs on your own network.
 - **A built in privacy blocker** at the WebView level, with a live counter.
 - **You choose your sources.** Streams come only from the addons and services you configure. IMDb ratings, parental guides and Cinemeta metadata are fetched from those public services directly.
-- **Leftovers from the original Harbor.** The original project's `harbor.site` servers shut down in October 2026; the domain now shows a sunset page hosted by ElfHosted. Two paths still reach it. Reporting an ad segment from the player (off by default) sends the title, the torrent hash or release name and the ad times there. A Harbor account session carried over from the original Harbor keeps refreshing its token and checking notifications there. Builds before 0.9.212 also sent the IMDb ID of each title you viewed to `harbor.site`; builds before 0.9.222 defaulted subtitle autosync to `sync.harbor.site`.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 

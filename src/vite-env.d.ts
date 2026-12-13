@@ -8,7 +8,6 @@ declare const __BUILD_DATE__: string;
 interface ImportMetaEnv {
   readonly VITE_HARBOR_API_BASE?: string;
   readonly VITE_HARBOR_DATA_BASE?: string;
-  readonly VITE_HARBOR_BUGS_BASE?: string;
   readonly VITE_TRAKT_CLIENT_ID?: string;
   readonly VITE_TRAKT_CLIENT_SECRET?: string;
   readonly VITE_MAL_CLIENT_ID?: string;

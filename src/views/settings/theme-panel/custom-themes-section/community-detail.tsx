@@ -5,7 +5,6 @@ import { Check, Download, Loader2, Share2, Star, X } from "../../icons";
 import { useT } from "@/lib/i18n";
 import { downloadTheme, rateTheme, type StoreTheme } from "@/lib/theme-store";
 import { subscribeOpenProfile } from "@/lib/social/open-profile";
-import { ThemeAuthorButton } from "./theme-author-button";
 
 export function CommunityDetail({ theme, onClose }: { theme: StoreTheme; onClose: () => void }) {
   const tr = useT();
@@ -50,10 +49,6 @@ export function CommunityDetail({ theme, onClose }: { theme: StoreTheme; onClose
 
   const shownRating = myRating || Math.round(t.ratingAvg);
   const authorName = t.author || tr("Anonymous");
-  const authorMarker = "\uFFFC";
-  const [authorPrefix, authorSuffix = ""] = tr("by {author}", {
-    author: authorMarker,
-  }).split(authorMarker);
 
   return createPortal(
     <div
@@ -87,16 +82,7 @@ export function CommunityDetail({ theme, onClose }: { theme: StoreTheme; onClose
                 {t.name}
               </h2>
               <p className="max-w-[66ch] text-[15.5px] leading-[22px] text-ink-subtle">
-                {t.authorHandle ? (
-                  <>
-                    {authorPrefix}
-                    <ThemeAuthorButton handle={t.authorHandle} name={authorName} />
-                    {authorSuffix}
-                  </>
-                ) : (
-                  tr("by {author}", { author: authorName })
-                )}{" "}
-                ·{" "}
+                {tr("by {author}", { author: authorName })} ·{" "}
                 {t.downloads === 1
                   ? tr("1 download")
                   : tr("{count} downloads", { count: t.downloads })}{" "}

@@ -1,4 +1,5 @@
 import { safeFetch } from "@/lib/safe-fetch";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import type { MusicAlbumRef, MusicArtistRef, MusicTrack } from "./types";
 
 declare const __APP_VERSION__: string;
@@ -154,7 +155,7 @@ async function json(url: string, signal: AbortSignal): Promise<Obj> {
         signal: controller.signal,
         headers: {
           Accept: "application/json",
-          ...(musicBrainz ? { "User-Agent": "Harbor/0.9 (https://harbor.site)" } : {}),
+          ...(musicBrainz ? { "User-Agent": `Harbor/0.9 (${HARBOR_REPO_URL})` } : {}),
         },
       });
       if (!response.ok) {

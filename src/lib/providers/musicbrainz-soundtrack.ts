@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { lruSet } from "@/lib/cache";
 import { safeFetch } from "@/lib/safe-fetch";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import {
   rankSoundtrackCandidates,
   readReleaseGroup,
@@ -11,7 +12,7 @@ import {
 export type { FilmSoundtrack } from "./musicbrainz-soundtrack-pick";
 
 const WS = "https://musicbrainz.org/ws/2";
-const AGENT = "Harbor/0.9 (https://harbor.site)";
+const AGENT = `Harbor/0.9 (${HARBOR_REPO_URL})`;
 const TIMEOUT_MS = 8000;
 const MAX_BYTES = 256 * 1024;
 const CACHE_MAX = 120;

@@ -2,7 +2,6 @@ import { Download, Star } from "../../../../icons";
 import { useT } from "@/lib/i18n";
 import { downloadTheme, type StoreTheme } from "@/lib/theme-store";
 import { getBundle, installBundle, type StoreBundle } from "@/lib/bundle-store";
-import { UserHoverCard } from "@/views/profile/user-hover-card";
 import { ROW_TITLE } from "../../../../shared";
 import { fmtCount } from "../format";
 import { Fit } from "./fit";
@@ -85,15 +84,7 @@ function ThemeMarketCard({
       <div className="flex min-w-0 flex-col gap-0.5 px-3.5 pb-3 pt-2.5">
         <span className={`truncate ${ROW_TITLE}`}>{theme.name}</span>
         <span className="flex items-center gap-1.5 truncate text-[15.5px] leading-[22px] text-ink-subtle">
-          {theme.authorHandle ? (
-            <UserHoverCard handle={theme.authorHandle}>
-              <span className="truncate text-ink-muted transition-colors hover:text-ink">
-                {theme.author || t("Anonymous")}
-              </span>
-            </UserHoverCard>
-          ) : (
-            <span className="truncate text-ink-muted">{theme.author || t("Anonymous")}</span>
-          )}
+          <span className="truncate text-ink-muted">{theme.author || t("Anonymous")}</span>
           {theme.downloads > 0 && (
             <>
               <span className="text-ink-subtle/60">·</span>

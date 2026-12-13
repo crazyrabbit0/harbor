@@ -1,5 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { GameRequestPool } from "./request-pool";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 
 import type { ModPackage, ModWorkspace, ModPlan } from "@/lib/generated/games-minecraft-ipc";
 import type { ModrinthReply } from "@/lib/generated/games-modrinth-ipc";
@@ -94,7 +95,7 @@ export async function modRequest(params: Params, signal: AbortSignal): Promise<u
     else {
       const response = await fetch(url, {
         signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
-        headers: { "User-Agent": "Harbor-Games/0.9 (https://harbor.site)" },
+        headers: { "User-Agent": `Harbor-Games/0.9 (${HARBOR_REPO_URL})` },
       });
       if (!response.ok) throw Error(response.status === 429 ? "mods_rate_limit" : "mods_network");
       const reader = response.body?.getReader();

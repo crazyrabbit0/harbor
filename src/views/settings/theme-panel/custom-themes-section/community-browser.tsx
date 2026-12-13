@@ -4,7 +4,6 @@ import { Search } from "@/components/icons/search-icon";
 import { browseThemes, downloadTheme, rateTheme, type StoreTheme } from "@/lib/theme-store";
 import { useT } from "@/lib/i18n";
 import { CommunityDetail } from "./community-detail";
-import { ThemeAuthorButton } from "./theme-author-button";
 import { ThemeUploadFlow } from "./theme-upload-flow";
 
 const SORTS = [
@@ -231,12 +230,8 @@ function CommunityCard({ theme, onOpen }: { theme: StoreTheme; onOpen: () => voi
       <div className="pointer-events-none relative z-10 flex min-w-0 flex-col px-4 py-3">
         <span className="text-[16.5px] font-semibold leading-[24px] text-ink">{t.name}</span>
         <span className="text-[15.5px] leading-[22px] text-ink-subtle">
-          {t.authorHandle ? (
-            <ThemeAuthorButton handle={t.authorHandle} name={t.author || tr("Anonymous")} />
-          ) : (
-            t.author || tr("Anonymous")
-          )}{" "}
-          · {t.downloads === 1 ? tr("1 download") : tr("{count} downloads", { count: t.downloads })}
+          {t.author || tr("Anonymous")} ·{" "}
+          {t.downloads === 1 ? tr("1 download") : tr("{count} downloads", { count: t.downloads })}
         </span>
       </div>
     </div>

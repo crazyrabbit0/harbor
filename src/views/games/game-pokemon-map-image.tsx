@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { safeFetchBytes } from "@/lib/safe-fetch";
 import { APP_VERSION } from "@/lib/build-info";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 
 /** Use the bounded native image transport; Archives can reject renderer hotlinks. */
 export function PokemonMapImage({ src, alt = "" }: { src: string; alt?: string }) {
@@ -30,7 +31,7 @@ export function PokemonMapImage({ src, alt = "" }: { src: string; alt?: string }
       if (!src.startsWith("https://archives.bulbagarden.net/media/")) return;
       const headers = new Headers({ Accept: "image/png,image/jpeg,image/gif,image/webp" });
       if ("__TAURI_INTERNALS__" in window)
-        headers.set("User-Agent", `Harbor/${APP_VERSION} (+https://harbor.site)`);
+        headers.set("User-Agent", `Harbor/${APP_VERSION} (+${HARBOR_REPO_URL})`);
       const response = await safeFetchBytes(
         src,
         { signal: controller.signal, headers, credentials: "omit" },

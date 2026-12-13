@@ -88,7 +88,6 @@ import { ThemeBackdrop } from "@/components/theme-backdrop";
 import { TopRankModal } from "@/components/top-rank-modal";
 import { AuthProvider } from "@/lib/auth";
 import { ProfilesProvider, useProfiles } from "@/lib/profiles";
-import { currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
 import { RemindersRunner } from "@/lib/reminders-runner";
@@ -137,11 +136,10 @@ import {
   shouldHandleGlobalKeyboardEvent,
 } from "@/lib/hotkeys";
 import { ViewProvider, useView, type Frame, type MetaFilter, type View } from "@/lib/view";
-import { requestOpenProfile, requestEditProfile } from "@/lib/social/open-profile";
+import { requestOpenProfile } from "@/lib/social/open-profile";
 import { openNotificationCenter } from "@/lib/social/notification-open";
 import { anchorFromElement, openAccountMenu } from "@/lib/social/account-menu-open";
 import { getUnreadCount, subscribeUnread } from "@/lib/social/unread-bridge";
-import { fetchMe } from "@/lib/account/identity";
 import { ThemeChromeBridge as ThemeChromeBridgeImpl } from "@/components/theme-chrome-bridge";
 import type { MetaType } from "@/lib/cinemeta";
 import { useDiscordPresence } from "@/lib/discord/use-discord-presence";
@@ -853,7 +851,6 @@ function Shell({ onReady }: { onReady?: () => void }) {
     groupId,
     listHandle,
     listId,
-    openList,
     collectionId,
     addonCollectionMeta,
     filter,
@@ -1296,12 +1293,6 @@ function Shell({ onReady }: { onReady?: () => void }) {
 
   useEffect(() => {
     const w = window as unknown as { harbor?: Record<string, unknown> };
-    const tryViewMyProfile = () => {
-      const handle = currentAuthor()?.handle?.trim();
-      if (!handle) return false;
-      requestOpenProfile(handle);
-      return true;
-    };
     w.harbor = {
       ...w.harbor,
       navigate: (v: string) => setView(v as View),
@@ -1318,12 +1309,9 @@ function Shell({ onReady }: { onReady?: () => void }) {
         });
         if (offer) enterBigPicture();
       },
-      tryViewMyProfile,
-      viewMyProfile: async () => {
-        if (tryViewMyProfile()) return;
-        await fetchMe().catch(() => {});
-        tryViewMyProfile();
-      },
+      // Themes may call these; profiles need the original Harbor's server, so they report none.
+      tryViewMyProfile: () => false,
+      viewMyProfile: async () => false,
       unreadCount: () => getUnreadCount(),
       onUnread: (cb: (count: number) => void) =>
         typeof cb === "function" ? subscribeUnread(cb) : () => {},
@@ -1351,10 +1339,8 @@ function Shell({ onReady }: { onReady?: () => void }) {
         startDeepLinkBridge,
         onDeepLinkInstall,
         onDeepLinkOpen,
-        onDeepLinkOpenList,
         onDeepLinkOpenMusic,
         onOpenLocalFile,
-        onOpenProfileEdit,
         isProfileEditUrl,
       }) => {
         void startDeepLinkBridge().then((stopBridge) => {
@@ -1383,9 +1369,6 @@ function Shell({ onReady }: { onReady?: () => void }) {
               hint ? { episodeHint: hint } : undefined,
             );
           });
-          const stopOpenList = onDeepLinkOpenList(({ handle, listId }) => {
-            openList(handle, listId);
-          });
           const stopOpenMusic = onDeepLinkOpenMusic((link) => {
             setView("music");
             void Promise.all([
@@ -1395,10 +1378,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
               requestMusicSearch(musicDeepLinkQuery(link)),
             );
           });
-          const stopEdit = onOpenProfileEdit(() => {
-            const handle = currentAuthor()?.handle;
-            if (handle) requestEditProfile(handle);
-          });
+
           const stopFile = onOpenLocalFile((path) => {
             const name = (path.replace(/\\/g, "/").split("/").pop() || "Video").replace(
               /\.[^.]+$/,
@@ -1415,9 +1395,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
             stopBridge();
             stopListener();
             stopOpen();
-            stopOpenList();
             stopOpenMusic();
-            stopEdit();
             stopFile();
           };
         });
@@ -1426,7 +1404,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
     return () => {
       dispose?.();
     };
-  }, [setView, openMeta, openPlayer, openList, openPerson, openManga, openEBook]);
+  }, [setView, openMeta, openPlayer, openPerson, openManga, openEBook]);
 
   useEffect(() => {
     if (topKind === "anime" && settings.hideContent.anime) setView("home");

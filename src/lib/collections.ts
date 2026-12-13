@@ -2,7 +2,6 @@ import { separateProfileKey } from "@/lib/profile-roster";
 import { useEffect, useMemo, useState } from "react";
 import { setItemWithRecovery, freeStorageSpace } from "@/lib/storage-recovery";
 import { randomUuid } from "@/lib/uuid";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
 import {
   collectionImageRefs,
   isCollectionImageRef,
@@ -12,12 +11,10 @@ import {
   subscribeCollectionImages,
 } from "@/lib/collection-images";
 
-// Server image URLs are root-relative (/themes/api/images/...); make them absolute so they
-// resolve against harbor.site in Tauri instead of the app origin. data:/blob:/http stay as-is.
+// A root-relative path is an upload to the original Harbor's server, which is gone, so it reads as no image.
 export function absCollectionImage(u: string | undefined): string | undefined {
   if (typeof u !== "string" || !u) return undefined;
-  if (/^(https?:|data:|blob:)/.test(u)) return u;
-  return u.startsWith("/") ? `${HARBOR_API_BASE}${u}` : u;
+  return u.startsWith("/") ? undefined : u;
 }
 
 const KEY = "harbor.collections.v1";

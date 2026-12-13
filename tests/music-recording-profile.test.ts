@@ -16,6 +16,7 @@ function client(fetcher: typeof fetch): ProfileModule {
   const module = { exports: {} };
   new Function("require", "module", "exports", output)(
     (name: string) => {
+      if (name === "@/lib/config/endpoints") return { HARBOR_REPO_URL: "https://repo.test" };
       assert.equal(name, "@/lib/safe-fetch");
       return { safeFetch: fetcher };
     },

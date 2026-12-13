@@ -630,8 +630,6 @@ export const DEFAULT: Settings = {
     listRefs: [],
   },
   adSkipEnabled: false,
-  adReportAlwaysShow: false,
-  adReportFirstSeen: false,
   xrayEnabled: false,
   xrayLiveScan: true,
   auddApiKey: "",

@@ -3,6 +3,7 @@ import test from "node:test";
 import "./_localstorage-stub";
 
 const requested: string[] = [];
+const sentHeaders: Headers[] = [];
 const realFetch = globalThis.fetch;
 
 function urlOf(input: unknown): string {
@@ -11,15 +12,21 @@ function urlOf(input: unknown): string {
   return (input as { url?: string }).url ?? String(input);
 }
 
-globalThis.fetch = (async (input: unknown) => {
+globalThis.fetch = (async (input: unknown, init?: RequestInit) => {
   requested.push(urlOf(input));
+  sentHeaders.push(new Headers(init?.headers));
   return new Response("{}", { status: 404 });
 }) as typeof fetch;
+(globalThis as { window?: unknown }).window ??= globalThis;
 
 const adcorpus = await import("@/lib/skip-intro/adcorpus");
 const crowd = await import("@/lib/subtitles/autosync/crowd-db");
 const deepLink = await import("@/lib/music/deep-link");
 const endpoints = await import("@/lib/config/endpoints");
+const relayVersion = await import("@/lib/together/relay-version");
+const simkl = await import("@/lib/simkl/config");
+const episodeSearch = await import("@/lib/ai-episode-search");
+const soundtrack = await import("@/lib/providers/musicbrainz-soundtrack");
 
 const DEAD = /harbor\.site/i;
 const CUES: Array<[number, number]> = Array.from({ length: 12 }, (_, i) => [i * 4, i * 4 + 2]);
@@ -69,4 +76,32 @@ test("music links are direct harbor:// links with no harbor.site host", () => {
 test("endpoints name no sync or relay host on harbor.site", () => {
   const values = Object.values(endpoints).filter((v): v is string => typeof v === "string");
   for (const value of values) assert.equal(/(sync|app)\.harbor\.site/i.test(value), false, value);
+});
+
+test("no endpoint constant points at the harbor.site bug or relay hosts", () => {
+  assert.equal("HARBOR_BUGS_BASE" in endpoints, false);
+  assert.equal("HARBOR_PUBLIC_RELAY" in relayVersion, false);
+  assert.equal(relayVersion.isPublicRelay("wss://pub.harbor.site"), true);
+});
+
+test("the Simkl user agent names the repository, not harbor.site", () => {
+  assert.equal(DEAD.test(simkl.SIMKL_USER_AGENT), false, simkl.SIMKL_USER_AGENT);
+  assert.equal(simkl.SIMKL_USER_AGENT.includes(endpoints.HARBOR_REPO_URL), true);
+});
+
+test("the OpenRouter referer names the repository, not harbor.site", async () => {
+  sentHeaders.length = 0;
+  await assert.rejects(
+    episodeSearch.aiFindEpisodes("key", "", false, "Show", [{ season: 1, episode: 1 }], "pilot"),
+  );
+  const referer = sentHeaders[0]?.get("HTTP-Referer") ?? "";
+  assert.equal(referer, endpoints.HARBOR_REPO_URL);
+});
+
+test("the MusicBrainz user agent names the repository, not harbor.site", async () => {
+  sentHeaders.length = 0;
+  await soundtrack.fetchFilmSoundtrack("tt0111161");
+  const agent = sentHeaders[0]?.get("User-Agent") ?? "";
+  assert.equal(DEAD.test(agent), false, agent);
+  assert.equal(agent.includes(endpoints.HARBOR_REPO_URL), true, agent);
 });

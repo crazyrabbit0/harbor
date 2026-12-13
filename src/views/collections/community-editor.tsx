@@ -32,7 +32,6 @@ import {
   addCollectionTag,
   clearCollectionItems,
   normalizeTag,
-  readCollections,
   removeCollectionTag,
   removeFromCollection,
   renameCollection,
@@ -46,16 +45,7 @@ import {
   useCollection,
   type CollectionItemType,
 } from "@/lib/collections";
-import {
-  fileToCollectionBackground,
-  fileToCollectionCover,
-  publishCollections,
-  removeCollectionBackground,
-  removeCollectionCover,
-  uploadCollectionBackground,
-  uploadCollectionCover,
-} from "@/lib/social/collections-sync";
-import { authToken } from "@/lib/theme-auth";
+import { fileToCollectionBackground, fileToCollectionCover } from "@/lib/social/collections-sync";
 
 type Hit = { id: string; type: CollectionItemType; name: string; poster?: string };
 
@@ -64,10 +54,6 @@ const TYPE_DOT: Record<CollectionItemType, string> = {
   series: "bg-emerald-400",
   manga: "bg-violet-400",
 };
-
-function syncSoon() {
-  void publishCollections(readCollections()).catch(() => {});
-}
 
 export function CommunityCollectionEditor({
   id,
@@ -228,14 +214,8 @@ export function CommunityCollectionEditor({
   const typeLabel = (ty: CollectionItemType) =>
     ty === "movie" ? t("Movie") : ty === "series" ? t("Series") : t("Manga");
 
-  const back = () => {
-    syncSoon();
-    onBack();
-  };
-  const viewPage = () => {
-    syncSoon();
-    onViewPage(id);
-  };
+  const back = () => onBack();
+  const viewPage = () => onViewPage(id);
 
   const toggleHit = (hit: Hit) => {
     if (!memberIds.has(hit.id) && atItemMax) return;
@@ -248,7 +228,6 @@ export function CommunityCollectionEditor({
       clearTimerRef.current = null;
       setConfirmClear(false);
       clearCollectionItems(collection.id);
-      syncSoon();
       return;
     }
     setConfirmClear(true);
@@ -259,13 +238,11 @@ export function CommunityCollectionEditor({
   const addTag = () => {
     if (!normalizeTag(tagInput)) return;
     addCollectionTag(collection.id, tagInput);
-    syncSoon();
     setTagInput("");
   };
 
   const removeTag = (tag: string) => {
     removeCollectionTag(collection.id, tag);
-    syncSoon();
   };
 
   // Pointer-based sortable. The Tauri webview does not reliably fire native HTML5
@@ -367,7 +344,6 @@ export function CommunityCollectionEditor({
       }
       if (changed) {
         reorderCollectionItems(id, curOrder);
-        syncSoon();
       }
     }
 
@@ -379,7 +355,6 @@ export function CommunityCollectionEditor({
 
   const toggleNumbered = () => {
     setCollectionNumbered(id, !collection.numbered);
-    syncSoon();
   };
 
   return (
@@ -433,25 +408,9 @@ export function CommunityCollectionEditor({
             onUpload={async (file) => {
               const local = await fileToCollectionCover(file);
               setCollectionCover(id, await storeUploadedCollectionImage(local));
-              // The upload needs a Harbor account; without one the image stays on this device.
-              if (!authToken()) return;
-              await publishCollections(readCollections()).catch(() => {});
-              try {
-                const { url } = await uploadCollectionCover(id, file);
-                if (url) setCollectionCover(id, url);
-              } catch {
-                throw new Error(
-                  t(
-                    "Saved on your device, but it couldn't be uploaded for others to see. Try again.",
-                  ),
-                );
-              }
-              syncSoon();
             }}
             onRemove={async () => {
-              await removeCollectionCover(id).catch(() => {});
               setCollectionCover(id, null);
-              syncSoon();
             }}
           />
           <ImageField
@@ -462,25 +421,9 @@ export function CommunityCollectionEditor({
             onUpload={async (file) => {
               const local = await fileToCollectionBackground(file);
               setCollectionBackground(id, await storeUploadedCollectionImage(local));
-              // The upload needs a Harbor account; without one the image stays on this device.
-              if (!authToken()) return;
-              await publishCollections(readCollections()).catch(() => {});
-              try {
-                const { url } = await uploadCollectionBackground(id, file);
-                if (url) setCollectionBackground(id, url);
-              } catch {
-                throw new Error(
-                  t(
-                    "Saved on your device, but it couldn't be uploaded for others to see. Try again.",
-                  ),
-                );
-              }
-              syncSoon();
             }}
             onRemove={async () => {
-              await removeCollectionBackground(id).catch(() => {});
               setCollectionBackground(id, null);
-              syncSoon();
             }}
           />
         </section>

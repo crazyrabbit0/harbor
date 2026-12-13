@@ -1,6 +1,7 @@
 import { guideVideoFilter, type GuideVideoSort, type GuideVideoDate } from "./guide-video-options";
 import { safeFetchBytes } from "@/lib/safe-fetch";
 import { APP_VERSION } from "@/lib/build-info";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import { GameRequestPool } from "./request-pool";
 import { GuideSourceRateLimit, guideRetryAt } from "./guide-source-status";
 import { steamGuideHeaders, steamGuidesUrl, type SteamGuideFilters } from "./steam-guide-options";
@@ -38,7 +39,7 @@ async function load(url: string, signal: AbortSignal, ttl = 600_000, init: Reque
       // The native bridge otherwise advertises an old Chrome identity. Identify
       // this public reader honestly when requesting provider HTML.
       if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window)
-        headers.set("User-Agent", `Harbor/${APP_VERSION} (+https://harbor.site)`);
+        headers.set("User-Agent", `Harbor/${APP_VERSION} (+${HARBOR_REPO_URL})`);
     }
     const response = await safeFetchBytes(
       url,

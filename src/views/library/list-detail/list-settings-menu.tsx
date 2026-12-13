@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { sharedLists, type CustomList, type ListStore } from "@/lib/custom-lists";
 import { useT } from "@/lib/i18n";
-import { unfeatureListByName } from "@/lib/social/featured-lists";
 import { AnchoredMenu } from "@/components/anchored-menu";
 import { emitListToast } from "@/components/lists/list-toast";
 
@@ -76,7 +75,6 @@ export function ListSettingsMenu({
           onClose={() => setConfirming(false)}
           onConfirm={() => {
             store.deleteList(list.id);
-            void unfeatureListByName(list.name);
             emitListToast(t('Deleted "{name}"', { name: list.name }));
             setConfirming(false);
             onDeleted();

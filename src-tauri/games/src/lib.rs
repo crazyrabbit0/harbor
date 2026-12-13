@@ -161,6 +161,9 @@ mod source_http_requests;
 
 use serde::Serialize;
 
+// User agent for third-party game services, naming this fork's repository as the contact.
+pub(crate) const USER_AGENT: &str = "Harbor-Games/0.9 (https://github.com/crazyrabbit0/harbor)";
+
 
 
 

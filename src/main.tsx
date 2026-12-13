@@ -10,6 +10,7 @@ import { loadSecrets } from "@/lib/secret-store";
 import { loadDurableStore } from "@/lib/durable-store";
 import { appFeatures, loadAppFeatures } from "@/lib/app-features";
 import { migrateLegacyPlaylists } from "@/lib/iptv/playlists-store";
+import { purgeUpstreamAccount } from "@/lib/purge-upstream-account";
 import { storedSettings } from "@/lib/stored-settings";
 import { initializeMusic } from "@/lib/music/player";
 import { initSubtitleCache } from "@/lib/subtitles/subtitle-cache";
@@ -234,6 +235,8 @@ async function mount() {
       : void hydrateCustomThemes().catch(() => {}),
     Promise.race([localeReady, new Promise((resolve) => setTimeout(resolve, LOCALE_WAIT_MS))]),
   ]);
+  // The remote page renders the full app too, so it purges as well.
+  if (isMainWindow || isRemote) purgeUpstreamAccount();
   // Moves playlists left in a settings blob into their own store before any settings parse reads that blob.
   if (isMainWindow) migrateLegacyPlaylists();
   if (!isHdrOverlay && !isModal && !isCaptions && !isDjDeck) void initSubtitleCache();

@@ -1,5 +1,6 @@
 const ENDPOINT = "https://query.wikidata.org/sparql";
-const UA = "HarborListSnapshot/1.0 (https://harbor.site) build-time list snapshot";
+const UA =
+  "HarborListSnapshot/1.0 (https://github.com/crazyrabbit0/harbor) build-time list snapshot";
 const LABELS = "en,mul,fr,de,it,es,pt,ja,ko,zh,ru";
 const TIMEOUT_MS = 70000;
 const MAX_RETRIES = 3;

@@ -1,7 +1,6 @@
 import { ArrowDownToLine } from "../../../icons";
 import { useT } from "@/lib/i18n";
-import { UserHoverCard } from "@/views/profile/user-hover-card";
-import { requestOpenProfile } from "@/lib/social/open-profile";
+
 import type { AuthorStat } from "./use-store-themes";
 import { fmtCount } from "./format";
 
@@ -40,8 +39,9 @@ export function TopAuthors({
         {top.map((a, i) => {
           const hue = hueOf(a.author);
           const h = a.handle;
-          const card = (
+          return (
             <button
+              key={a.author}
               type="button"
               onClick={() => onSelect(a.author)}
               className="group flex w-full items-center gap-3 rounded-md bg-surface p-3 text-start outline-none ring-1 ring-edge-soft transition-[transform,box-shadow] duration-200 hover:harbor-float hover:ring-edge focus-visible:ring-2 focus-visible:ring-accent active:translate-y-0 motion-reduce:transform-none"
@@ -67,31 +67,9 @@ export function TopAuthors({
               )}
               <span className="flex min-w-0 flex-col">
                 <span className="flex min-w-0 items-baseline gap-1.5">
-                  {h ? (
-                    <span
-                      role="link"
-                      tabIndex={0}
-                      title={t("Open @{handle} profile", { handle: h })}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        requestOpenProfile(h);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          requestOpenProfile(h);
-                        }
-                      }}
-                      className="truncate cursor-pointer text-[16.5px] font-medium leading-[24px] tracking-[-0.1px] text-ink underline-offset-2 outline-none hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline"
-                    >
-                      {a.author === "Anonymous" ? t("Anonymous") : a.author}
-                    </span>
-                  ) : (
-                    <span className="truncate text-[16.5px] font-medium leading-[24px] tracking-[-0.1px] text-ink">
-                      {a.author === "Anonymous" ? t("Anonymous") : a.author}
-                    </span>
-                  )}
+                  <span className="truncate text-[16.5px] font-medium leading-[24px] tracking-[-0.1px] text-ink">
+                    {a.author === "Anonymous" ? t("Anonymous") : a.author}
+                  </span>
                   {h && (
                     <span className="shrink-0 truncate font-display text-[15.5px] leading-[22px] text-ink-subtle">
                       @{h}
@@ -110,15 +88,6 @@ export function TopAuthors({
                 </span>
               </span>
             </button>
-          );
-          return h ? (
-            <UserHoverCard key={a.author} handle={h}>
-              {card}
-            </UserHoverCard>
-          ) : (
-            <span key={a.author} className="contents">
-              {card}
-            </span>
           );
         })}
       </div>

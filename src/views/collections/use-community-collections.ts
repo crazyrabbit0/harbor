@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   COMMUNITY_COLLECTION_PAGE_SIZE,
-  COMMUNITY_COLLECTIONS_EVENT,
   fetchCommunityCollectionsPage,
   type CommunityCollection,
 } from "@/lib/social/collections-sync";
@@ -38,8 +37,7 @@ export function useCommunityCollections(active: boolean) {
     enabled.current = active;
   }, [state, active]);
   const request = useRef<AbortController | null>(null);
-  const dirty = useRef(false),
-    failedRefresh = useRef(false);
+  const failedRefresh = useRef(false);
 
   const load = useCallback(async (reset: boolean) => {
     if (!enabled.current || (!reset && request.current)) return;
@@ -95,10 +93,7 @@ export function useCommunityCollections(active: boolean) {
 
   useEffect(() => {
     if (active) {
-      if (!current.current.loaded || dirty.current) {
-        dirty.current = false;
-        void load(true);
-      }
+      if (!current.current.loaded) void load(true);
     } else {
       request.current?.abort();
       request.current = null;
@@ -108,15 +103,6 @@ export function useCommunityCollections(active: boolean) {
       request.current = null;
     };
   }, [active, load]);
-
-  useEffect(() => {
-    const changed = () => {
-      if (enabled.current) void load(true);
-      else dirty.current = true;
-    };
-    window.addEventListener(COMMUNITY_COLLECTIONS_EVENT, changed);
-    return () => window.removeEventListener(COMMUNITY_COLLECTIONS_EVENT, changed);
-  }, [load]);
 
   return {
     collections: state.items.slice(0, state.visible),

@@ -1,68 +1,11 @@
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
-import { readFileSync } from "node:fs";
-// @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import { componentHarness, findElement } from "./helpers/component-harness.ts";
 import { flushPromises } from "./helpers/hook-harness.ts";
-import { all, named, ofType, treeHarness } from "./helpers/tree-render.ts";
+import { all, named, treeHarness } from "./helpers/tree-render.ts";
 
-const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const root = "src/views/settings/theme-panel/custom-themes-section";
-
-function authorButton() {
-  const opened: string[] = [];
-  const h = componentHarness(`${root}/theme-author-button.tsx`, "ThemeAuthorButton", {
-    "@/lib/social/open-profile": { requestOpenProfile: (handle: string) => opened.push(handle) },
-    "@/views/profile/user-hover-card": { UserHoverCard: "UserHoverCard" },
-  });
-  const tree = h.render({ handle: "ada", name: "Ada" });
-  const button = findElement(tree, (el) => el.type === "button")!;
-  return { tree, button, opened };
-}
-
-const event = (key?: string) => {
-  let stopped = 0;
-  return { key, stopPropagation: () => stopped++, stopped: () => stopped };
-};
-
-test("theme author names are native profile buttons with keyboard focus", () => {
-  const { tree, button, opened } = authorButton();
-  assert.equal(tree.type, "UserHoverCard");
-  assert.equal(tree.props.handle, "ada");
-  assert.equal(button.props.type, "button");
-  assert.equal(button.props["aria-label"], "Open Ada profile");
-  assert.equal("tabIndex" in button.props, false);
-  const click = event();
-  button.props.onClick(click);
-  assert.deepEqual(opened, ["ada"]);
-  assert.equal(click.stopped(), 1);
-});
-
-test("activation keys stay on the author button instead of reaching the card", () => {
-  const { button, opened } = authorButton();
-  for (const key of ["Enter", " "]) {
-    const press = event(key);
-    button.props.onKeyDown(press);
-    assert.equal(press.stopped(), 1, `${JSON.stringify(key)} must not open the card`);
-  }
-  const other = event("ArrowDown");
-  button.props.onKeyDown(other);
-  assert.equal(other.stopped(), 0);
-  assert.deepEqual(opened, []);
-});
-
-test("all new community author surfaces share the profile button", () => {
-  for (const path of [
-    `${root}/community-browser.tsx`,
-    `${root}/community-detail.tsx`,
-    `${root}/community-store/market/market-hero.tsx`,
-    `${root}/community-store/theme-detail.tsx`,
-  ]) {
-    assert.match(read(path), /ThemeAuthorButton/, `${path} must use the shared author button`);
-  }
-});
 
 /** Renders the community browser with one theme listed, its card included. */
 async function communityBrowser(theme: Record<string, unknown>) {
@@ -84,7 +27,6 @@ async function communityBrowser(theme: Record<string, unknown>) {
       "./community-detail": {
         CommunityDetail: (props: { theme: { id: string } }) => (opened.push(props.theme.id), null),
       },
-      "./theme-author-button": { ThemeAuthorButton: "ThemeAuthorButton" },
       "./theme-upload-flow": { ThemeUploadFlow: "ThemeUploadFlow" },
     },
     { globals: { setTimeout: () => 1, clearTimeout() {}, window: { setTimeout: () => 1 } } },
@@ -107,24 +49,27 @@ const storeTheme = {
   downloads: 3,
 };
 
-test("clickable theme cards use a sibling overlay instead of nesting author buttons", async () => {
+test("the theme card opens through its sibling overlay", async () => {
   const browser = await communityBrowser(storeTheme);
   const tree = browser.render();
   const overlay = all(tree).find((el) => el.props["aria-label"] === "Open Dusk")!;
   assert.equal(overlay.type, "button");
   assert.match(overlay.props.className, /absolute inset-0 z-0/);
-  assert.deepEqual(ofType(overlay, "ThemeAuthorButton"), [], "the author button is not inside it");
-  const author = ofType(tree, "ThemeAuthorButton");
-  assert.deepEqual(
-    author.map((el) => [el.props.handle, el.props.name]),
-    [["ada", "Ada"]],
-  );
   overlay.props.onClick();
   browser.render();
   assert.deepEqual(browser.opened, ["th1"], "the overlay opens the theme");
 });
 
-test("a theme without an author handle shows the name as plain text", async () => {
-  const tree = (await communityBrowser({ ...storeTheme, authorHandle: null })).render();
-  assert.deepEqual(ofType(tree, "ThemeAuthorButton"), []);
+test("a theme author with a handle is plain text, not a profile control", async () => {
+  const tree = (await communityBrowser(storeTheme)).render();
+  const controls = all(tree).filter(
+    (el) => (el.type === "button" || el.props.role === "link") && el.props.onClick,
+  );
+  for (const el of controls) {
+    assert.doesNotMatch(String(el.props["aria-label"] ?? ""), /Ada/, "no control names the author");
+  }
+  assert.ok(
+    all(tree).some((el) => [el.props.children].flat().includes("Ada")),
+    "the author name is still shown",
+  );
 });

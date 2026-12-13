@@ -4768,13 +4768,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     anchorTitle: "Injected ad skip (experimental)",
     keywords: ["ad skip", "skip ads", "cam ads", "injected ads", "skip button", "adskip"],
   },
-  {
-    label: "Always show the report button",
-    section: "player",
-    tab: "adskip",
-    anchorTitle: "Injected ad skip (experimental)",
-    keywords: ["report ad", "report button", "mark ads", "flag ads"],
-  },
+
   {
     label: "Skip injected ads automatically",
     section: "player",
@@ -9433,7 +9427,6 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "own server",
       "sync endpoint",
       "point to server",
-      "sync.harbor.site",
     ],
   },
   {

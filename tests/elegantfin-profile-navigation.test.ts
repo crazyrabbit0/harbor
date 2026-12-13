@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import { requestOpenProfile, subscribeOpenProfile } from "../src/lib/social/open-profile.ts";
+import { subscribeOpenProfile } from "../src/lib/social/open-profile.ts";
 import { BETA_THEMES } from "../src/lib/theme.ts";
 import { WINDOW_HARBOR } from "../src/views/settings/theme-panel/theme-studio/cheat-sheet-data.ts";
 import { createThemeDom } from "./helpers/elegantfin-dom.ts";
@@ -11,19 +11,12 @@ import { sourceEffect } from "./helpers/source-effect.ts";
 // App.tsx is too large to render, so its window.harbor bridge effect runs alone against stand-ins.
 const bridgeEffect = sourceEffect("src/App.tsx", "tryViewMyProfile");
 
-type Bridge = { tryViewMyProfile: () => boolean; viewMyProfile: () => Promise<void> };
-type CurrentAuthor = () => { handle?: string | null } | null;
+type Bridge = { tryViewMyProfile: () => boolean; viewMyProfile: () => Promise<boolean> };
 
-function harborBridge(
-  currentAuthor: CurrentAuthor,
-  fetchMe: () => Promise<unknown> = async () => {},
-) {
+function harborBridge() {
   const window: { harbor?: Bridge } = {};
   bridgeEffect({
     window,
-    currentAuthor,
-    requestOpenProfile,
-    fetchMe,
     setView() {},
     goBack() {},
     setSearchOpen() {},
@@ -33,102 +26,18 @@ function harborBridge(
   return window.harbor!;
 }
 
-const buildTryViewMyProfile = (currentAuthor: CurrentAuthor) =>
-  harborBridge(currentAuthor).tryViewMyProfile;
-
-/** The bridge's viewMyProfile, with the author handle readable once `ready()` turns true. */
-function buildViewMyProfile(ready: () => boolean, fetchMe: () => Promise<unknown>) {
-  const opened: string[] = [];
-  const unsubscribe = subscribeOpenProfile((handle) => opened.push(handle));
-  const bridge = harborBridge(() => (ready() ? { handle: "me" } : null), fetchMe);
-  return {
-    opened,
-    viewMyProfile: () => bridge.viewMyProfile().finally(unsubscribe),
-  };
-}
-
-test("tryViewMyProfile returns false without a usable handle", () => {
+test("the profile helpers stay on the bridge and report no profile without opening one", async () => {
   const opened: string[] = [];
   const unsubscribe = subscribeOpenProfile((handle) => opened.push(handle));
   try {
-    for (const author of [null, { handle: null }, { handle: "" }, { handle: "   " }]) {
-      assert.equal(buildTryViewMyProfile(() => author)(), false);
-    }
+    const bridge = harborBridge();
+    assert.equal(bridge.tryViewMyProfile(), false);
+    assert.equal(await bridge.viewMyProfile(), false);
     assert.deepEqual(opened, []);
   } finally {
     unsubscribe();
   }
 });
-
-test("tryViewMyProfile requests the normalized current handle once", () => {
-  const opened: string[] = [];
-  const unsubscribe = subscribeOpenProfile((handle) => opened.push(handle));
-  try {
-    assert.equal(buildTryViewMyProfile(() => ({ handle: "  Alice  " }))(), true);
-    assert.deepEqual(opened, ["alice"]);
-  } finally {
-    unsubscribe();
-  }
-});
-
-test("Harbor bridge exposes the immediate profile helper", () => {
-  const bridge = harborBridge(() => ({ handle: "me" }));
-  assert.equal(typeof bridge.tryViewMyProfile, "function");
-  assert.equal(bridge.tryViewMyProfile(), true);
-});
-
-test("viewMyProfile skips fetch when immediate navigation succeeds", async () => {
-  let fetches = 0;
-  const run = buildViewMyProfile(
-    () => true,
-    async () => {
-      fetches += 1;
-    },
-  );
-
-  await run.viewMyProfile();
-  assert.deepEqual(run.opened, ["me"]);
-  assert.equal(fetches, 0);
-});
-
-test("viewMyProfile fetches once and retries the immediate helper", async () => {
-  let ready = false;
-  let attempts = 0;
-  let fetches = 0;
-  const run = buildViewMyProfile(
-    () => {
-      attempts += 1;
-      return ready;
-    },
-    async () => {
-      fetches += 1;
-      ready = true;
-    },
-  );
-
-  await run.viewMyProfile();
-  assert.equal(attempts, 2);
-  assert.equal(fetches, 1);
-  assert.deepEqual(run.opened, ["me"]);
-});
-
-test("viewMyProfile preserves the swallowed fetch-failure contract", async () => {
-  let attempts = 0;
-  const run = buildViewMyProfile(
-    () => {
-      attempts += 1;
-      return false;
-    },
-    async () => {
-      throw new Error("offline");
-    },
-  );
-
-  await assert.doesNotReject(run.viewMyProfile());
-  assert.equal(attempts, 2);
-  assert.deepEqual(run.opened, []);
-});
-
 test("Theme Studio does not document the account-only profile helpers", () => {
   const calls = WINDOW_HARBOR.map((entry) => entry.call);
   assert.ok(!calls.includes("window.harbor.viewMyProfile()"));

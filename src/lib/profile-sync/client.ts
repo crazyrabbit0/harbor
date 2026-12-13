@@ -2,12 +2,7 @@ import { socialGet, socialPost } from "@/lib/social/client";
 import { authToken, refreshTokenValue } from "@/lib/theme-auth";
 import type { PushResponse, PushResult, PushWrite, SyncDoc, SyncStateResponse } from "./types";
 
-/**
- * These paths hang off the authenticated themes API that socialGet/socialPost already
- * carry a bearer for. They deliberately do NOT use HARBOR_SYNC_BASE from
- * lib/config/endpoints: sync.harbor.site is the anonymous subtitle autosync crowd
- * database keyed on content hashes, it has no auth and no backup, and the name is a trap.
- */
+// These paths hang off the authenticated themes API that socialGet/socialPost carry a bearer for.
 const STATE_PATH = "/sync/v1/state";
 const PUSH_PATH = "/sync/v1/push";
 
