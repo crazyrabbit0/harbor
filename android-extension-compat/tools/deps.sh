@@ -82,10 +82,21 @@ mkdir -p "$DEXLIB"
 if [ -e "$DEXLIB/dex-tools-v2.4.jar" ]; then
   echo "  have dex-tools"
 else
-  command -v unzip >/dev/null 2>&1 || { echo "FAILED unzip is needed to extract dex-tools"; exit 1; }
+  # bsdtar reads zips; Windows ships it as System32/tar.exe, while Git Bash's own tar is GNU tar.
+  BSDTAR=$(command -v bsdtar || true)
+  [ -n "$BSDTAR" ] || { tar --version 2>/dev/null | grep -q bsdtar && BSDTAR=tar; } || true
+  [ -n "$BSDTAR" ] || { [ -x /c/Windows/System32/tar.exe ] && BSDTAR=/c/Windows/System32/tar.exe; } || true
+  if ! command -v unzip >/dev/null 2>&1 && [ -z "$BSDTAR" ]; then
+    echo "FAILED unzip or bsdtar is needed to extract dex-tools"
+    exit 1
+  fi
   get dex-tools-v2.4.zip "$R/tools/dex-tools" "https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip"
   verify ee7c45eb3c1d2474a6145d8d447e651a736a22d9664b6d3d3be5a5a817dda23a "$R/tools/dex-tools/dex-tools-v2.4.zip"
-  unzip -j -o "$R/tools/dex-tools/dex-tools-v2.4.zip" 'dex-tools-v2.4/lib/*.jar' -d "$DEXLIB" >/dev/null
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -j -o "$R/tools/dex-tools/dex-tools-v2.4.zip" 'dex-tools-v2.4/lib/*.jar' -d "$DEXLIB" >/dev/null
+  else
+    (cd "$DEXLIB" && "$BSDTAR" -xf ../dex-tools-v2.4.zip --strip-components 2 'dex-tools-v2.4/lib/*.jar')
+  fi
   rm -f "$R/tools/dex-tools/dex-tools-v2.4.zip"
 fi
 
