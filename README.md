@@ -377,13 +377,15 @@ Awards laurels surface across detail pages, covering Oscar, Emmy, BAFTA, Golden 
 
 ## Privacy
 
-Harbor is built to keep your data on your machine.
+Harbor keeps your data on your machine. This fork runs no server of its own.
 
-- **No telemetry.** Harbor collects no analytics and sends nothing home.
-- **Your keys stay local.** TMDB, RPDB, OMDB, Trakt, and debrid credentials live on your device.
-- **No central server.** Watch party relays deploy to your own Cloudflare account, and casting runs on your own network. Nothing is routed through a Harbor operated backend.
+- **No telemetry.** Harbor collects no analytics, usage tracking or crash reports.
+- **Updates and feeds come from GitHub.** At startup and every 6 hours Harbor checks this repository's releases for an update. It also loads curated feeds (announcements, rankings, hero art, release notes, the theme index) from the repository's `data/` folder. GitHub sees your IP address; nothing else is sent.
+- **Your keys stay local.** TMDB, RPDB, OMDB, TVDB, IGDB, Trakt, MyAnimeList and debrid credentials live on your device and go only to those services.
+- **Watch parties and casting stay yours.** Watch party relays deploy to your own Cloudflare account. Casting runs on your own network.
 - **A built in privacy blocker** at the WebView level, with a live counter.
-- **You choose your sources.** What metadata and streams Harbor sees is entirely determined by the addons and services you configure.
+- **You choose your sources.** Streams come only from the addons and services you configure. IMDb ratings, parental guides and Cinemeta metadata are fetched from those public services directly.
+- **Leftovers from the original Harbor.** The original project's `harbor.site` servers shut down in October 2026; the domain now shows a sunset page hosted by ElfHosted. Two paths still reach it. Reporting an ad segment from the player (off by default) sends the title, the torrent hash or release name and the ad times there. A Harbor account session carried over from the original Harbor keeps refreshing its token and checking notifications there. Builds before 0.9.212 also sent the IMDb ID of each title you viewed to `harbor.site`; builds before 0.9.222 defaulted subtitle autosync to `sync.harbor.site`.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
