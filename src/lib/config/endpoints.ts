@@ -19,11 +19,6 @@ export const HARBOR_DATA_BASE = resolveBase(
   "https://raw.githubusercontent.com/crazyrabbit0/harbor/main/data",
 );
 
-export const HARBOR_BUGS_BASE = resolveBase(
-  import.meta.env.VITE_HARBOR_BUGS_BASE,
-  "https://bugs.harbor.site",
-);
-
 export const HARBOR_DISCORD_INVITE = resolveBase(
   import.meta.env.VITE_HARBOR_DISCORD_INVITE,
   "https://discord.gg/harbor",

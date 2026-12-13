@@ -1,4 +1,5 @@
 import { safeFetchBytes } from "@/lib/safe-fetch";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import { CompanionRequests } from "./companion-request";
 import { retryAfterTime } from "./wow-data";
 import {
@@ -23,7 +24,7 @@ type RawSnapshot = {
   etag?: string;
 };
 const base = "https://esi.evetech.net",
-  identity = "HarborEveCompanion/1.0 (+https://harbor.site)";
+  identity = `HarborEveCompanion/1.0 (+${HARBOR_REPO_URL})`;
 let cooldown = 0;
 const snapshots = new Map<string, RawSnapshot>();
 function cacheUntil(response: Response, now: number, fallback: number) {

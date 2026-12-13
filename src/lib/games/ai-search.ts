@@ -1,6 +1,6 @@
 import { AiSearchError, extractJsonArray, friendlyAiError } from "@/lib/ai-search";
 import { DEFAULT_AI_MODEL, GROQ_MODELS, migrateModelId, supportsSampling } from "@/lib/ai-models";
-import { HARBOR_API_BASE } from "@/lib/config/endpoints";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import { loadGameCatalog } from "./catalog";
 import type { CatalogFilters } from "./catalog-filters";
 import type { GameSummary } from "./types";
@@ -70,7 +70,7 @@ export async function findGamesWithAi({
       headers: {
         Authorization: `Bearer ${key.trim()}`,
         "Content-Type": "application/json",
-        ...(!groq ? { "HTTP-Referer": HARBOR_API_BASE, "X-Title": "Harbor" } : {}),
+        ...(!groq ? { "HTTP-Referer": HARBOR_REPO_URL, "X-Title": "Harbor" } : {}),
       },
       body: JSON.stringify({
         model: resolved,

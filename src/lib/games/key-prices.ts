@@ -1,4 +1,5 @@
 import { safeFetchBytes } from "@/lib/safe-fetch";
+import { HARBOR_REPO_URL } from "@/lib/config/endpoints";
 import { GameRequestPool } from "./request-pool";
 import {
   parsePriceOffers,
@@ -23,7 +24,7 @@ async function request(path: string, signal: AbortSignal, ttl = TTL) {
     const response = await safeFetchBytes(
       `https://www.cheapshark.com/api/1.0/${path}`,
       {
-        headers: { "User-Agent": "HarborGames/1.0 (+https://harbor.site)" },
+        headers: { "User-Agent": `HarborGames/1.0 (+${HARBOR_REPO_URL})` },
         signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       },
       12_000,

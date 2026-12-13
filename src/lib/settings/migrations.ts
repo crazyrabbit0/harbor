@@ -1,4 +1,5 @@
 import { readPlaylists } from "@/lib/iptv/playlists-store";
+import { isPublicRelay } from "@/lib/together/relay-version";
 import { DEFAULT } from "./defaults";
 import type { Settings } from "./types";
 
@@ -179,7 +180,24 @@ export const SETTINGS_MIGRATIONS: readonly Migration[] = [
       delete legacy.liveTv;
     },
   },
+  {
+    flag: "_deadHarborHostsV1",
+    run(s) {
+      if (typeof s.togetherRelayUrl === "string" && isPublicRelay(s.togetherRelayUrl))
+        s.togetherRelayUrl = "";
+      if (typeof s.communitySyncUrl === "string" && isDeadSyncHost(s.communitySyncUrl))
+        s.communitySyncUrl = "";
+    },
+  },
 ];
+
+function isDeadSyncHost(url: string): boolean {
+  try {
+    return new URL(url.trim()).hostname.toLowerCase() === "sync.harbor.site";
+  } catch {
+    return false;
+  }
+}
 
 export const SETTINGS_SCHEMA_VERSION = SETTINGS_MIGRATIONS.length;
 

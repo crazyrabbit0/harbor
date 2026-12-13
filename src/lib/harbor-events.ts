@@ -32,14 +32,11 @@ export interface HarborEventMap {
   "harbor:active-profile-changed": CustomEvent<{ id: string } | null>;
   "harbor:addons-changed": CustomEvent<AddonsChangedDetail | null>;
   "harbor:anime-focus-row": CustomEvent<{ anchor: string }>;
-  "harbor:community-collections-changed": Event;
   "harbor:controller-activity": Event;
   "harbor:custom-artwork": Event;
   "harbor:deeplink-install": CustomEvent<{ rawUrl: string }>;
   "harbor:deeplink-open": CustomEvent<{ open: { type: string; id: string; videoId?: string } }>;
-  "harbor:deeplink-open-list": CustomEvent<{ list: { handle: string; listId: string } }>;
   "harbor:deeplink-open-music": CustomEvent<{ music: MusicDeepLink }>;
-  "harbor:deeplink-profile-edit": Event;
   "harbor:ebook-library": Event;
   "harbor:ebook-metadata": Event;
   "harbor:ebook-resume": CustomEvent<string>;

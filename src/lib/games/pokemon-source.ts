@@ -1,5 +1,6 @@
 import { CompanionRequests } from "./companion-request";
 import { APP_VERSION } from "../build-info";
+import { HARBOR_REPO_URL } from "../config/endpoints";
 import { GuideSourceNotFound } from "./guide-source-status";
 
 export const POKEMON_API = "https://pokeapi.co/api/v2";
@@ -80,7 +81,7 @@ export function createPokemonSource(fetchBytes: BoundedFetch, now = Date.now) {
     if (now() < (cooldown.get(host) ?? 0)) throw Error("Pokémon data cooling down");
     const headers = new Headers({ Accept: "application/json" });
     if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window)
-      headers.set("User-Agent", `Harbor/${APP_VERSION} (+https://harbor.site)`);
+      headers.set("User-Agent", `Harbor/${APP_VERSION} (+${HARBOR_REPO_URL})`);
     // Opening a game or chapter must never launch the interactive CF solver.
     // The bounded byte bridge returns provider failures inline and preserves JSON.
     const init = { signal, credentials: "omit" as const, headers };

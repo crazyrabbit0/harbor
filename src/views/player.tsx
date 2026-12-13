@@ -1479,9 +1479,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     !picker &&
     !pipMode &&
     !drawMode;
-  // One lever. showChrome feeds the transport, the quick tools, the ad-report
-  // button, the X-ray overlay and the P2P chip, and none of them belong on a
-  // television. Big Picture renders its own.
+  // showChrome feeds the transport, quick tools, X-ray overlay and P2P chip; none belong on a TV, Big Picture has its own.
   const showChrome =
     !screenLocked &&
     !layoutEditorOpen &&

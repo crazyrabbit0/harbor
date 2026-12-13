@@ -7,7 +7,6 @@ import { isBackKey, isEditable } from "@/lib/keyboard-navigation/geometry";
 import { downloadTheme, type StoreTheme } from "@/lib/theme-store";
 import { FeaturedBadge } from "@/views/profile/profile-bits";
 import { subscribeOpenProfile } from "@/lib/social/open-profile";
-import { ThemeAuthorButton } from "../theme-author-button";
 import { Fit } from "./market/fit";
 import { PaletteSeam } from "./market/palette-seam";
 import { MarketCta } from "./market/market-cta";
@@ -48,10 +47,6 @@ export function ThemeDetail({ theme, onClose }: { theme: StoreTheme; onClose: ()
   };
 
   const authorName = t.author || tr("Anonymous");
-  const authorMarker = "\uFFFC";
-  const [authorPrefix, authorSuffix = ""] = tr("by {author}", {
-    author: authorMarker,
-  }).split(authorMarker);
 
   return createPortal(
     <div
@@ -89,15 +84,7 @@ export function ThemeDetail({ theme, onClose }: { theme: StoreTheme; onClose: ()
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pe-8">
                 <FeaturedBadge />
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15.5px] leading-[22px] font-medium text-ink-subtle">
-                  {t.authorHandle ? (
-                    <span>
-                      {authorPrefix}
-                      <ThemeAuthorButton handle={t.authorHandle} name={authorName} />
-                      {authorSuffix}
-                    </span>
-                  ) : (
-                    <span>{tr("by {author}", { author: authorName })}</span>
-                  )}
+                  <span>{tr("by {author}", { author: authorName })}</span>
                 </div>
               </div>
 

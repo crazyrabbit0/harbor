@@ -8,30 +8,24 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { currentAuthor, subscribeAuthor } from "@/lib/theme-auth";
 import { useT } from "@/lib/i18n";
 import { useScrollMemory, useViewActions } from "@/lib/view";
 import { BackToTop } from "@/components/back-to-top";
 import { posterPlate } from "@/components/poster";
 import { ResultPoster } from "@/components/search/result-poster";
 import { Avatar } from "@/components/together-modal/avatar";
-import { UserHoverCard } from "@/views/profile/user-hover-card";
-import { requestOpenProfile } from "@/lib/social/open-profile";
+
 import type { MetaType } from "@/lib/cinemeta";
 import {
   MAX_COLLECTIONS,
   createCollection,
   deleteCollection,
-  readCollections,
   saveCommunityCollection,
   useCollections,
   type CollectionItem,
 } from "@/lib/collections";
-import { useCurrentHandle } from "./community-share-button";
-import {
-  notifyCommunityChanged,
-  publishCollections,
-  type CommunityCollection,
-} from "@/lib/social/collections-sync";
+import type { CommunityCollection } from "@/lib/social/collections-sync";
 import { purgeCollectionFromPages } from "@/lib/page-collection-rows";
 import { CommunityCollectionCard } from "./community-collection-card";
 import { CommunityCollectionEditor } from "./community-editor";
@@ -141,9 +135,6 @@ function HubGrid({
   const remove = (id: string) => {
     deleteCollection(id);
     purgeCollectionFromPages(id);
-    void publishCollections(readCollections())
-      .then(() => notifyCommunityChanged())
-      .catch(() => {});
   };
 
   return (
@@ -404,6 +395,12 @@ function CommunityCard({
   );
 }
 
+function useCurrentHandle(): string | null {
+  const [handle, setHandle] = useState<string | null>(() => currentAuthor()?.handle ?? null);
+  useEffect(() => subscribeAuthor(() => setHandle(currentAuthor()?.handle ?? null)), []);
+  return handle;
+}
+
 function SaveCollectionButton({ collection }: { collection: CommunityCollection }) {
   const t = useT();
   const collections = useCollections();
@@ -495,17 +492,10 @@ function CommunityDetail({
             {collection.name}
           </h1>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <UserHoverCard handle={collection.handle}>
-              <button
-                type="button"
-                onClick={() => requestOpenProfile(collection.handle)}
-                aria-label={t("Open {alias} profile", { alias: collection.displayName })}
-                className="inline-flex items-center gap-2 rounded-full border border-edge-soft bg-elevated/60 py-1 ps-1 pe-3 backdrop-blur-md transition-colors hover:bg-raised"
-              >
-                <Avatar name={collection.displayName} src={collection.avatarUrl} size={24} />
-                <span className="text-[13px] font-semibold text-ink">@{collection.handle}</span>
-              </button>
-            </UserHoverCard>
+            <span className="inline-flex items-center gap-2 rounded-full border border-edge-soft bg-elevated/60 py-1 ps-1 pe-3 backdrop-blur-md">
+              <Avatar name={collection.displayName} src={collection.avatarUrl} size={24} />
+              <span className="text-[13px] font-semibold text-ink">@{collection.handle}</span>
+            </span>
             <span className="text-[13px] tabular-nums text-ink-subtle">
               {count === 1 ? t("{n} title", { n: count }) : t("{n} titles", { n: count })}
             </span>

@@ -24,8 +24,7 @@ const page = (start: number, count: number, nextCursor: string | null = null) =>
 
 function harness(initialActive = true) {
   const slots: any[] = [],
-    effects: any[] = [],
-    listeners = new Map();
+    effects: any[] = [];
   let index = 0,
     dirty = false,
     pending: any[] = [],
@@ -70,17 +69,12 @@ function harness(initialActive = true) {
       react,
       "@/lib/social/collections-sync": {
         COMMUNITY_COLLECTION_PAGE_SIZE: 24,
-        COMMUNITY_COLLECTIONS_EVENT: "changed",
         fetchCommunityCollectionsPage(cursor: any, signal: AbortSignal) {
           const job = deferred();
           requests.push({ cursor, signal, job });
           return job.promise;
         },
       },
-    },
-    {
-      addEventListener: (key: string, fn: any) => listeners.set(key, fn),
-      removeEventListener: (key: string) => listeners.delete(key),
     },
   );
   function render(nextActive = active) {
@@ -116,10 +110,7 @@ function harness(initialActive = true) {
       requests[i].job.reject(new Error("offline"));
       await settle();
     },
-    changed: () => {
-      listeners.get("changed")?.();
-      render();
-    },
+
     unmount: () => {
       mounted = false;
       effects.forEach((effect) => effect?.cleanup?.());
@@ -199,7 +190,7 @@ test("failed refresh retries page one, without discarding existing cards before 
   await h.resolve(2, page(50, 5));
   assert.equal(h.value.collections[0].id, "c50");
 });
-test("inactive hubs do not fetch, retain loaded pages, and refresh deferred community changes", async () => {
+test("inactive hubs do not fetch and retain loaded pages", async () => {
   const h = harness(false);
   assert.equal(h.requests.length, 0);
   h.render(true);
@@ -207,12 +198,7 @@ test("inactive hubs do not fetch, retain loaded pages, and refresh deferred comm
   h.render(false);
   h.render(true);
   assert.equal(h.requests.length, 1);
-  h.render(false);
-  h.changed();
-  assert.equal(h.requests.length, 1);
-  h.render(true);
-  assert.equal(h.requests.length, 2);
-  assert.equal(h.requests[1].cursor, null);
+  assert.equal(h.value.collections.length, 24);
 });
 test("hiding or unmounting cancels pending work; late replies cannot update the feed", async () => {
   const h = harness();
@@ -233,26 +219,24 @@ test("page adapter reads the static community feed, forwards the abort signal an
   let status = 200;
   let response: any = {
     collections: [
-      { handle: "alice", id: "c1", name: "One", coverImage: "/cover.png" },
+      {
+        handle: "alice",
+        id: "c1",
+        name: "One",
+        coverImage: "https://img.example/cover.png",
+        bgImage: "",
+      },
       { id: "x" },
     ],
   };
   const api = moduleWithMocks("../src/lib/social/collections-sync.ts", {
-    "@tauri-apps/api/core": {},
     "@/lib/safe-fetch": {
       safeFetch: async (...args: any[]) => {
         requests.push(args);
         return { ok: status === 200, status, json: async () => response };
       },
     },
-    "@/lib/theme-auth": { authToken: () => "fixture-token" },
-    "@/lib/config/endpoints": {
-      HARBOR_API_BASE: "https://harbor.site",
-      HARBOR_DATA_BASE: "https://data.example/main/data",
-    },
-    "@/lib/collections": {
-      absCollectionImage: (path: string) => (path ? `https://harbor.site${path}` : undefined),
-    },
+    "@/lib/config/endpoints": { HARBOR_DATA_BASE: "https://data.example/main/data" },
   });
   const controller = new AbortController();
   const result = await api.fetchCommunityCollectionsPage("previous", controller.signal);
@@ -260,7 +244,8 @@ test("page adapter reads the static community feed, forwards the abort signal an
   assert.equal(requests[0][1].signal, controller.signal);
   assert.equal(requests[0][1].headers, undefined);
   assert.equal(result.collections.length, 1);
-  assert.equal(result.collections[0].coverImage, "https://harbor.site/cover.png");
+  assert.equal(result.collections[0].coverImage, "https://img.example/cover.png");
+  assert.equal(result.collections[0].bgImage, undefined);
   assert.equal(result.nextCursor, null);
   response = { error: "unavailable" };
   await assert.rejects(api.fetchCommunityCollectionsPage(), /Invalid/);
@@ -275,13 +260,10 @@ test("the shipped community feed parses whole: every collection, id and poster s
     readFileSync(new URL("../data/collections/index.json", import.meta.url), "utf8"),
   );
   const api = moduleWithMocks("../src/lib/social/collections-sync.ts", {
-    "@tauri-apps/api/core": {},
     "@/lib/safe-fetch": {
       safeFetch: async () => ({ ok: true, status: 200, json: async () => feed }),
     },
-    "@/lib/theme-auth": { authToken: () => "" },
-    "@/lib/config/endpoints": { HARBOR_API_BASE: "", HARBOR_DATA_BASE: "" },
-    "@/lib/collections": { absCollectionImage: (path: string) => path || undefined },
+    "@/lib/config/endpoints": { HARBOR_DATA_BASE: "" },
   });
   const { collections } = await api.fetchCommunityCollectionsPage();
   assert.equal(collections.length, feed.collections.length);

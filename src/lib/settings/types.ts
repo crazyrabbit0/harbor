@@ -757,8 +757,6 @@ export type Settings = {
   translateDescriptions: boolean;
   letterboxd: LetterboxdSettings;
   adSkipEnabled: boolean;
-  adReportAlwaysShow: boolean;
-  adReportFirstSeen: boolean;
   xrayEnabled: boolean;
   xrayLiveScan: boolean;
   auddApiKey: string;

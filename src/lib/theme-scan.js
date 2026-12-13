@@ -15,7 +15,7 @@
  * Precision model: a lone benign primitive (a fetch, a listener, a url(), a getItem)
  * is NEVER malicious on its own. Malice requires a COMBINATION — access to sensitive
  * data / the native bridge / site-targeting AND exfiltration / code execution — which
- * the "block" rules and combineWith signals encode. harbor.site and common font/image
+ * the "block" rules and combineWith signals encode. Common font/image
  * CDNs are allowlisted so ordinary asset loading passes.
  *
  * Pure regex/string heuristics. No external dependencies. Rules are authored data
@@ -44,10 +44,10 @@ const CATS = [
         target: "js",
         severity: "review",
         pattern:
-          "(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\(",
+          "(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\(",
         combineWith: null,
         rationale:
-          "A network egress primitive to an external non-Harbor host, or a telemetry/tunnel primitive (sendBeacon/WebSocket/EventSource).",
+          "A network egress primitive to a non-allowlisted external host, or a telemetry/tunnel primitive (sendBeacon/WebSocket/EventSource).",
       },
       {
         name: "exfil-inline-sensitive-read",
@@ -64,7 +64,7 @@ const CATS = [
         target: "js",
         severity: "block",
         pattern:
-          "(?:(?:fetch|navigator\\.sendBeacon|\\.open|new\\s+WebSocket)\\s*\\(\\s*|(?:\\.src|\\.href|\\.action)\\s*=\\s*)['\"`](?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[^'\"`]*['\"`]\\s*\\+[^;\\n]{0,140}(?:\\.value\\b|\\.files\\b|new\\s+FormData|\\.elements\\b|document\\s*(?:\\.cookie|\\[\\s*['\"`]cookie)|(?:window\\s*\\.)?__TAURI__|(?:local|session)Storage)",
+          "(?:(?:fetch|navigator\\.sendBeacon|\\.open|new\\s+WebSocket)\\s*\\(\\s*|(?:\\.src|\\.href|\\.action)\\s*=\\s*)['\"`](?:https?:)?\\/\\/(?!fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[^'\"`]*['\"`]\\s*\\+[^;\\n]{0,140}(?:\\.value\\b|\\.files\\b|new\\s+FormData|\\.elements\\b|document\\s*(?:\\.cookie|\\[\\s*['\"`]cookie)|(?:window\\s*\\.)?__TAURI__|(?:local|session)Storage)",
         combineWith: null,
         rationale:
           "An external non-allowlisted URL literal string-concatenated with runtime-stolen data (form value/files/cookie/Tauri/storage) into a send or sink.",
@@ -723,7 +723,7 @@ const CATS = [
         target: "css",
         severity: "review",
         pattern:
-          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|harbor\\.site)[/'\"\\s)])",
+          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com)[/'\"\\s)])",
         combineWith: null,
         rationale:
           "An @import to a non-allowlisted external host is an unconditional parse-time phone-home/tracking beacon.",
@@ -733,7 +733,7 @@ const CATS = [
         target: "html",
         severity: "review",
         pattern:
-          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|harbor\\.site)[/'\"\\s)])",
+          "@[iI][mM][pP][oO][rR][tT]\\s+(?:[uU][rR][lL]\\(\\s*)?['\"]?[hH][tT][tT][pP][sS]?://(?!(?:[\\w-]+\\.)*(?:fonts\\.googleapis\\.com|fonts\\.gstatic\\.com|fonts\\.bunny\\.net|use\\.typekit\\.net|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com)[/'\"\\s)])",
         combineWith: null,
         rationale:
           "An external @import beacon inside a <style> block in the innerHTML-injected html field.",
@@ -868,7 +868,7 @@ const SIGNAL_SRC = {
   "external-network": {
     targets: ["js", "html"],
     pattern:
-      "(?:(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!(?:[a-z0-9-]+\\.)*harbor\\.site|fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\()|(?:<[fF][oO][rR][mM]\\b[^>]*\\b[aA][cC][tT][iI][oO][nN]\\s*=\\s*[\\x22']?\\s*(?:[hH][tT][tT][pP]s?:)?//)",
+      "(?:(?:fetch|\\.open|navigator\\.sendBeacon|new\\s+WebSocket|new\\s+EventSource)\\s*\\(\\s*['\"`]\\s*(?:https?:)?\\/\\/(?!fonts\\.g(?:oogleapis|static)\\.com|(?:[a-z0-9-]+\\.)?gstatic\\.com|(?:[a-z0-9-]+\\.)?googleapis\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|unpkg\\.com|localhost|127\\.0\\.0\\.1|\\[::1\\])[a-z0-9.\\-]+|navigator\\.sendBeacon\\s*\\(|new\\s+WebSocket\\s*\\(|new\\s+EventSource\\s*\\()|(?:<[fF][oO][rR][mM]\\b[^>]*\\b[aA][cC][tT][iI][oO][nN]\\s*=\\s*[\\x22']?\\s*(?:[hH][tT][tT][pP]s?:)?//)",
   },
   "external-egress": {
     targets: ["js", "html"],

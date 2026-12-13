@@ -183,18 +183,14 @@ export function useRatingsImport(): RatingsImport {
       );
 
       const write = found.targets.length
-        ? await importRatingsBulk(
-            found.targets,
-            (written, failed, note) => {
-              saved = written;
-              push({
-                written,
-                failed: found.unmatched + failed,
-                ...(note ? { message: note } : {}),
-              });
-            },
-            ac.signal,
-          )
+        ? await importRatingsBulk(found.targets, (written, failed, note) => {
+            saved = written;
+            push({
+              written,
+              failed: found.unmatched + failed,
+              ...(note ? { message: note } : {}),
+            });
+          })
         : { written: 0, failed: 0 };
       saved = write.written;
       if (ac.signal.aborted) throw abortError();
