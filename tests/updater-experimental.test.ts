@@ -193,6 +193,7 @@ function harness(
     status: 200,
     nativeRaw: null as unknown,
     nativeMissing: false,
+    nativeError: null as Error | null,
     nativeWait: null as Promise<void> | null,
     downloadWait: null as Promise<void> | null,
     installPreparation: null as (() => void) | null,
@@ -271,6 +272,7 @@ function harness(
         async check(init: unknown) {
           calls.headers.push(init);
           if (config.nativeWait) await config.nativeWait;
+          if (config.nativeError) throw config.nativeError;
           return config.nativeMissing ? null : handle;
         },
       },
@@ -563,6 +565,20 @@ test("explicit stable exit never invokes the legacy inferred-beta fallback", asy
   await h.updater.checkForUpdate();
   assert.deepEqual(h.calls.headers, [undefined]);
   assert.equal(h.calls.fetchHeaders.length, 0);
+});
+
+test("a release that ships without this platform reads as up to date, any other check error still shows", async () => {
+  const intel = harness({ platform: "darwin-x86_64" });
+  intel.config.nativeError = new Error(
+    'None of the fallback platforms `["darwin-x86_64-app", "darwin-x86_64"]` were found in the response `platforms` object',
+  );
+  await intel.updater.checkForUpdate();
+  assert.equal(intel.updater.useUpdate().status, "uptodate");
+  assert.equal(intel.updater.useUpdate().panelOpen, false);
+  const offline = harness();
+  offline.config.nativeError = new Error("error sending request for url");
+  await offline.updater.checkForUpdate();
+  assert.equal(offline.updater.useUpdate().status, "error");
 });
 
 test("a prerelease install without a channel preference checks the release feed once", async () => {
