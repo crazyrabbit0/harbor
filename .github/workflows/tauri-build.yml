@@ -265,12 +265,45 @@ jobs:
           tauriScript: pnpm tauri
           args: --target ${{ matrix.platform.target }} ${{ steps.sign.outputs.config }} ${{ steps.macos-libraries.outputs.config }}
 
+      # Tauri CLI 2.10 downloads a 2024 linuxdeploy whose excludelist lacks libpipewire; 07333c6 is the build Tauri 2.12+ pins.
+      - name: Use a linuxdeploy that keeps libpipewire out of the AppImage
+        if: contains(matrix.platform.runner, 'ubuntu')
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.platform.target }}" in
+            x86_64-*) arch=x86_64 sum=36a2d7e274d12e1050d0e9ecfe11d339ed54720b2bec464c286d53f8b07f5c62 ;;
+            aarch64-*) arch=aarch64 sum=556ab80baa98e600aa80f0dcedfb70bca0e1ce7e9f147fb345be3fcc3e91b2b1 ;;
+          esac
+          dir="${XDG_CACHE_HOME:-$HOME/.cache}/tauri"
+          mkdir -p "$dir"
+          curl -fsSL --retry 5 -o "$dir/linuxdeploy-$arch.AppImage" "https://github.com/tauri-apps/binary-releases/releases/download/linuxdeploy-07333c6/linuxdeploy-$arch.AppImage"
+          echo "$sum  $dir/linuxdeploy-$arch.AppImage" | sha256sum -c -
+          chmod +x "$dir/linuxdeploy-$arch.AppImage"
+
       - name: Build Linux system packages
         if: contains(matrix.platform.runner, 'ubuntu')
         env:
           # linuxdeploy resolves the bundled JRE's libnio.so and fails unless it can see libjvm.so in lib/server.
           LD_LIBRARY_PATH: ${{ github.workspace }}/src-tauri/resources/capstan/runtime/lib/server:${{ github.workspace }}/src-tauri/target/${{ matrix.platform.target }}/release/bundle/appimage/Harbor.AppDir/usr/lib/Harbor/resources/capstan/runtime/lib/server
         run: pnpm tauri:build:linux-system --target ${{ matrix.platform.target }} --bundles deb,appimage --verbose
+
+      - name: Check the AppImage uses the host's JACK and PipeWire libraries
+        if: contains(matrix.platform.runner, 'ubuntu')
+        shell: bash
+        run: |
+          set -euo pipefail
+          appdir="src-tauri/target/${{ matrix.platform.target }}/release/bundle/appimage/Harbor.AppDir"
+          if [ ! -d "$appdir/usr/lib" ]; then
+            echo "::error::$appdir/usr/lib is missing, so the AppImage's libraries can't be checked."
+            exit 1
+          fi
+          bundled="$(find "$appdir" \( -name 'libpipewire-0.3.so*' -o -name 'libjack.so*' \) -print)"
+          if [ -n "$bundled" ]; then
+            echo "$bundled"
+            echo "::error::The AppImage bundles the libraries above. The host's libjack.so.0 then resolves against them and Harbor fails to start (Arch pipewire-jack)."
+            exit 1
+          fi
 
       - name: Sign the AppImage for the updater
         if: contains(matrix.platform.runner, 'ubuntu')
