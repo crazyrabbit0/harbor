@@ -15,7 +15,6 @@ const DEB = "Debian, Ubuntu &amp; derivatives";
 const ROWS = [
   ["Windows (x64)", "Installer", /_x64-setup\.exe$/, "Auto-updates"],
   ["macOS (Apple silicon)", "Disk image", /_aarch64\.dmg$/, MAC],
-  ["macOS (Intel)", "Disk image", /_x64\.dmg$/, MAC],
   ["Linux (x86_64)", "AppImage", /_amd64\.AppImage$/, APPIMAGE],
   ["Linux (x86_64)", "Debian package", /_amd64\.deb$/, DEB],
   [
