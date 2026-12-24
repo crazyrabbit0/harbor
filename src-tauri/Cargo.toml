@@ -1,5 +1,5 @@
 [workspace.package]
-version = "0.9.246"
+version = "0.9.247"
 
 [package]
 name = "harbor"
