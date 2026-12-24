@@ -680,8 +680,8 @@ async function writeSyncedTrack(
   isCurrent: () => boolean,
 ): Promise<boolean> {
   if (!isCurrent()) return false;
-  const filePath = await writeTempSubtitle(`autosync-${Date.now()}.${fmt}`, text);
-  if (!isCurrent()) return false;
+  const filePath = await writeTempSubtitle(`autosync-${Date.now()}.${fmt}`, text, isCurrent);
+  if (!filePath || !isCurrent()) return false;
   const added = await b.addSubtitle(filePath, undefined, `Synced (${fmt.toUpperCase()})`, true);
   if (!added || !isCurrent()) return false;
   b.setSubDelay(0);

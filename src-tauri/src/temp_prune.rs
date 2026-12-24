@@ -193,12 +193,15 @@ mod tests {
         let saved = root.join("harbor-subs").join("saved");
         std::fs::create_dir_all(&prepared).unwrap();
         std::fs::create_dir_all(&saved).unwrap();
+        let loose = prepared.with_file_name("autosync-1.srt");
         std::fs::write(prepared.join("subtitle.srt"), b"private dialogue").unwrap();
+        std::fs::write(&loose, b"private dialogue").unwrap();
         std::fs::write(saved.join("kept.srt"), b"user export").unwrap();
 
         sweep_prepared_subtitles_at(&root, SystemTime::now());
 
         assert!(prepared.join("subtitle.srt").exists());
+        assert!(loose.exists());
         assert!(saved.join("kept.srt").exists());
 
         sweep_prepared_subtitles_at(

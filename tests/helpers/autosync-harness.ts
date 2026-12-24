@@ -15,19 +15,24 @@ export function autoSyncHarness(
     trackUrl?: string;
     /** false routes every candidate through the structural rewrite path. */
     delayOnly?: boolean;
-    /** Makes every write to the temp folder fail. */
-    tempFails?: boolean;
+    /** Makes every write to the temp folder fail, once the promise settles when it is one. */
+    tempFails?: boolean | Promise<void>;
   } = {},
 ) {
   const runs: boolean[] = [];
   const calls: string[] = [];
   const added: string[] = [];
+  const written: Array<{ path: string; contents: string }> = [];
   const native = {
     "@tauri-apps/api/core": {
       convertFileSrc: (u: string) => u,
-      invoke: async (command: string, args?: { path?: string }) => {
-        if (options.tempFails && args?.path?.startsWith("/tmp/")) throw new Error("access denied");
+      invoke: async (command: string, args?: { path: string; contents: string }) => {
+        if (options.tempFails && args?.path.startsWith("/tmp/")) {
+          await options.tempFails;
+          throw new Error("access denied");
+        }
         calls.push(command);
+        if (args) written.push({ path: args.path, contents: args.contents });
       },
     },
     "@tauri-apps/api/path": {
@@ -45,8 +50,8 @@ export function autoSyncHarness(
       "@/lib/debug": { dwarn: noop },
       "@/lib/subtitles/parser": { fetchAndParse: async () => cues },
       "@/lib/subtitles/serialize": {
-        toSrt: () => (calls.push("serialize srt"), ""),
-        toVtt: () => (calls.push("serialize vtt"), ""),
+        toSrt: () => (calls.push("serialize srt"), "srt text"),
+        toVtt: () => (calls.push("serialize vtt"), "vtt text"),
       },
       "@/lib/subtitles/autosync/pipeline": {
         runAutoSync: async (_ctx: unknown, _ports: unknown, opts: { tryHarder: boolean }) => {
@@ -126,5 +131,5 @@ export function autoSyncHarness(
       authKey: null,
       subtitlePreflightSettled: true,
     });
-  return { runs, calls, added, render };
+  return { runs, calls, added, written, render };
 }

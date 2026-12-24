@@ -208,6 +208,11 @@ export function subtitleSourceIsLocal(source: string | null | undefined): boolea
   return !!source && !/^(https?|blob|data):/i.test(source);
 }
 
+/** Synced tracks and previews in folders that Harbor or the system empties. */
+export function subtitleSourceIsTemporary(source: string | null | undefined): boolean {
+  return !!source && /[\\/]harbor-subs[\\/](?:(?:prepared|preview)[\\/]|autosync-)/.test(source);
+}
+
 export function rememberedSubtitleLoadMetadata(
   remembered: RememberedSub,
   downloadAuth?: SubtitleLoadMetadata["downloadAuth"],

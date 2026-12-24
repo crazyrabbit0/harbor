@@ -610,12 +610,29 @@ test("drift correction never confirms by lexical ASR", () => {
   assert.equal(ports.confirmAsr, undefined);
 });
 
+const structuralOutcome = {
+  decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
+  tiersRun: [],
+  candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
+};
+
+test("a synced track for a media the user left is not written to app data", async () => {
+  let failTemp = () => {};
+  const tempFails = new Promise<void>((resolve) => (failTemp = resolve));
+  const h = autoSyncHarness({ outcome: structuralOutcome, delayOnly: false, tempFails });
+  h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+  for (let i = 0; i < 6; i++) await flushPromises();
+  h.render("https://media.test/b.mkv", { id: "2", lang: "en" });
+  for (let i = 0; i < 6; i++) await flushPromises();
+  failTemp();
+  for (let i = 0; i < 6; i++) await flushPromises();
+  assert.equal(h.runs.length, 2);
+  assert.equal(h.written.length, 1, "only the media on screen gets its synced track");
+  assert.deepEqual(h.added, [h.written[0].path]);
+});
+
 test("a synced track falls back to the app data folder when the temp folder fails", async () => {
-  const outcome = {
-    decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
-    tiersRun: [],
-    candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
-  };
+  const outcome = structuralOutcome;
   for (const tempFails of [false, true]) {
     const h = autoSyncHarness({ outcome, delayOnly: false, tempFails });
     const track = { id: "1", lang: "en" };
@@ -623,6 +640,7 @@ test("a synced track falls back to the app data folder when the temp folder fail
     for (let i = 0; i < 6; i++) await flushPromises();
     assert.equal(h.render("https://media.test/a.mkv", track).status, "synced");
     assert.equal(h.added.length, 1);
+    assert.deepEqual(h.written, [{ path: h.added[0], contents: "srt text" }]);
     // The startup sweep empties harbor-subs/prepared, so a synced track does not stay in app data.
     assert.match(
       h.added[0],

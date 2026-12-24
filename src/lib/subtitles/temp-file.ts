@@ -4,8 +4,9 @@ import { invoke } from "@tauri-apps/api/core";
 export async function writeTempSubtitle(
   name: string,
   text: string,
+  isCurrent: () => boolean,
   ...folders: string[]
-): Promise<string> {
+): Promise<string | null> {
   const { appDataDir, join, tempDir } = await import("@tauri-apps/api/path");
   const write = async (root: string, ...parts: string[]) => {
     const path = await join(root, "harbor-subs", ...parts, name);
@@ -15,6 +16,7 @@ export async function writeTempSubtitle(
   try {
     return await write(await tempDir(), ...folders);
   } catch {
+    if (!isCurrent()) return null;
     // The startup sweep empties only "prepared" in app data; "saved" and "selected" there are kept.
     return write(await appDataDir(), "prepared");
   }

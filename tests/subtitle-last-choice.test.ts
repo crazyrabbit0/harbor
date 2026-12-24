@@ -58,6 +58,30 @@ test("the final selected subtitle starts caching before a delayed React render o
   assert.equal(h.saved.get("fixture||")?.source, "cached-6.srt");
 });
 
+test("a picked synced track is copied out of Harbor's temporary folders, a kept file is not", async () => {
+  const pick = async (source: string) => {
+    const h = memoryControlsHarness();
+    const track = { ...six, url: source, originalUrl: undefined, externalFilename: source };
+    h.mount(track).rememberSubChoice(track);
+    await flushBridge();
+    return h.saved.get("fixture||")?.source;
+  };
+  for (const source of [
+    "C:\\Temp\\harbor-subs\\autosync-1.srt",
+    "/tmp/harbor-subs/preview/preview-1.srt",
+    "/data/harbor-subs/prepared/autosync-1.srt",
+  ]) {
+    assert.equal(await pick(source), "cached-6.srt", source);
+  }
+  for (const source of [
+    "/data/harbor-subs/saved/movie.srt",
+    "/data/harbor-subs/selected/selected-1.srt",
+    "C:\\Subs\\autosync-1.srt",
+  ]) {
+    assert.equal(await pick(source), source);
+  }
+});
+
 test("an older player cache completion cannot overwrite a newer choice after reopening", async () => {
   const h = memoryControlsHarness();
   const oldWrite = deferred<SubChoiceInput | null>();

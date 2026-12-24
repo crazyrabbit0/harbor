@@ -101,6 +101,7 @@ export function useTextSync(
     const { cues, points, nudge, segments, sourceFormat } = state;
     const previewLang = state.sourceTrack?.lang;
     const generation = ++previewGeneration.current;
+    const isCurrent = () => generation === previewGeneration.current;
     regenTimer.current = window.setTimeout(() => {
       void (async () => {
         {
@@ -110,14 +111,15 @@ export function useTextSync(
             text,
             sourceFormat,
             `preview-${crypto.randomUUID()}`,
+            isCurrent,
           );
-          if (path && generation === previewGeneration.current) {
+          if (path && isCurrent()) {
             previewSelected.current = true;
             await b.addSubtitle(path, previewLang, "Preview", true, {
               provider: "Harbor Live Sync",
               providerDerived: false,
             });
-            if (generation === previewGeneration.current) b.setSubDelay(0);
+            if (isCurrent()) b.setSubDelay(0);
           }
         }
       })().catch(() => {
@@ -265,7 +267,7 @@ export function useTextSync(
       const corrected = applyLinear(cues, cur.points, cur.nudge, cur.segments);
       const text = serializeCues(corrected, cur.sourceFormat);
       const fileName = `${syncedFileName(metaIdRef.current, cur.sourceTrack)}-${crypto.randomUUID()}`;
-      const path = await writeSubtitleFile(text, cur.sourceFormat, fileName, true);
+      const path = await writeSubtitleFile(text, cur.sourceFormat, fileName);
       if (session !== sessionGeneration.current || b !== bridgeRef.current) {
         return { ok: false, reason: "cancelled" };
       }
@@ -368,16 +370,19 @@ function syncedFileName(metaId: string, track: TrackInfo | null): string {
   return `synced-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 }
 
+/** Saves a synced subtitle for good, or as a temporary preview when `previewIsCurrent` is given. */
 async function writeSubtitleFile(
   text: string,
   ext: "srt" | "vtt",
-  name?: string,
-  persistent = false,
+  name: string,
+  previewIsCurrent?: () => boolean,
 ): Promise<string | null> {
   if (typeof window === "undefined" || !("__TAURI_INTERNALS__" in window)) return null;
-  const fileName = `${name ?? "preview"}.${ext}`;
+  const fileName = `${name}.${ext}`;
   try {
-    if (!persistent) return await writeTempSubtitle(fileName, text, "preview");
+    if (previewIsCurrent) {
+      return await writeTempSubtitle(fileName, text, previewIsCurrent, "preview");
+    }
     const pathMod = await import("@tauri-apps/api/path");
     const filePath = await pathMod.join(
       await pathMod.appDataDir(),
