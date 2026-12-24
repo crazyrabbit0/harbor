@@ -399,7 +399,9 @@ test("native prepared subtitle files use private per-file storage", async () => 
   assert.deepEqual(calls[3], ["remove", mkdir[1], { recursive: true }]);
 });
 
-function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch") {
+function nativePreparation(
+  fail: "tempDir" | "emptyTempDir" | "mkdir" | "write" | "both" | "fetch",
+) {
   const writes: string[] = [];
   const removed: string[] = [];
   const writtenBytes: Uint8Array[] = [];
@@ -421,7 +423,7 @@ function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch
       "@tauri-apps/api/path": {
         tempDir: async () => {
           if (fail === "tempDir") throw new Error("temp path unavailable");
-          return "T";
+          return fail === "emptyTempDir" ? "" : "T";
         },
         appDataDir: async () => "A",
         join: async (...parts: string[]) => parts.join("/"),
@@ -454,7 +456,7 @@ function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch
 }
 
 test("native preparation retries local storage with the same validated Arabic bytes", async () => {
-  for (const failure of ["tempDir", "mkdir", "write"] as const) {
+  for (const failure of ["tempDir", "emptyTempDir", "mkdir", "write"] as const) {
     const h = nativePreparation(failure);
     const result = await h.run();
     assert.equal(h.downloads(), 1);
@@ -483,6 +485,23 @@ test("native preparation distinguishes storage failures from transport failures"
   await assert.rejects(network.run(), { reason: "network-error" });
   assert.equal(network.downloads(), 1);
   assert.deepEqual(network.writes, []);
+});
+
+test("a temporary subtitle goes to app data when the temp path is empty", async () => {
+  const written: string[] = [];
+  const temp = loadModule("src/lib/subtitles/temp-file.ts", {
+    "@tauri-apps/api/core": {
+      invoke: async (_: string, args: { path: string }) => void written.push(args.path),
+    },
+    "@tauri-apps/api/path": {
+      tempDir: async () => "",
+      appDataDir: async () => "A",
+      join: async (...parts: string[]) => parts.join("/"),
+    },
+  });
+  const path = await temp.writeTempSubtitle("x.srt", english, () => true);
+  assert.equal(path, "A/harbor-subs/prepared/x.srt");
+  assert.deepEqual(written, [path]);
 });
 
 test("each prepared subtitle gets its own folder", async () => {
@@ -516,10 +535,12 @@ test("a page that cannot make subtitle URLs reports not-supported, not a storage
 test("the native shells sweep leftover prepared subtitles at startup", () => {
   // Rust source: nothing here can run it, so the wiring lines stay text checks.
   const rust = (file: string) =>
-    readFileSync(new URL(`../src-tauri/src/${file}`, import.meta.url), "utf8");
+    readFileSync(new URL(`../src-tauri/src/${file}`, import.meta.url), "utf8")
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(rust("temp_prune.rs"), /sweep_prepared_subtitles\(&dir\);/);
   for (const shell of ["lib.rs", "mobile.rs"]) {
-    const swept = /^(?!\s*\/\/).*\btemp_prune::sweep_app_data\(/m.test(rust(shell));
+    const swept = /\btemp_prune::sweep_app_data\(&handle\)/.test(rust(shell));
     assert.ok(swept, `${shell} sweeps the app data folder`);
   }
 });

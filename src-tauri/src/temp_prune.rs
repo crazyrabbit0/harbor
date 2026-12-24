@@ -38,7 +38,6 @@ fn sweep_prepared_subtitles_at(temp_dir: &std::path::Path, now: SystemTime) {
             let _ = std::fs::remove_file(entry.path());
         }
     }
-    let _ = std::fs::remove_dir(&prepared);
 }
 
 fn sweep_prepared_subtitles(root: &std::path::Path) {
@@ -209,7 +208,9 @@ mod tests {
             SystemTime::now() + ORPHAN_MAX_AGE + Duration::from_secs(1),
         );
 
-        assert!(!root.join("harbor-subs").join("prepared").exists());
+        // The app may be adding a subtitle right now, so the folder itself stays.
+        let left = std::fs::read_dir(root.join("harbor-subs").join("prepared")).unwrap();
+        assert_eq!(left.count(), 0);
         assert!(saved.join("kept.srt").exists());
         std::fs::remove_dir_all(root).unwrap();
     }

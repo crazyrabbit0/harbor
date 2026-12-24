@@ -9,6 +9,7 @@ export async function writeTempSubtitle(
 ): Promise<string | null> {
   const { appDataDir, join, tempDir } = await import("@tauri-apps/api/path");
   const write = async (root: string, ...parts: string[]) => {
+    if (!root) throw new Error("folder path is empty");
     const path = await join(root, "harbor-subs", ...parts, name);
     await invoke("save_text_file", { path, contents: text });
     return path;

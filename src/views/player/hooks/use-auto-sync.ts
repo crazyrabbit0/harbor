@@ -4,6 +4,7 @@ import type { PlayerBridge, PlayerSnapshot, TrackInfo } from "@/lib/player/bridg
 import type { PlayerSrc } from "@/lib/view";
 import type { Settings } from "@/lib/settings";
 import { dwarn } from "@/lib/debug";
+import { randomUuid } from "@/lib/uuid";
 import { fetchAndParse, type SubCue } from "@/lib/subtitles/parser";
 import { toSrt, toVtt } from "@/lib/subtitles/serialize";
 import { writeTempSubtitle } from "@/lib/subtitles/temp-file";
@@ -133,7 +134,7 @@ export function useAutoSync(params: {
   const driftTimerRef = useRef<number | null>(null);
   const progressiveRef = useRef<ProgressiveHandle | null>(null);
   const bestScoreRef = useRef(-1);
-  const retryRef = useRef<(() => void) | null>(null);
+  const retryRef = useRef<(() => Promise<void>) | null>(null);
   const activeDisposeRef = useRef<(() => void) | null>(null);
   const lastReportRef = useRef<{
     ctx: PipelineContext;
@@ -293,13 +294,20 @@ export function useAutoSync(params: {
       dwarn(
         `[auto-sync] decision=${dec} reason="${o.decision.reason}" tiers=[${o.tiersRun.join(",")}] bestEffort=${o.bestEffort ?? false}`,
       );
+      const synced = appliedRef.current.transform !== null;
+      // A retry that finds nothing better leaves the earlier sync in place.
+      const settle = (otherwise: AutoSyncStatus) =>
+        setStatus((current) => {
+          if (!synced) return otherwise;
+          return current === "analyzing" ? "synced" : current;
+        });
       if (dec === "refuse") {
-        if (!appliedRef.current.transform) setStatus("declined");
+        settle("declined");
         return;
       }
       if (dec === "offer") {
         setOffer(o);
-        if (!appliedRef.current.transform) setStatus("offer");
+        settle("offer");
         return;
       }
       const score = outcomeScore(o);
@@ -316,9 +324,10 @@ export function useAutoSync(params: {
         void runWithSubtitleFpsReset(
           async () => {
             if (!isCurrent()) return;
-            bestScoreRef.current = score;
             setOffer(null);
-            const applied = await applySwap(b, automaticSwap, os, isCurrent);
+            const applied = await holdBestScore(bestScoreRef, score, isCurrent, () =>
+              applySwap(b, automaticSwap, os, isCurrent),
+            );
             if (!isCurrent()) return;
             if (applied) appliedRef.current.changed = true;
             setStatus(applied ? "synced" : "error");
@@ -335,10 +344,15 @@ export function useAutoSync(params: {
         async () => {
           if (!isCurrent()) return;
           if (!o.bestEffort && score <= bestScoreRef.current) return;
-          bestScoreRef.current = score;
           setOffer(null);
-          const applied = await applyTransform(b, cues, fmt, t, isCurrent);
-          if (!applied || !isCurrent()) return;
+          const applied = await holdBestScore(bestScoreRef, score, isCurrent, () =>
+            applyTransform(b, cues, fmt, t, isCurrent),
+          );
+          if (cancelled.current || !isCurrent()) return;
+          if (!applied) {
+            setStatus("error");
+            return;
+          }
           setStatus(o.bestEffort ? "best-effort" : "synced");
           startDrift(b, cues);
         },
@@ -478,7 +492,7 @@ export function useAutoSync(params: {
                 },
               });
               retryRef.current = () =>
-                void runAutoSync(ctx, basePorts, pipelineOptions(true))
+                runAutoSync(ctx, basePorts, pipelineOptions(true))
                   .then(resolveOutcome)
                   .then(applyAndCapture);
             } else {
@@ -490,7 +504,7 @@ export function useAutoSync(params: {
                 );
                 applyAndCapture(outcome);
               };
-              retryRef.current = () => void runDirect(true);
+              retryRef.current = () => runDirect(true);
               await runDirect(force);
             }
           };
@@ -575,14 +589,14 @@ export function useAutoSync(params: {
       return;
     }
     const statusScope = statusScopeRef.current;
+    const isCurrent = () => retryRef.current === action && isCurrentAutoSyncScope(statusScope);
+    // The user asked for another result, so an equal score must not be dropped.
+    bestScoreRef.current = -1;
     setStatus("analyzing");
-    void runWithSubtitleFpsReset(
-      () => {
-        if (retryRef.current === action) action();
-      },
-      undefined,
-      () => isCurrentAutoSyncScope(statusScope),
-    );
+    void runWithSubtitleFpsReset(action, undefined, isCurrent).catch((error) => {
+      dwarn("[auto-sync] retry failed", error);
+      if (isCurrent()) setStatus("error");
+    });
   };
 
   const run = () => {
@@ -643,7 +657,11 @@ export function useAutoSync(params: {
         const selectedTrack =
           liveSnapRef.current.subtitleTracks.find((track) => track.selected) ?? null;
         const applied = await applyTransform(b, cues, formatOf(b, selectedTrack), t, isCurrent);
-        if (!applied || !isCurrent()) return;
+        if (!isCurrent()) return;
+        if (!applied) {
+          setStatus("error");
+          return;
+        }
         setStatus("synced");
         startDrift(b, cues);
       },
@@ -673,6 +691,24 @@ export function useAutoSync(params: {
   };
 }
 
+/** Counts `score` as the best while `apply` runs and takes it back when nothing was applied. */
+async function holdBestScore(
+  best: RefObject<number>,
+  score: number,
+  isCurrent: () => boolean,
+  apply: () => Promise<boolean>,
+): Promise<boolean> {
+  const previous = best.current;
+  best.current = score;
+  let applied = false;
+  try {
+    applied = await apply();
+    return applied;
+  } finally {
+    if (!applied && isCurrent() && best.current === score) best.current = previous;
+  }
+}
+
 async function writeSyncedTrack(
   b: PlayerBridge,
   text: string,
@@ -680,7 +716,7 @@ async function writeSyncedTrack(
   isCurrent: () => boolean,
 ): Promise<boolean> {
   if (!isCurrent()) return false;
-  const filePath = await writeTempSubtitle(`autosync-${Date.now()}.${fmt}`, text, isCurrent);
+  const filePath = await writeTempSubtitle(`autosync-${randomUuid()}.${fmt}`, text, isCurrent);
   if (!filePath || !isCurrent()) return false;
   const added = await b.addSubtitle(filePath, undefined, `Synced (${fmt.toUpperCase()})`, true);
   if (!added || !isCurrent()) return false;

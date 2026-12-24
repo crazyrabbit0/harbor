@@ -496,7 +496,9 @@ async function defaultCreatePlayable(
       import("@tauri-apps/plugin-fs"),
     ]);
     const writeUnder = async (root: () => Promise<string>) => {
-      const dir = await join(await root(), "harbor-subs", "prepared");
+      const base = await root();
+      if (!base) throw new Error("folder path is empty");
+      const dir = await join(base, "harbor-subs", "prepared");
       await fs.mkdir(dir, { recursive: true, mode: 0o700 });
       const privateDir = await join(dir, randomUuid());
       // Only clean up a directory this attempt created.
