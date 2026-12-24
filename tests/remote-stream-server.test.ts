@@ -68,7 +68,14 @@ test("a server name that resolves to a link-local address is allowed", async () 
 });
 
 test("a private server name stays out of the diagnostics", async () => {
-  const names = ["living-room.local", "my-pc.tail1234.ts.net", "homeserver"];
+  const names = [
+    "living-room.local",
+    "my-pc.tail1234.ts.net",
+    "homeserver",
+    "nas.local.",
+    "box.fritz.box",
+    "pc.localdomain",
+  ];
   for (const name of names) await server.probeStremioServer(true, `http://${name}:11470`);
   await server.probeStremioServer(true, "http://streams.example.com:11470");
   const report = formatBridgeSection(bridgeRows()).join("\n");
@@ -82,9 +89,11 @@ test("a server that answers with an error is not ready", async () => {
   assert.equal(await server.probeStremioServer(true, SERVER), false);
 });
 
-test("a web page at the address is not a streaming server", async () => {
-  reply = () => ({ status: 200, body: "<!doctype html><title>Router</title>" });
-  assert.equal(await server.probeStremioServer(true, SERVER), false);
+test("a web page or a JSON list at the address is not a streaming server", async () => {
+  for (const body of ["<!doctype html><title>Router</title>", [], null]) {
+    reply = () => ({ status: 200, body });
+    assert.equal(await server.probeStremioServer(true, SERVER), false, JSON.stringify(body));
+  }
 });
 
 test("the server's file list is read outside the webview", async () => {
@@ -108,7 +117,7 @@ test("stats come from the server and a server without them is not down", async (
   const known = await fetchEngineStats(HASH, 1, null, undefined, stream);
   assert.equal(known.kind === "ok" && known.stats.peers, 4);
   assert.equal(calls[0].url, `${stream}/stats.json`);
-  assert.equal(calls[0].timeoutMs, 3000);
+  assert.equal(calls[0].timeoutMs, 5000);
   assert.equal(calls[0].allowLocalNetwork, true);
 
   for (const [status, kind] of [
@@ -123,7 +132,7 @@ test("stats come from the server and a server without them is not down", async (
   }
 });
 
-test("a server that stops answering gets one stats request at a time and counts as down within 20 s", async (t) => {
+test("a server that stops answering gets one stats request at a time and counts as down within 25 s", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"] });
   let open = 0;
   let mostOpen = 0;
@@ -146,7 +155,7 @@ test("a server that stops answering gets one stats request at a time and counts 
   );
   const args = { url: `${SERVER}/${HASH}/1`, infoHash: HASH, fileIdx: 1, active: true };
   hook.render(args);
-  for (let passed = 0; passed < 20_000; passed += 500) {
+  for (let passed = 0; passed < 25_000; passed += 500) {
     await settle();
     t.mock.timers.tick(500);
   }

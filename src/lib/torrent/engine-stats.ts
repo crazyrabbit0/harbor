@@ -22,7 +22,7 @@ export type StatsFetch = { kind: "ok"; stats: EngineStats } | { kind: "empty" } 
 const GENUINE_FAILURE_WINDOW_MS = 22_000;
 const COLD_CONNECT_DEADLINE_MS = 45_000;
 const ENGINE_DOWN_STRIKES = 4;
-const STATS_TIMEOUT_MS = 3_000;
+const STATS_TIMEOUT_MS = 5_000;
 
 function num(o: Record<string, unknown>, ...keys: string[]): number {
   for (const k of keys) {

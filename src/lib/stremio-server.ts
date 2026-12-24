@@ -59,7 +59,7 @@ export function fetchFromServer(
 export async function isStreamServerReply(res: Response): Promise<boolean> {
   if (!res.ok) return false;
   const body: unknown = await res.json().catch(() => null);
-  return !!body && typeof body === "object";
+  return !!body && typeof body === "object" && !Array.isArray(body);
 }
 
 let probeCache: { ok: boolean; at: number; base: string } | null = null;
