@@ -72,8 +72,6 @@ jobs:
     needs: prepare
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 120
-    # Homebrew stopped building Intel bottles in September 2026, so a release ships without Intel when that build fails.
-    continue-on-error: ${{ matrix.platform.target == 'x86_64-apple-darwin' }}
     strategy:
       fail-fast: false
       matrix:
@@ -85,10 +83,6 @@ jobs:
           - name: macOS-AppleSilicon
             runner: macos-15
             target: aarch64-apple-darwin
-            bundle: dmg
-          - name: macOS-Intel
-            runner: macos-15-intel
-            target: x86_64-apple-darwin
             bundle: dmg
           - name: Linux-x86_64
             runner: ubuntu-24.04

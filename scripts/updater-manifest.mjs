@@ -12,12 +12,9 @@ if (!version || !dir || !sigDir || !notesFile) {
 }
 
 const base = `https://github.com/crazyrabbit0/harbor/releases/download/v${version}`;
-// The macOS Intel build may fail (tauri-build.yml), so a release can ship without it.
-const OPTIONAL = new Set(["darwin-x86_64"]);
 const PLATFORMS = {
   "windows-x86_64": `Harbor_${version}_x64-setup.exe`,
   "darwin-aarch64": `Harbor_${version}_aarch64.app.tar.gz`,
-  "darwin-x86_64": `Harbor_${version}_x86_64.app.tar.gz`,
   "linux-x86_64": `Harbor_${version}_amd64.AppImage`,
   "linux-aarch64": `Harbor_${version}_aarch64.AppImage`,
 };
@@ -26,10 +23,6 @@ const platforms = {};
 for (const [key, file] of Object.entries(PLATFORMS)) {
   const sig = join(sigDir, `${file}.sig`);
   if (!existsSync(join(dir, file)) || !existsSync(sig)) {
-    if (OPTIONAL.has(key)) {
-      console.warn(`no signed ${file}, so ${key} is left out`);
-      continue;
-    }
     console.error(`missing ${file} or its signature`);
     process.exit(1);
   }
