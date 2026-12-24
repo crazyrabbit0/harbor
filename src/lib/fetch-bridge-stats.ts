@@ -31,9 +31,13 @@ declare global {
   }
 }
 
+// A machine's name on a home network or tailnet can identify the user, so reports don't carry it.
+const PRIVATE_NAME = /^(?!localhost$|\[)[^.]+$|\.(?:local|lan|home|internal|home\.arpa|ts\.net)$/i;
+
 function hostOf(url: string): string {
   try {
-    return new URL(url).hostname || "other";
+    const host = new URL(url).hostname;
+    return PRIVATE_NAME.test(host) ? "<local>" : host || "other";
   } catch {
     return "other";
   }

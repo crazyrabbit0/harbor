@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { CastServerStatus } from "@/lib/generated/cast-server-ipc";
+import { safeFetchBytes } from "@/lib/safe-fetch";
 import { storedSettings } from "@/lib/stored-settings";
 
 export const DEFAULT_BUNDLED_PORT = 11470;
@@ -43,6 +44,22 @@ export function isBundledEngineUrl(url: string | undefined | null): boolean {
 export function isLocalEngineUrl(url: string | undefined | null): boolean {
   if (!url) return false;
   return /^https?:\/\/(127\.0\.0\.1|localhost):\d+\/stream\//i.test(url);
+}
+
+// Harbor's own server sends no CORS headers, so the webview can't read its replies from another machine.
+export function fetchFromServer(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  return isTauri ? safeFetchBytes(url, init, timeoutMs, undefined, true) : fetch(url, init);
+}
+
+// A router or NAS page also answers with 200, but not with a JSON object.
+export async function isStreamServerReply(res: Response): Promise<boolean> {
+  if (!res.ok) return false;
+  const body: unknown = await res.json().catch(() => null);
+  return !!body && typeof body === "object";
 }
 
 let probeCache: { ok: boolean; at: number; base: string } | null = null;
@@ -121,12 +138,13 @@ async function httpProbe(force: boolean, base: string): Promise<boolean> {
   try {
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), PROBE_TIMEOUT_MS);
-    const res = await fetch(`${base}/settings`, {
-      method: "GET",
-      signal: ctrl.signal,
-    });
+    const res = await fetchFromServer(
+      `${base}/settings`,
+      { method: "GET", signal: ctrl.signal },
+      PROBE_TIMEOUT_MS,
+    );
+    const ok = await isStreamServerReply(res);
     window.clearTimeout(timer);
-    const ok = res.ok;
     if (ok) probeCache = { ok, at: Date.now(), base };
     else probeCache = null;
     return ok;
