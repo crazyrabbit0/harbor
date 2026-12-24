@@ -6,6 +6,7 @@ import type { SubCue } from "@/lib/subtitles/parser";
 import { getCuesAnySource } from "@/lib/subtitles/extract";
 import { toSrt, toVtt } from "@/lib/subtitles/serialize";
 import type { SubChoiceInput } from "@/lib/subtitles/subtitle-memory";
+import { writeTempSubtitle } from "@/lib/subtitles/temp-file";
 import { applyLinear, deltaFn, type SyncPoint, type SyncSegment } from "@/lib/subtitles/text-sync";
 import { writePlayerPrefs } from "@/lib/player-prefs";
 
@@ -374,12 +375,16 @@ async function writeSubtitleFile(
   persistent = false,
 ): Promise<string | null> {
   if (typeof window === "undefined" || !("__TAURI_INTERNALS__" in window)) return null;
+  const fileName = `${name ?? "preview"}.${ext}`;
   try {
+    if (!persistent) return await writeTempSubtitle(fileName, text, "preview");
     const pathMod = await import("@tauri-apps/api/path");
-    const root = persistent ? await pathMod.appDataDir() : await pathMod.tempDir();
-    const dir = await pathMod.join(root, "harbor-subs", persistent ? "saved" : "preview");
-    const fileName = `${name ?? "preview"}.${ext}`;
-    const filePath = await pathMod.join(dir, fileName);
+    const filePath = await pathMod.join(
+      await pathMod.appDataDir(),
+      "harbor-subs",
+      "saved",
+      fileName,
+    );
     await invoke("save_text_file", { path: filePath, contents: text });
     return filePath;
   } catch {

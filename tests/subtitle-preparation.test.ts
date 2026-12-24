@@ -485,11 +485,41 @@ test("native preparation distinguishes storage failures from transport failures"
   assert.deepEqual(network.writes, []);
 });
 
-test("the native shell sweeps leftover prepared subtitles at startup", () => {
-  // Rust source: nothing here can run it, so the single wiring line stays a text check.
-  const pruneSource = readFileSync(
-    new URL("../src-tauri/src/temp_prune.rs", import.meta.url),
-    "utf8",
+test("each prepared subtitle gets its own folder", async () => {
+  const h = nativePreparation("tempDir");
+  const first = await h.run();
+  const second = await h.run();
+  assert.notEqual(first.playableUrl, second.playableUrl);
+});
+
+test("a page that cannot make subtitle URLs reports not-supported, not a storage failure", async () => {
+  const web = loadModule(
+    "src/lib/subtitles/prepare.ts",
+    {
+      "@/lib/safe-fetch": { safeFetchBytes: async () => new Response() },
+      "@/lib/uuid": { randomUuid },
+      "./language": language,
+      "./encoding": encoding,
+      "./parser": parser,
+    },
+    { window: {}, Blob: undefined },
   );
-  assert.match(pruneSource, /sweep_prepared_subtitles\(&dir\);/);
+  await assert.rejects(
+    web.prepareSubtitleBytes("https://example.test/a.srt", strToU8(english), {
+      format: "srt",
+      language: "en",
+    }),
+    { reason: "not-supported" },
+  );
+});
+
+test("the native shells sweep leftover prepared subtitles at startup", () => {
+  // Rust source: nothing here can run it, so the wiring lines stay text checks.
+  const rust = (file: string) =>
+    readFileSync(new URL(`../src-tauri/src/${file}`, import.meta.url), "utf8");
+  assert.match(rust("temp_prune.rs"), /sweep_prepared_subtitles\(&dir\);/);
+  for (const shell of ["lib.rs", "mobile.rs"]) {
+    const swept = /^(?!\s*\/\/).*\btemp_prune::sweep_app_data\(/m.test(rust(shell));
+    assert.ok(swept, `${shell} sweeps the app data folder`);
+  }
 });

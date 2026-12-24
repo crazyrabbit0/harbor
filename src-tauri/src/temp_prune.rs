@@ -41,8 +41,16 @@ fn sweep_prepared_subtitles_at(temp_dir: &std::path::Path, now: SystemTime) {
     let _ = std::fs::remove_dir(&prepared);
 }
 
-pub(crate) fn sweep_prepared_subtitles(temp_dir: &std::path::Path) {
-    sweep_prepared_subtitles_at(temp_dir, SystemTime::now());
+fn sweep_prepared_subtitles(root: &std::path::Path) {
+    sweep_prepared_subtitles_at(root, SystemTime::now());
+}
+
+/// Subtitles are prepared under app data when the temp folder cannot be used.
+pub fn sweep_app_data(app: &tauri::AppHandle) {
+    use tauri::Manager;
+    if let Ok(dir) = app.path().app_data_dir() {
+        sweep_prepared_subtitles(&dir);
+    }
 }
 
 pub fn sweep_temp() {

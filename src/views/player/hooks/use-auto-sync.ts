@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { convertFileSrc } from "@tauri-apps/api/core";
 import type { PlayerBridge, PlayerSnapshot, TrackInfo } from "@/lib/player/bridge";
 import type { PlayerSrc } from "@/lib/view";
 import type { Settings } from "@/lib/settings";
 import { dwarn } from "@/lib/debug";
 import { fetchAndParse, type SubCue } from "@/lib/subtitles/parser";
 import { toSrt, toVtt } from "@/lib/subtitles/serialize";
+import { writeTempSubtitle } from "@/lib/subtitles/temp-file";
 import {
   runAutoSync,
   type PipelineContext,
@@ -679,10 +680,7 @@ async function writeSyncedTrack(
   isCurrent: () => boolean,
 ): Promise<boolean> {
   if (!isCurrent()) return false;
-  const pathMod = await import("@tauri-apps/api/path");
-  const dir = await pathMod.join(await pathMod.tempDir(), "harbor-subs");
-  const filePath = await pathMod.join(dir, `autosync-${Date.now()}.${fmt}`);
-  await invoke("save_text_file", { path: filePath, contents: text });
+  const filePath = await writeTempSubtitle(`autosync-${Date.now()}.${fmt}`, text);
   if (!isCurrent()) return false;
   const added = await b.addSubtitle(filePath, undefined, `Synced (${fmt.toUpperCase()})`, true);
   if (!added || !isCurrent()) return false;

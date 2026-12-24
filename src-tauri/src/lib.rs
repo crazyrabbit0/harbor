@@ -997,9 +997,7 @@ pub fn run() {
                     if let Ok(base) = handle.path().app_cache_dir() {
                         let _ = temp_prune::sweep_mpv_cache(base.join("mpv-cache"));
                     }
-                    if let Ok(base) = handle.path().app_data_dir() {
-                        temp_prune::sweep_prepared_subtitles(&base);
-                    }
+                    temp_prune::sweep_app_data(&handle);
                 });
             }
             media_controls::ensure_started_on_setup(&app.handle());

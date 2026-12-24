@@ -1,6 +1,6 @@
 import { emptySnapshot } from "../../src/lib/player/bridge.ts";
 import * as subtitleFps from "../../src/lib/player/subtitle-fps.ts";
-import { hookHarness } from "./hook-harness.ts";
+import { hookHarness, loadModule } from "./hook-harness.ts";
 
 const noop = () => {};
 const cues = Array.from({ length: 6 }, (_, i) => ({ start: i * 5, end: i * 5 + 2, text: `${i}` }));
@@ -15,22 +15,33 @@ export function autoSyncHarness(
     trackUrl?: string;
     /** false routes every candidate through the structural rewrite path. */
     delayOnly?: boolean;
+    /** Makes every write to the temp folder fail. */
+    tempFails?: boolean;
   } = {},
 ) {
   const runs: boolean[] = [];
   const calls: string[] = [];
+  const added: string[] = [];
+  const native = {
+    "@tauri-apps/api/core": {
+      convertFileSrc: (u: string) => u,
+      invoke: async (command: string, args?: { path?: string }) => {
+        if (options.tempFails && args?.path?.startsWith("/tmp/")) throw new Error("access denied");
+        calls.push(command);
+      },
+    },
+    "@tauri-apps/api/path": {
+      join: async (...parts: string[]) => parts.join("/"),
+      tempDir: async () => "/tmp",
+      appDataDir: async () => "/data",
+    },
+  };
   const h = hookHarness(
     "src/views/player/hooks/use-auto-sync.ts",
     "useAutoSync",
     {
-      "@tauri-apps/api/core": {
-        convertFileSrc: (u: string) => u,
-        invoke: async (command: string) => void calls.push(command),
-      },
-      "@tauri-apps/api/path": {
-        join: async (...parts: string[]) => parts.join("/"),
-        tempDir: async () => "/tmp",
-      },
+      ...native,
+      "@/lib/subtitles/temp-file": loadModule("src/lib/subtitles/temp-file.ts", native),
       "@/lib/debug": { dwarn: noop },
       "@/lib/subtitles/parser": { fetchAndParse: async () => cues },
       "@/lib/subtitles/serialize": {
@@ -88,7 +99,7 @@ export function autoSyncHarness(
     getSelectedTrackUrl: () => options.trackUrl ?? "https://subs.test/track.srt",
     setSubDelay: (sec: number) => calls.push(`delay ${sec}`),
     setSubtitleTrack: (id: string) => calls.push(`track ${id}`),
-    addSubtitle: async () => (calls.push("add"), true),
+    addSubtitle: async (path: string) => (calls.push("add"), added.push(path), true),
   };
   const bridgeRef = { current: bridge };
   const settings = {
@@ -115,5 +126,5 @@ export function autoSyncHarness(
       authKey: null,
       subtitlePreflightSettled: true,
     });
-  return { runs, calls, render };
+  return { runs, calls, added, render };
 }

@@ -610,6 +610,29 @@ test("drift correction never confirms by lexical ASR", () => {
   assert.equal(ports.confirmAsr, undefined);
 });
 
+test("a synced track falls back to the app data folder when the temp folder fails", async () => {
+  const outcome = {
+    decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
+    tiersRun: [],
+    candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
+  };
+  for (const tempFails of [false, true]) {
+    const h = autoSyncHarness({ outcome, delayOnly: false, tempFails });
+    const track = { id: "1", lang: "en" };
+    h.render("https://media.test/a.mkv", track);
+    for (let i = 0; i < 6; i++) await flushPromises();
+    assert.equal(h.render("https://media.test/a.mkv", track).status, "synced");
+    assert.equal(h.added.length, 1);
+    // The startup sweep empties harbor-subs/prepared, so a synced track does not stay in app data.
+    assert.match(
+      h.added[0],
+      tempFails
+        ? /^\/data\/harbor-subs\/prepared\/autosync-\d+\.srt$/
+        : /^\/tmp\/harbor-subs\/autosync-\d+\.srt$/,
+    );
+  }
+});
+
 test("ASS/SSA tracks are refused before any structural cue rewrite", async () => {
   const apply = {
     decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
