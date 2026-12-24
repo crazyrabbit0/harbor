@@ -1,5 +1,6 @@
 import {
   DEFAULT_BUNDLED_PORT,
+  fetchFromServer,
   getStremioServerUrl,
   isBundledEngineUrl,
   remoteStreamServerUrl,
@@ -92,16 +93,20 @@ export async function createAndListFiles(
       ? { season: seriesInfo.season, episode: seriesInfo.episode }
       : {};
   try {
-    const res = await fetch(`${base ?? getStremioServerUrl()}/${hash}/create`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        torrent: { infoHash: hash },
-        peerSearch: { sources: [`dht:${hash}`, ...trackers], min: 40, max: 200 },
-        guessFileIdx,
-      }),
-      signal: ctrl.signal,
-    });
+    const res = await fetchFromServer(
+      `${base ?? getStremioServerUrl()}/${hash}/create`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          torrent: { infoHash: hash },
+          peerSearch: { sources: [`dht:${hash}`, ...trackers], min: 40, max: 200 },
+          guessFileIdx,
+        }),
+        signal: ctrl.signal,
+      },
+      timeoutMs,
+    );
     if (!res.ok) return null;
     const json = (await res.json()) as {
       files?: RawFile[];

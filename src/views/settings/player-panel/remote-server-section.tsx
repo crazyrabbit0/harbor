@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { t as tr } from "@/lib/i18n";
 import { useT } from "@/lib/i18n";
+import { fetchFromServer, isStreamServerReply } from "@/lib/stremio-server";
 import { Section, ToggleRow } from "../shared";
 import { ROW_ACTION, ROW_DESC, SettingGroup, SettingRow } from "../kit";
 import { BADGE_BASE } from "./choice";
@@ -25,13 +26,19 @@ function normalizeServerUrl(raw: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
 }
 
+const TEST_TIMEOUT_MS = 1500;
+
 async function probeServer(url: string): Promise<TestResult> {
   const started = performance.now();
   const ctrl = new AbortController();
-  const timer = window.setTimeout(() => ctrl.abort(), 1500);
+  const timer = window.setTimeout(() => ctrl.abort(), TEST_TIMEOUT_MS);
   try {
-    const res = await fetch(`${url}/settings`, { method: "GET", signal: ctrl.signal });
-    if (!res.ok)
+    const res = await fetchFromServer(
+      `${url}/settings`,
+      { method: "GET", signal: ctrl.signal },
+      TEST_TIMEOUT_MS,
+    );
+    if (!(await isStreamServerReply(res)))
       return {
         ok: false,
         message: tr("The server answered with status {status}. Is that a streaming server?", {

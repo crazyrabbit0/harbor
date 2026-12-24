@@ -1,4 +1,9 @@
-import { engineBaseFor, getStremioServerUrl, isLocalEngineUrl } from "@/lib/stremio-server";
+import {
+  engineBaseFor,
+  fetchFromServer,
+  getStremioServerUrl,
+  isLocalEngineUrl,
+} from "@/lib/stremio-server";
 import { torrentEngineStats } from "@/lib/torrent/local-engine";
 
 export type EngineStats = {
@@ -17,6 +22,7 @@ export type StatsFetch = { kind: "ok"; stats: EngineStats } | { kind: "empty" } 
 const GENUINE_FAILURE_WINDOW_MS = 22_000;
 const COLD_CONNECT_DEADLINE_MS = 45_000;
 const ENGINE_DOWN_STRIKES = 4;
+const STATS_TIMEOUT_MS = 5_000;
 
 function num(o: Record<string, unknown>, ...keys: string[]): number {
   for (const k of keys) {
@@ -91,10 +97,13 @@ export async function fetchEngineStats(
     }
   }
   try {
-    const res = await fetch(
+    const res = await fetchFromServer(
       `${url ? engineBaseFor(url) : getStremioServerUrl()}/${infoHash.toLowerCase()}/${fileIdx}/stats.json`,
       { signal },
+      STATS_TIMEOUT_MS,
     );
+    // A Harbor server streams but has no stats page, which must not count as a server that is down.
+    if (res.status === 404) return { kind: "empty" };
     if (!res.ok) return { kind: "down" };
     const body = (await res.json()) as unknown;
     if (!body || typeof body !== "object" || Object.keys(body as object).length === 0) {
