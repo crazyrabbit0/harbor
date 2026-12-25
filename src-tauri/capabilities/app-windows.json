@@ -39,15 +39,28 @@
         },
         {
           "identifier": "fs:allow-mkdir",
-          "allow": [{ "path": "$APPDATA" }, { "path": "$TEMP/harbor-subs/**" }]
+          "allow": [
+            { "path": "$APPDATA" },
+            { "path": "$TEMP/harbor-subs/**" },
+            { "path": "$APPDATA/harbor-subs/prepared" },
+            { "path": "$APPDATA/harbor-subs/prepared/**" }
+          ]
         },
         {
           "identifier": "fs:allow-write-file",
-          "allow": [{ "path": "$TEMP/harbor-subs/**" }]
+          "allow": [
+            { "path": "$TEMP/harbor-subs/**" },
+            { "path": "$APPDATA/harbor-subs/prepared" },
+            { "path": "$APPDATA/harbor-subs/prepared/**" }
+          ]
         },
         {
           "identifier": "fs:allow-remove",
-          "allow": [{ "path": "$TEMP/harbor-subs/**" }]
+          "allow": [
+            { "path": "$TEMP/harbor-subs/**" },
+            { "path": "$APPDATA/harbor-subs/prepared" },
+            { "path": "$APPDATA/harbor-subs/prepared/**" }
+          ]
         }
       ]
     },

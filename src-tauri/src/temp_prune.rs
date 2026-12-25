@@ -41,7 +41,7 @@ fn sweep_prepared_subtitles_at(temp_dir: &std::path::Path, now: SystemTime) {
     let _ = std::fs::remove_dir(&prepared);
 }
 
-fn sweep_prepared_subtitles(temp_dir: &std::path::Path) {
+pub(crate) fn sweep_prepared_subtitles(temp_dir: &std::path::Path) {
     sweep_prepared_subtitles_at(temp_dir, SystemTime::now());
 }
 

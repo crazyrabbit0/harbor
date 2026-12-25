@@ -1,5 +1,6 @@
 import type * as Fflate from "fflate";
 import { safeFetchBytes } from "@/lib/safe-fetch";
+import { randomUuid } from "@/lib/uuid";
 import { languageName, normalizeLang } from "./language";
 import { decodeSubtitleBytesDetailed, type SubtitleDecodeResult } from "./encoding";
 import { parseSubtitle, type SubCue, type SubFormat } from "./parser";
@@ -33,6 +34,7 @@ export type PreparedSubtitle = {
 export type SubtitlePreparationReason =
   | "timeout"
   | "network-error"
+  | "storage-error"
   | "network-limit"
   | "invalid-archive"
   | "unsafe-path"
@@ -489,23 +491,32 @@ async function defaultCreatePlayable(
   format: PreparedSubtitleFormat,
 ): Promise<{ url: string; cleanup: () => void }> {
   if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
-    const [{ tempDir, join }, fs] = await Promise.all([
+    const [{ tempDir, appDataDir, join }, fs] = await Promise.all([
       import("@tauri-apps/api/path"),
       import("@tauri-apps/plugin-fs"),
     ]);
-    const dir = await join(await tempDir(), "harbor-subs", "prepared");
-    const random =
-      globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    const privateDir = await join(dir, random);
-    await fs.mkdir(privateDir, { recursive: true, mode: 0o700 });
-    const path = await join(privateDir, `subtitle.${format}`);
-    await fs.writeFile(path, bytes, { createNew: true, mode: 0o600 });
-    return {
-      url: path,
-      cleanup: () => {
-        void fs.remove(privateDir, { recursive: true }).catch(() => {});
-      },
+    const writeUnder = async (root: () => Promise<string>) => {
+      const dir = await join(await root(), "harbor-subs", "prepared");
+      await fs.mkdir(dir, { recursive: true, mode: 0o700 });
+      const privateDir = await join(dir, randomUuid());
+      // Only clean up a directory this attempt created.
+      await fs.mkdir(privateDir, { mode: 0o700 });
+      const remove = () => fs.remove(privateDir, { recursive: true }).catch(() => {});
+      try {
+        const path = await join(privateDir, `subtitle.${format}`);
+        await fs.writeFile(path, bytes, { createNew: true, mode: 0o600 });
+        return { url: path, cleanup: () => void remove() };
+      } catch (error) {
+        await remove();
+        throw error;
+      }
     };
+    // A restricted or unavailable temp directory must not cost another provider download.
+    try {
+      return await writeUnder(tempDir);
+    } catch {
+      return writeUnder(appDataDir);
+    }
   }
   if (
     typeof Blob === "undefined" ||
@@ -572,7 +583,13 @@ export async function prepareSubtitleBytes(
     );
   }
   const utf8 = new TextEncoder().encode(best.decode.text);
-  const playable = await (dependencies.createPlayable ?? defaultCreatePlayable)(utf8, best.format);
+  const playable = await (dependencies.createPlayable ?? defaultCreatePlayable)(
+    utf8,
+    best.format,
+  ).catch((error: unknown) => {
+    if (error instanceof SubtitlePreparationError) throw error;
+    throw new SubtitlePreparationError("storage-error", "subtitle storage failed");
+  });
   let cleaned = false;
   const cleanup = () => {
     if (cleaned) return;

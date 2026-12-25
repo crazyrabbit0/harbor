@@ -176,7 +176,7 @@ export function createMpvSubtitles(ctx: MpvSubtitleContext) {
           preparedCues = prepared.cues;
         } catch (error) {
           console.warn("[mpv] seed subtitle preparation failed", {
-            error: error instanceof Error ? error.name : "unknown",
+            reason: error instanceof SubtitlePreparationError ? error.reason : "unknown",
           });
           continue;
         }
@@ -447,7 +447,7 @@ export function createMpvSubtitles(ctx: MpvSubtitleContext) {
         } catch (e) {
           const message = e instanceof Error ? e.message : String(e);
           console.warn("[mpv] subtitle preparation failed", {
-            error: e instanceof Error ? e.name : "unknown",
+            reason: e instanceof SubtitlePreparationError ? e.reason : "unknown",
           });
           preparedCleanup?.();
           if (/status 429/.test(message)) {

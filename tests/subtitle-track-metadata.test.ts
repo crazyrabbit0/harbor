@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { html5BridgeHarness } from "./helpers/html5-bridge-harness.ts";
 import { parseMpvTrackList, type ExternalSubtitleMetadata } from "../src/lib/player/mpv-tracks.ts";
+import { SubtitlePreparationError } from "../src/lib/subtitles/prepare.ts";
 import { pickDesiredSubtitleTrack } from "../src/lib/subtitles/track-selection.ts";
 
 test("Windows path separators cannot drop loaded subtitle metadata", () => {
@@ -79,4 +80,14 @@ test("subtitle load failures do not print private subtitle URLs", async () => {
   assert.equal(h.warnings.length, 1, "the failure is still logged");
   assert.doesNotMatch(JSON.stringify(h.warnings), /SECRET|subs\.test/);
   assert.match(JSON.stringify(h.warnings), /Fixture/);
+});
+
+test("HTML5 logs the subtitle preparation reason without the error message", async () => {
+  const url = "https://subs.test/download?token=SECRET";
+  for (const reason of ["storage-error", "network-error"] as const) {
+    const h = html5BridgeHarness({ [url]: new SubtitlePreparationError(reason, url) });
+    assert.equal(await h.bridge.addSubtitle(url, "en", "A", true, { provider: "Fixture" }), false);
+    assert.equal((h.warnings[0][1] as { reason: string }).reason, reason);
+    assert.doesNotMatch(JSON.stringify(h.warnings), /SECRET|subs\.test/);
+  }
 });

@@ -21,6 +21,7 @@ import * as encoding from "../src/lib/subtitles/encoding.ts";
 import * as language from "../src/lib/subtitles/language.ts";
 import * as parser from "../src/lib/subtitles/parser.ts";
 import { loadModule } from "./helpers/hook-harness.ts";
+import { randomUuid } from "../src/lib/uuid.ts";
 
 const english = `1
 00:00:01,000 --> 00:00:02,500
@@ -366,6 +367,7 @@ test("native prepared subtitle files use private per-file storage", async () => 
     "src/lib/subtitles/prepare.ts",
     {
       "@/lib/safe-fetch": { safeFetchBytes: async () => new Response() },
+      "@/lib/uuid": { randomUuid },
       "./language": language,
       "./encoding": encoding,
       "./parser": parser,
@@ -382,10 +384,11 @@ test("native prepared subtitle files use private per-file storage", async () => 
     strToU8(english),
     { format: "srt", language: "en" },
   );
-  const [mkdir, write] = calls;
+  const [parent, mkdir, write] = calls;
+  assert.deepEqual(parent, ["mkdir", "T/harbor-subs/prepared", { recursive: true, mode: 0o700 }]);
   assert.equal(mkdir[0], "mkdir");
   assert.match(mkdir[1], /^T\/harbor-subs\/prepared\/[^/]+$/, "each file gets its own folder");
-  assert.deepEqual(mkdir[2], { recursive: true, mode: 0o700 });
+  assert.deepEqual(mkdir[2], { mode: 0o700 });
   assert.deepEqual(write, [
     "writeFile",
     `${mkdir[1]}/subtitle.srt`,
@@ -393,7 +396,93 @@ test("native prepared subtitle files use private per-file storage", async () => 
   ]);
   assert.equal(prepared.playableUrl, write[1]);
   prepared.cleanup();
-  assert.deepEqual(calls[2], ["remove", mkdir[1], { recursive: true }]);
+  assert.deepEqual(calls[3], ["remove", mkdir[1], { recursive: true }]);
+});
+
+function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch") {
+  const writes: string[] = [];
+  const removed: string[] = [];
+  const writtenBytes: Uint8Array[] = [];
+  let downloads = 0;
+  const native = loadModule(
+    "src/lib/subtitles/prepare.ts",
+    {
+      "@/lib/uuid": { randomUuid },
+      "@/lib/safe-fetch": {
+        safeFetchBytes: async () => {
+          downloads++;
+          if (fail === "fetch") throw new TypeError("offline");
+          return new Response(arabic);
+        },
+      },
+      "./language": language,
+      "./encoding": encoding,
+      "./parser": parser,
+      "@tauri-apps/api/path": {
+        tempDir: async () => {
+          if (fail === "tempDir") throw new Error("temp path unavailable");
+          return "T";
+        },
+        appDataDir: async () => "A",
+        join: async (...parts: string[]) => parts.join("/"),
+      },
+      "@tauri-apps/plugin-fs": {
+        mkdir: async (path: string) => {
+          if (fail === "mkdir" && path.startsWith("T/")) throw new Error("access denied");
+        },
+        writeFile: async (path: string, bytes: Uint8Array) => {
+          writes.push(path);
+          writtenBytes.push(bytes);
+          if (fail === "both" || (fail === "write" && path.startsWith("T/"))) {
+            throw new Error("write failed at private path");
+          }
+        },
+        remove: async (path: string) => {
+          removed.push(path);
+        },
+      },
+    },
+    { window: { __TAURI_INTERNALS__: {} } },
+  );
+  return {
+    run: () => native.prepareSubtitle({ url: "https://example.test/ar.srt", language: "ar" }),
+    downloads: () => downloads,
+    writes,
+    removed,
+    writtenBytes,
+  };
+}
+
+test("native preparation retries local storage with the same validated Arabic bytes", async () => {
+  for (const failure of ["tempDir", "mkdir", "write"] as const) {
+    const h = nativePreparation(failure);
+    const result = await h.run();
+    assert.equal(h.downloads(), 1);
+    assert.equal(result.cues.length, 2);
+    assert.match(result.playableUrl, /^A\/harbor-subs\/prepared\/[^/]+\/subtitle\.srt$/);
+    assert.equal(h.writes.at(-1), result.playableUrl);
+    assert.deepEqual(h.writtenBytes.at(-1), strToU8(arabic));
+    assert.equal(h.removed.length, failure === "write" ? 1 : 0);
+    result.cleanup();
+    result.cleanup();
+    assert.deepEqual(
+      h.removed,
+      h.writes.map((file) => file.slice(0, file.lastIndexOf("/"))),
+    );
+  }
+});
+
+test("native preparation distinguishes storage failures from transport failures", async () => {
+  const disk = nativePreparation("both");
+  await assert.rejects(disk.run(), { reason: "storage-error", message: "subtitle storage failed" });
+  assert.equal(disk.downloads(), 1);
+  assert.equal(disk.writes.length, 2);
+  assert.equal(disk.removed.length, 2);
+
+  const network = nativePreparation("fetch");
+  await assert.rejects(network.run(), { reason: "network-error" });
+  assert.equal(network.downloads(), 1);
+  assert.deepEqual(network.writes, []);
 });
 
 test("the native shell sweeps leftover prepared subtitles at startup", () => {
