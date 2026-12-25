@@ -400,7 +400,7 @@ test("native prepared subtitle files use private per-file storage", async () => 
 });
 
 function nativePreparation(
-  fail: "tempDir" | "emptyTempDir" | "mkdir" | "write" | "both" | "fetch",
+  fail: "tempDir" | "emptyTempDir" | "blankTempDir" | "mkdir" | "write" | "both" | "fetch",
 ) {
   const writes: string[] = [];
   const removed: string[] = [];
@@ -423,6 +423,7 @@ function nativePreparation(
       "@tauri-apps/api/path": {
         tempDir: async () => {
           if (fail === "tempDir") throw new Error("temp path unavailable");
+          if (fail === "blankTempDir") return "  ";
           return fail === "emptyTempDir" ? "" : "T";
         },
         appDataDir: async () => "A",
@@ -456,7 +457,7 @@ function nativePreparation(
 }
 
 test("native preparation retries local storage with the same validated Arabic bytes", async () => {
-  for (const failure of ["tempDir", "emptyTempDir", "mkdir", "write"] as const) {
+  for (const failure of ["tempDir", "emptyTempDir", "blankTempDir", "mkdir", "write"] as const) {
     const h = nativePreparation(failure);
     const result = await h.run();
     assert.equal(h.downloads(), 1);
@@ -488,20 +489,22 @@ test("native preparation distinguishes storage failures from transport failures"
 });
 
 test("a temporary subtitle goes to app data when the temp path is empty", async () => {
-  const written: string[] = [];
-  const temp = loadModule("src/lib/subtitles/temp-file.ts", {
-    "@tauri-apps/api/core": {
-      invoke: async (_: string, args: { path: string }) => void written.push(args.path),
-    },
-    "@tauri-apps/api/path": {
-      tempDir: async () => "",
-      appDataDir: async () => "A",
-      join: async (...parts: string[]) => parts.join("/"),
-    },
-  });
-  const path = await temp.writeTempSubtitle("x.srt", english, () => true);
-  assert.equal(path, "A/harbor-subs/prepared/x.srt");
-  assert.deepEqual(written, [path]);
+  for (const empty of ["", "  "]) {
+    const written: string[] = [];
+    const temp = loadModule("src/lib/subtitles/temp-file.ts", {
+      "@tauri-apps/api/core": {
+        invoke: async (_: string, args: { path: string }) => void written.push(args.path),
+      },
+      "@tauri-apps/api/path": {
+        tempDir: async () => empty,
+        appDataDir: async () => "A",
+        join: async (...parts: string[]) => parts.join("/"),
+      },
+    });
+    const path = await temp.writeTempSubtitle("x.srt", english, () => true);
+    assert.equal(path, "A/harbor-subs/prepared/x.srt");
+    assert.deepEqual(written, [path]);
+  }
 });
 
 test("each prepared subtitle gets its own folder", async () => {

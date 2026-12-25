@@ -619,7 +619,7 @@ const structuralOutcome = {
 test("a synced track for a media the user left is not written to app data", async () => {
   let failTemp = () => {};
   const tempFails = new Promise<void>((resolve) => (failTemp = resolve));
-  const h = autoSyncHarness({ outcome: structuralOutcome, delayOnly: false, tempFails });
+  const h = autoSyncHarness({ outcome: structuralOutcome, tempFails });
   h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
   for (let i = 0; i < 6; i++) await flushPromises();
   h.render("https://media.test/b.mkv", { id: "2", lang: "en" });
@@ -636,7 +636,6 @@ test("Try again finishes when it finds the same result, after a failed save and 
     let full = saveFails;
     const h = autoSyncHarness({
       outcome: structuralOutcome,
-      delayOnly: false,
       diskFull: () => full,
     });
     const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
@@ -654,7 +653,7 @@ test("Try again finishes when it finds the same result, after a failed save and 
 
 test("a torrent result is tried again after a failed save, but applied only once", async () => {
   let full = true;
-  const h = autoSyncHarness({ torrent: true, delayOnly: false, diskFull: () => full });
+  const h = autoSyncHarness({ torrent: true, diskFull: () => full });
   const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
   const deliver = async () => {
     h.deliver(structuralOutcome);
@@ -673,9 +672,8 @@ test("a torrent result is tried again after a failed save, but applied only once
 
 test("Try again keeps the earlier sync when it finds nothing better", async () => {
   for (const decision of ["refuse", "offer"]) {
-    const options: { outcome: unknown; delayOnly: boolean } = {
+    const options: { outcome: unknown } = {
       outcome: structuralOutcome,
-      delayOnly: false,
     };
     const h = autoSyncHarness(options);
     const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
@@ -711,8 +709,7 @@ test("a synced track the player refuses ends in an error, automatic or offered",
   for (const decision of ["apply", "offer"]) {
     const h = autoSyncHarness({
       outcome: { ...structuralOutcome, decision: { decision, reason: "fixture", pCorrect: 1 } },
-      delayOnly: false,
-      addFails: true,
+      add: () => false,
     });
     const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
     render();
@@ -733,7 +730,7 @@ test("two synced tracks written in the same millisecond get their own files", as
   t.mock.timers.enable({ apis: ["Date"] });
   const paths: string[] = [];
   for (const url of ["https://media.test/a.mkv", "https://media.test/b.mkv"]) {
-    const h = autoSyncHarness({ outcome: structuralOutcome, delayOnly: false });
+    const h = autoSyncHarness({ outcome: structuralOutcome });
     h.render(url, { id: "1", lang: "en" });
     for (let i = 0; i < 6; i++) await flushPromises();
     paths.push(...h.added);
@@ -745,7 +742,7 @@ test("two synced tracks written in the same millisecond get their own files", as
 test("a synced track falls back to the app data folder when the temp folder fails", async () => {
   const outcome = structuralOutcome;
   for (const tempFails of [false, true]) {
-    const h = autoSyncHarness({ outcome, delayOnly: false, tempFails });
+    const h = autoSyncHarness({ outcome, tempFails });
     const track = { id: "1", lang: "en" };
     h.render("https://media.test/a.mkv", track);
     for (let i = 0; i < 6; i++) await flushPromises();
@@ -769,7 +766,7 @@ test("ASS/SSA tracks are refused before any structural cue rewrite", async () =>
     candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
   };
   const run = async (trackUrl: string, externalFilename?: string) => {
-    const h = autoSyncHarness({ outcome: apply, delayOnly: false, trackUrl });
+    const h = autoSyncHarness({ outcome: apply, trackUrl });
     const track = { id: "1", lang: "en", externalFilename };
     h.render("https://media.test/a.mkv", track);
     for (let i = 0; i < 6; i++) await flushPromises();

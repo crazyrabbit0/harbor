@@ -76,6 +76,8 @@ export function AutosyncPopover({ handle }: { handle: AutoSyncHandle }) {
   const [thumb, setThumb] = useState<Thumb | null>(null);
   const [acting, setActing] = useState<Acting>(null);
   const [held, setHeld] = useState(false);
+  /** The shift of the offer the user took, for the panel of the sync it becomes. */
+  const [takenShift, setTakenShift] = useState("");
   const [prevPhase, setPrevPhase] = useState(phase);
   if (phase !== prevPhase) {
     setPrevPhase(phase);
@@ -83,15 +85,16 @@ export function AutosyncPopover({ handle }: { handle: AutoSyncHandle }) {
     setThumb(null);
     setActing(null);
     setOpen(phase === "synced" || phase === "offer" || phase === "wrong");
+    if (phase !== "synced") setTakenShift("");
+  }
+  const [prevOffer, setPrevOffer] = useState(handle.offer);
+  if (handle.offer !== prevOffer) {
+    setPrevOffer(handle.offer);
+    setActing(null);
+    if (handle.offer) setTakenShift("");
   }
 
-  const nextCorrection = phase === "analyzing" || phase === null ? "" : correctionOf(handle.offer);
-  const [correction, setCorrection] = useState(nextCorrection);
-  if ((phase === "analyzing" || phase === null) && correction !== "") {
-    setCorrection("");
-  } else if (nextCorrection && nextCorrection !== correction) {
-    setCorrection(nextCorrection);
-  }
+  const correction = phase === "synced" ? takenShift : correctionOf(handle.offer);
 
   useEffect(() => {
     if (phase === null) return;
@@ -107,6 +110,7 @@ export function AutosyncPopover({ handle }: { handle: AutoSyncHandle }) {
 
   const applyOffer = () => {
     setActing("offer");
+    setTakenShift(correction);
     handle.applyOffer();
   };
   const retry = () => {

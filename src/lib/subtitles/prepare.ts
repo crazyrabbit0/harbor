@@ -497,7 +497,7 @@ async function defaultCreatePlayable(
     ]);
     const writeUnder = async (root: () => Promise<string>) => {
       const base = await root();
-      if (!base) throw new Error("folder path is empty");
+      if (!base.trim()) throw new Error("folder path is empty");
       const dir = await join(base, "harbor-subs", "prepared");
       await fs.mkdir(dir, { recursive: true, mode: 0o700 });
       const privateDir = await join(dir, randomUuid());

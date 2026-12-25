@@ -1,35 +1,55 @@
 import { emptySnapshot } from "../../src/lib/player/bridge.ts";
 import * as subtitleFps from "../../src/lib/player/subtitle-fps.ts";
+import { isDelayOnlyTransform } from "../../src/lib/subtitles/autosync/fp-gate.ts";
 import { randomUuid } from "../../src/lib/uuid.ts";
+import { outcomeScore } from "../../src/views/player/hooks/use-auto-sync.helpers.ts";
 import { hookHarness, loadModule } from "./hook-harness.ts";
 
 const noop = () => {};
 const cues = Array.from({ length: 6 }, (_, i) => ({ start: i * 5, end: i * 5 + 2, text: `${i}` }));
 const refuse = { decision: { decision: "refuse", reason: "fixture", pCorrect: 0 }, tiersRun: [] };
+const swapCues = {
+  cues: cues.map((cue) => [cue.start, cue.end]),
+  cueText: cues.map((cue) => cue.text),
+};
 
 /** Runs use-auto-sync with a scripted pipeline outcome and FPS reset; `calls` records bridge writes. */
 export function autoSyncHarness(
   options: {
+    /** What each check returns; a promise keeps the check running until it settles, an Error fails it. */
     outcome?: unknown;
     resetFps?: () => Promise<void>;
     /** Selected track URL the bridge reports (default an .srt). */
     trackUrl?: string;
-    /** false routes every candidate through the structural rewrite path. */
-    delayOnly?: boolean;
     /** Makes every write to the temp folder fail, once the promise settles when it is one. */
     tempFails?: boolean | Promise<void>;
     /** While it returns true, no write succeeds anywhere. */
     diskFull?: () => boolean;
-    /** Makes the player refuse every added subtitle. */
-    addFails?: boolean;
+    /** The player's answer to an added subtitle (default true). */
+    add?: () => boolean | Promise<boolean>;
     /** Plays a torrent, whose outcomes arrive only through `deliver`. */
     torrent?: boolean;
+    /** Makes a swapped subtitle's download come back empty. */
+    swapFails?: boolean;
+    /** Keeps a swapped subtitle's download going until it settles. */
+    swapWaits?: Promise<void>;
+    /** The setting that starts a check by itself (default true), read on every render. */
+    automatic?: boolean;
+    /** Turns drift correction on; `monitored` then lists the first cue time each live monitor reads. */
+    drift?: boolean;
+    /** Runs without a player bridge. */
+    noBridge?: boolean;
+    /** Makes the bridge hold no cues for the selected track, as for a subtitle it did not prepare. */
+    noBridgeCues?: boolean;
   } = {},
 ) {
   let deliver: (outcome: unknown) => void = noop;
   const runs: boolean[] = [];
   const calls: string[] = [];
   const added: string[] = [];
+  const reported: unknown[] = [];
+  let stops = 0;
+  const monitors: Array<{ getState: () => { cues: typeof cues } }> = [];
   const written: Array<{ path: string; contents: string }> = [];
   const native = {
     "@tauri-apps/api/core": {
@@ -79,23 +99,40 @@ export function autoSyncHarness(
         runExperimentalPivotAutoSync: async () => null,
       },
       "@/lib/subtitles/autosync/crowd-db": {
-        crowdConfigFromSettings: () => null,
+        crowdConfigFromSettings: () => ({}),
         reportCrowdFeedback: noop,
-        reportVerifiedSync: noop,
+        reportVerifiedSync: (_ctx: unknown, transform: unknown) => reported.push(transform),
       },
       "@/lib/subtitles/autosync/torrent-sync": {
         classifyTorrentSource: () => (options.torrent ? "torrent" : "direct"),
         scheduleProgressiveTorrentSync: (args: { onOutcome: typeof deliver }) => {
           deliver = args.onOutcome;
-          return { stop: noop };
+          return { stop: () => stops++ };
         },
         sourceKindFor: () => "http",
       },
-      "@/lib/subtitles/autosync/opensubtitles": { resolveSwapCues: async () => null },
-      "@/lib/subtitles/autosync/fp-gate": { isDelayOnlyTransform: () => options.delayOnly ?? true },
-      "@/lib/subtitles/autosync/html5-sync": { transformCues: (c: unknown) => c },
+      "@/lib/subtitles/autosync/opensubtitles": {
+        resolveSwapCues: async () => {
+          await options.swapWaits;
+          return options.swapFails ? null : swapCues;
+        },
+      },
+      "@/lib/subtitles/autosync/fp-gate": { isDelayOnlyTransform },
+      "@/lib/subtitles/autosync/html5-sync": {
+        transformCues: (list: typeof cues, by: { offsetSec: number }) =>
+          list.map((cue) => ({ ...cue, start: cue.start + by.offsetSec })),
+      },
       "@/lib/subtitles/autosync/drift-monitor": {
-        DriftMonitor: class {},
+        DriftMonitor: class {
+          deps: (typeof monitors)[number];
+          constructor(_ports: unknown, deps: (typeof monitors)[number]) {
+            this.deps = deps;
+            monitors.push(deps);
+          }
+          dispose() {
+            monitors.splice(monitors.indexOf(this.deps), 1);
+          }
+        },
         makeTauriDriftPorts: () => ({}),
       },
       "@/lib/player/mpv-properties": {
@@ -107,28 +144,27 @@ export function autoSyncHarness(
       "./use-auto-sync.helpers": {
         buildContext: () => (options.torrent ? { infoHash: "fixture" } : {}),
         isLoopback: () => false,
-        outcomeScore: () => 0,
-        toDriftState: () => ({}),
+        outcomeScore,
+        toDriftState: (_snap: unknown, list: unknown) => ({ cues: list }),
       },
     },
-    { window: {} },
+    { window: { setInterval: () => 1, clearInterval: noop } },
   );
   const bridge = {
-    getSelectedTrackCues: () => cues,
+    getSelectedTrackCues: () => (options.noBridgeCues ? null : cues),
     getSelectedTrackUrl: () => options.trackUrl ?? "https://subs.test/track.srt",
     setSubDelay: (sec: number) => calls.push(`delay ${sec}`),
     setSubtitleTrack: (id: string) => calls.push(`track ${id}`),
-    addSubtitle: async (path: string) => (calls.push("add"), added.push(path), !options.addFails),
+    addSubtitle: async (path: string) => (
+      calls.push("add"),
+      added.push(path),
+      options.add?.() ?? true
+    ),
   };
-  const bridgeRef = { current: bridge };
-  const settings = {
-    subtitleAutoSync: true,
-    preferredSubLangs: [],
-    autoSyncApplyStructural: false,
-  };
+  const bridgeRef = { current: options.noBridge ? null : bridge };
   const render = (
     url: string,
-    track: { id: string; lang: string; externalFilename?: string },
+    track: { id: string; lang?: string; title?: string; externalFilename?: string },
     subDelaySec = 0,
   ) =>
     h.render({
@@ -141,7 +177,12 @@ export function autoSyncHarness(
         subtitleTracks: [{ ...track, external: true, selected: true }],
       },
       engine: "mpv",
-      settings,
+      settings: {
+        subtitleAutoSync: options.automatic ?? true,
+        autoSyncDrift: options.drift ?? false,
+        preferredSubLangs: [],
+        autoSyncApplyStructural: false,
+      },
       authKey: null,
       subtitlePreflightSettled: true,
     });
@@ -150,6 +191,10 @@ export function autoSyncHarness(
     calls,
     added,
     written,
+    reported,
+    monitored: () => monitors.map((deps) => deps.getState().cues[0].start),
+    /** How many times a torrent's automatic checks were stopped. */
+    stopped: () => stops,
     render,
     deliver: (outcome: unknown) => deliver(outcome),
   };

@@ -1,68 +1,45 @@
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
-import { readFileSync } from "node:fs";
-// @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import ts from "typescript";
+import { autoSyncHarness } from "./helpers/autosync-harness.ts";
+import { flushPromises } from "./helpers/hook-harness.ts";
+import { deferred } from "./helpers/mpv-bridge-harness.ts";
 
-function callback(name: string, scope: Record<string, unknown>) {
-  const source = readFileSync(
-    new URL("../src/views/player/hooks/use-auto-sync.ts", import.meta.url),
-    "utf8",
-  );
-  const ast = ts.createSourceFile("hook.ts", source, ts.ScriptTarget.Latest, true);
-  let found: ts.Node | undefined;
-  function visit(node: ts.Node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name && node.initializer) {
-      const init = node.initializer;
-      // A plain function, or one still wrapped in a memo hook call.
-      found = ts.isCallExpression(init) ? init.arguments[0] : init;
-    }
-    ts.forEachChild(node, visit);
-  }
-  visit(ast);
-  assert.ok(found, `${name} must exist`);
-  const compiled = ts.transpileModule(`const callback = ${found.getText(ast)}`, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  return new Function(...Object.keys(scope), `${compiled}; return callback;`)(
-    ...Object.values(scope),
-  );
-}
+const apply = {
+  decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
+  tiersRun: [],
+  candidate: { kind: "affine", offsetSec: 2, ratio: 1 },
+};
 
-test("manual timing cancels background work without reverting the chosen delay", () => {
-  let disposed = 0;
-  let stopped = 0;
-  const manualTimingMediaRef = { current: null as string | null };
-  const statusScopeRef = { current: {} as unknown };
-  const scope = {
-    manualTimingMediaRef,
-    statusScopeRef,
-    srcRef: { current: "movie-A" },
-    autoSyncMediaKey: (src: string) => src,
-    activeDisposeRef: { current: () => disposed++ },
-    stopDrift: () => stopped++,
-    setOffer() {},
-    setStatus() {},
-    setStatusScope() {},
-  };
-  callback("suspendForManualTiming", scope)();
-  assert.equal(disposed, 1);
-  assert.equal(stopped, 1);
-  assert.equal(manualTimingMediaRef.current, "movie-A");
-  assert.equal(statusScopeRef.current, null);
-  const isCurrent = callback("isCurrentAutoSyncScope", {
-    ...scope,
-    liveSnapRef: { current: { subtitleTracks: [] } },
-    isSyncedTrack: () => false,
-    isAutoSyncScopeCurrent: () => true,
-  });
-  assert.equal(
-    isCurrent({ mediaKey: "movie-A", trackId: "1" }),
-    false,
+const settle = async () => {
+  for (let i = 0; i < 10; i++) await flushPromises();
+};
+
+test("manual timing cancels background work without reverting the chosen delay", async () => {
+  const pending = deferred<unknown>();
+  const options: { outcome: unknown; drift: boolean } = { outcome: apply, drift: true };
+  const h = autoSyncHarness(options);
+  const track = { id: "1", lang: "en" };
+  const view = (media = "a") => h.render(`https://media.test/${media}.mkv`, track);
+  view();
+  await settle();
+  options.outcome = pending.promise;
+  view().retry();
+  await settle();
+  view().suspendForManualTiming();
+  assert.deepEqual(h.monitored(), []);
+  pending.resolve({ ...apply, candidate: { ...apply.candidate, offsetSec: 6 } });
+  await settle();
+  assert.deepEqual(
+    h.calls,
+    ["track 1", "delay 2"],
     "late automatic work must not overwrite manual timing even on the same track",
   );
-  scope.srcRef.current = "movie-B";
-  assert.equal(isCurrent({ mediaKey: "movie-B", trackId: "1" }), true);
+  assert.equal(view().status, "idle");
+
+  options.outcome = apply;
+  view("b");
+  await settle();
+  assert.equal(view("b").status, "synced", "the next media is checked again");
 });

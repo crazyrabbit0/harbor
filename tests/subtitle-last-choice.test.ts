@@ -66,17 +66,27 @@ test("a picked synced track is copied out of Harbor's temporary folders, a kept 
     await flushBridge();
     return h.saved.get("fixture||")?.source;
   };
+  const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
   for (const source of [
-    "C:\\Temp\\harbor-subs\\autosync-1.srt",
-    "/tmp/harbor-subs/preview/preview-1.srt",
-    "/data/harbor-subs/prepared/autosync-1.srt",
+    `C:\\Temp\\harbor-subs\\autosync-${id}.srt`,
+    `/tmp/harbor-subs/preview/preview-${id}.srt`,
+    `/data/harbor-subs/prepared/autosync-${id}.srt`,
+    `C:\\TEMP\\HARBOR-SUBS\\AUTOSYNC-${id.toUpperCase()}.SRT`,
+    `C:\\Temp\\harbor-subs\\prepared\\${id}\\subtitle.srt`,
+    "/tmp/harbor-subs/autosync-1735123456789.srt",
+    `asset://localhost/%2Ftmp%2Fharbor-subs%2Fautosync-${id}.srt`,
   ]) {
     assert.equal(await pick(source), "cached-6.srt", source);
   }
   for (const source of [
     "/data/harbor-subs/saved/movie.srt",
     "/data/harbor-subs/selected/selected-1.srt",
-    "C:\\Subs\\autosync-1.srt",
+    `C:\\Subs\\autosync-${id}.srt`,
+    "C:\\Videos\\harbor-subs\\autosync-movie.srt",
+    "C:\\Videos\\harbor-subs\\autosync-1.srt",
+    "C:\\Videos\\harbor-subs\\preview-facade.srt",
+    `C:\\Videos\\harbor-subs\\autosync-${"a".repeat(36)}.srt`,
+    "C:\\Videos\\harbor-subs\\prepared\\movie.srt",
   ]) {
     assert.equal(await pick(source), source);
   }
