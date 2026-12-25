@@ -17,10 +17,19 @@ type NativeArgs = {
 type Reply = { status: number; body: unknown };
 
 const calls: NativeArgs[] = [];
-let reply: (args: NativeArgs) => Reply | Promise<Reply> = () => ({ status: 200, body: {} });
+const SETTINGS = { values: { serverVersion: "harbor-engine" } };
+let reply: (args: NativeArgs) => Reply | Promise<Reply> = () => ({ status: 200, body: SETTINGS });
+
+let castStatus: Record<string, unknown> | null = null;
+let statusCalls = 0;
 
 const internals = {
   invoke: async (command: string, payload: { args: NativeArgs }) => {
+    if (command === "cast_server_status") {
+      statusCalls += 1;
+      if (castStatus) return castStatus;
+      throw new Error("status unavailable");
+    }
     assert.equal(command, "harbor_fetch");
     calls.push(payload.args);
     const { status, body } = await reply(payload.args);
@@ -53,7 +62,7 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 test.beforeEach(() => {
   calls.length = 0;
-  reply = () => ({ status: 200, body: {} });
+  reply = () => ({ status: 200, body: SETTINGS });
 });
 
 test("a server on another machine is probed outside the webview", async () => {
@@ -85,12 +94,13 @@ test("a private server name stays out of the diagnostics", async () => {
 });
 
 test("a server that answers with an error is not ready", async () => {
-  reply = () => ({ status: 500, body: {} });
+  reply = () => ({ status: 500, body: SETTINGS });
   assert.equal(await server.probeStremioServer(true, SERVER), false);
 });
 
-test("a web page or a JSON list at the address is not a streaming server", async () => {
-  for (const body of ["<!doctype html><title>Router</title>", [], null]) {
+test("another web service at the address is not a streaming server", async () => {
+  const others = ["<!doctype html><title>Router</title>", [], null, {}, { error: "no" }];
+  for (const body of [...others, { values: null }, { values: {} }]) {
     reply = () => ({ status: 200, body });
     assert.equal(await server.probeStremioServer(true, SERVER), false, JSON.stringify(body));
   }
@@ -172,22 +182,39 @@ test("a browser asks the server itself", async (t) => {
   const asked: string[] = [];
   t.mock.method(globalThis, "fetch", async (url: string) => {
     asked.push(url);
-    return new Response("{}");
+    return new Response(JSON.stringify(SETTINGS));
   });
   const web = await import("../src/lib/stremio-server.ts?web");
   assert.equal(await web.probeStremioServer(true, SERVER), true);
   assert.deepEqual(asked, [`${SERVER}/settings`]);
   assert.equal(calls.length, 0);
+
+  let signal: AbortSignal | null | undefined;
+  t.mock.method(globalThis, "fetch", (_url: string, init: RequestInit) => {
+    signal = init.signal;
+    return new Promise(() => {});
+  });
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  void web.fetchFromServer(`${SERVER}/settings`, {}, 5_000);
+  t.mock.timers.tick(4_999);
+  assert.equal(signal?.aborted, false);
+  t.mock.timers.tick(1);
+  assert.equal(signal?.aborted, true);
 });
 
-async function settingsPageText(): Promise<string> {
+const saved: Array<Record<string, unknown>> = [];
+
+function settingsPage(file: string, name: string) {
   const t = (key: string) => key;
-  const page = treeHarness("src/views/settings/player-panel/remote-server-section.tsx", {
+  const page = treeHarness(`src/views/settings/player-panel/${file}.tsx`, {
     "../icons": named,
+    "@tauri-apps/api/core": { invoke: async () => null },
+    "@/lib/window": { openUrl() {} },
+    "./internals": { isTauri: true },
     "@/lib/settings": {
       useSettings: () => ({
         settings: { remoteStreamServerUrl: SERVER, remoteStreamServerStrict: false },
-        update() {},
+        update: (patch: Record<string, unknown>) => saved.push(patch),
       }),
     },
     "@/lib/i18n": { t, useT: () => t },
@@ -196,10 +223,18 @@ async function settingsPageText(): Promise<string> {
     "../kit": named,
     "./choice": named,
   });
-  const section = { type: page.exports.RemoteServerSection, props: {} };
-  page.render(section);
+  const section = { type: page.exports[name], props: {} };
+  return { render: () => page.render(section), unmount: () => page.unmount() };
+}
+
+async function settingsPageText(
+  file = "remote-server-section",
+  name = "RemoteServerSection",
+): Promise<string> {
+  const page = settingsPage(file, name);
+  page.render();
   await settle();
-  const tree = page.render(section);
+  const tree = page.render();
   page.unmount();
   return all(tree)
     .flatMap((el) => [el.props.label, el.props.children])
@@ -219,4 +254,48 @@ test("the settings page shows a reachable server as connected", async () => {
 test("the settings page shows a web page at the address as unreachable", async () => {
   reply = () => ({ status: 200, body: "<!doctype html><title>Router</title>" });
   assert.match(await settingsPageText(), /\bUnreachable\b/);
+});
+
+test("the settings page finds Harbor's own server when its status cannot be read", async () => {
+  assert.match(await settingsPageText("server-address-section", "ServerAddressSection"), /Running/);
+  assert.equal(calls[0].url, "http://127.0.0.1:11470/settings");
+});
+
+test("the settings page reads the server's status once per refresh", async (t) => {
+  t.after(() => (castStatus = null));
+  castStatus = { bundled: true, running: true, ready: true, port: 11470, last_error: null };
+  statusCalls = 0;
+  assert.match(await settingsPageText("server-address-section", "ServerAddressSection"), /Running/);
+  assert.equal(statusCalls, 1);
+});
+
+test("a server address saved in another form still matches its stream links", (t) => {
+  const before = localStorage.getItem("harbor.settings")!;
+  t.after(() => localStorage.setItem("harbor.settings", before));
+  localStorage.setItem(
+    "harbor.settings",
+    JSON.stringify({ remoteStreamServerUrl: "HTTP://NAS.local:11470/?a=1" }),
+  );
+  assert.equal(server.remoteStreamServerUrl(), "http://nas.local:11470");
+  assert.equal(server.isBundledEngineUrl(`http://nas.local:11470/${HASH}/0`), true);
+});
+
+test("a typed server address is saved the way stream links are written", async () => {
+  for (const [typed, address] of [
+    [" 192.168.1.50:11470/ ", "http://192.168.1.50:11470"],
+    ["HTTP://NAS.local:11470/", "http://nas.local:11470"],
+    ["nas.local:11470/proxy/?a=1#top", "http://nas.local:11470/proxy"],
+    ["[fd7a:115c::1]:11470", "http://[fd7a:115c::1]:11470"],
+    ["ftp://192.168.1.50:11470/", "ftp://192.168.1.50:11470"],
+    ["not an address", "http://not an address"],
+    ["  ", ""],
+  ]) {
+    const page = settingsPage("remote-server-section", "RemoteServerSection");
+    const input = () => all(page.render()).find((el) => el.type === "input")!;
+    saved.length = 0;
+    input().props.onChange({ target: { value: typed } });
+    input().props.onBlur();
+    page.unmount();
+    assert.deepEqual(saved, [{ remoteStreamServerUrl: address }], typed);
+  }
 });

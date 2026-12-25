@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use crate::http_redirect::same_origin;
 pub use harbor_shared::fetch::{HarborFetchArgs, HarborFetchResponse};
-use harbor_shared::net_guard::hop_client;
+use harbor_shared::net_guard::{hop_client, redirect_keeps_local_access};
 pub(crate) use harbor_shared::net_guard::{http_client_builder, public_http_client};
 use base64::Engine;
 use serde::Deserialize;
@@ -28,6 +28,13 @@ async fn acquire_fetch_permit() -> Result<SemaphorePermit<'static>, String> {
         .acquire()
         .await
         .map_err(|error| format!("semaphore: {error}"))
+}
+
+/// Waits in line for at most `limit`, since a caller gives up on a request that is not even sent by then.
+async fn fetch_slot(limit: Duration) -> Result<SemaphorePermit<'static>, String> {
+    tokio::time::timeout(limit, acquire_fetch_permit())
+        .await
+        .unwrap_or_else(|_| Err(format!("fetch queue timeout after {} ms", limit.as_millis())))
 }
 
 async fn run_with_deadline<T>(
@@ -220,7 +227,7 @@ pub async fn harbor_fetch_image(
     args: HarborFetchArgs,
 ) -> Result<tauri::ipc::Response, String> {
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
-    let _permit = acquire_fetch_permit().await?;
+    let _permit = fetch_slot(timeout).await?;
     run_with_deadline(timeout, harbor_fetch_image_inner(app, args)).await
 }
 
@@ -354,7 +361,8 @@ pub async fn harbor_fetch(
     args: HarborFetchArgs,
 ) -> Result<HarborFetchResponse, String> {
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
-    let _permit = acquire_fetch_permit().await?;
+    // The wait has its own limit, so a busy moment does not shorten the request itself.
+    let _permit = fetch_slot(timeout).await?;
     run_with_deadline(timeout, harbor_fetch_inner(app, args)).await
 }
 
@@ -363,7 +371,7 @@ async fn send_fetch(
 ) -> Result<(reqwest::Response, Option<String>), String> {
     let timeout = Duration::from_millis(args.timeout_ms.unwrap_or(DEFAULT_TIMEOUT_MS));
     let public_network_only = args.public_network_only.unwrap_or(false);
-    let allow_local_network = args.allow_local_network.unwrap_or(false);
+    let mut allow_local_network = args.allow_local_network.unwrap_or(false);
     let follow_redirects = args.follow_redirects.unwrap_or(true);
 
     let method = args.method.as_deref().unwrap_or("GET").to_uppercase();
@@ -494,6 +502,8 @@ async fn send_fetch(
         if is_https_downgrade(&current_url, &next_url) {
             return Err("redirect from HTTPS to HTTP is not allowed".to_string());
         }
+        allow_local_network =
+            redirect_keeps_local_access(&current_url, &next_url, allow_local_network);
         let cross_origin = !same_origin(&current_url, &next_url);
         let had_body = body.is_some();
         apply_redirect_method(&mut current_method, &mut body, status);
@@ -728,6 +738,20 @@ mod tests {
     use super::{
         apply_redirect_method, cross_origin_redirect_forwards_body, is_https_downgrade, same_origin,
     };
+
+    #[tokio::test]
+    async fn a_fetch_waits_in_line_only_as_long_as_its_time_limit() {
+        let limit = std::time::Duration::from_millis(50);
+        let all = super::fetch_semaphore()
+            .acquire_many(super::MAX_CONCURRENT_FETCHES as u32)
+            .await
+            .unwrap();
+        let waited = tokio::time::timeout(limit * 20, super::fetch_slot(limit)).await;
+        let error = waited.expect("still in line").err();
+        assert_eq!(error.as_deref(), Some("fetch queue timeout after 50 ms"));
+        drop(all);
+        assert!(super::fetch_slot(limit).await.is_ok());
+    }
 
     #[test]
     fn cross_host_redirects_strip_credentials() {
