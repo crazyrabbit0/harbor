@@ -610,6 +610,155 @@ test("drift correction never confirms by lexical ASR", () => {
   assert.equal(ports.confirmAsr, undefined);
 });
 
+const structuralOutcome = {
+  decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
+  tiersRun: [],
+  candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
+};
+
+test("a synced track for a media the user left is not written to app data", async () => {
+  let failTemp = () => {};
+  const tempFails = new Promise<void>((resolve) => (failTemp = resolve));
+  const h = autoSyncHarness({ outcome: structuralOutcome, tempFails });
+  h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+  for (let i = 0; i < 6; i++) await flushPromises();
+  h.render("https://media.test/b.mkv", { id: "2", lang: "en" });
+  for (let i = 0; i < 6; i++) await flushPromises();
+  failTemp();
+  for (let i = 0; i < 6; i++) await flushPromises();
+  assert.equal(h.runs.length, 2);
+  assert.equal(h.written.length, 1, "only the media on screen gets its synced track");
+  assert.deepEqual(h.added, [h.written[0].path]);
+});
+
+test("Try again finishes when it finds the same result, after a failed save and after a sync", async () => {
+  for (const saveFails of [true, false]) {
+    let full = saveFails;
+    const h = autoSyncHarness({
+      outcome: structuralOutcome,
+      diskFull: () => full,
+    });
+    const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+    render();
+    for (let i = 0; i < 6; i++) await flushPromises();
+    assert.equal(render().status, saveFails ? "error" : "synced");
+    full = false;
+    const before = h.added.length;
+    render().retry();
+    for (let i = 0; i < 6; i++) await flushPromises();
+    assert.equal(render().status, "synced");
+    assert.equal(h.added.length, before + 1);
+  }
+});
+
+test("a torrent result is tried again after a failed save, but applied only once", async () => {
+  let full = true;
+  const h = autoSyncHarness({ torrent: true, diskFull: () => full });
+  const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+  const deliver = async () => {
+    h.deliver(structuralOutcome);
+    for (let i = 0; i < 6; i++) await flushPromises();
+  };
+  render();
+  for (let i = 0; i < 6; i++) await flushPromises();
+  await deliver();
+  assert.equal(render().status, "error");
+  full = false;
+  await deliver();
+  assert.equal(render().status, "synced");
+  await deliver();
+  assert.equal(h.added.length, 1);
+});
+
+test("Try again keeps the earlier sync when it finds nothing better", async () => {
+  for (const decision of ["refuse", "offer"]) {
+    const options: { outcome: unknown } = {
+      outcome: structuralOutcome,
+    };
+    const h = autoSyncHarness(options);
+    const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+    render();
+    for (let i = 0; i < 6; i++) await flushPromises();
+    options.outcome = {
+      ...structuralOutcome,
+      decision: { decision, reason: "fixture", pCorrect: 0.5 },
+    };
+    render().retry();
+    assert.equal(render().status, "analyzing");
+    for (let i = 0; i < 6; i++) await flushPromises();
+    assert.equal(render().status, "synced", decision);
+    assert.equal(h.added.length, 1);
+  }
+});
+
+test("Try again ends in an error when the check itself fails", async () => {
+  const options: { outcome?: unknown } = {};
+  const h = autoSyncHarness(options);
+  const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+  render();
+  for (let i = 0; i < 6; i++) await flushPromises();
+  assert.equal(render().status, "declined");
+  options.outcome = new Error("fixture check failure");
+  render().retry();
+  for (let i = 0; i < 6; i++) await flushPromises();
+  assert.deepEqual(h.runs, [false, true]);
+  assert.equal(render().status, "error");
+});
+
+test("a synced track the player refuses ends in an error, automatic or offered", async () => {
+  for (const decision of ["apply", "offer"]) {
+    const h = autoSyncHarness({
+      outcome: { ...structuralOutcome, decision: { decision, reason: "fixture", pCorrect: 1 } },
+      add: () => false,
+    });
+    const render = () => h.render("https://media.test/a.mkv", { id: "1", lang: "en" });
+    render();
+    for (let i = 0; i < 6; i++) await flushPromises();
+    if (decision === "offer") {
+      assert.equal(render().status, "offer");
+      render().applyOffer();
+      for (let i = 0; i < 6; i++) await flushPromises();
+    }
+    assert.equal(h.added.length, 1);
+    assert.equal(render().status, "error", decision);
+  }
+});
+
+test("two synced tracks written in the same millisecond get their own files", async (t: {
+  mock: { timers: { enable: (options: { apis: string[] }) => void } };
+}) => {
+  t.mock.timers.enable({ apis: ["Date"] });
+  const paths: string[] = [];
+  for (const url of ["https://media.test/a.mkv", "https://media.test/b.mkv"]) {
+    const h = autoSyncHarness({ outcome: structuralOutcome });
+    h.render(url, { id: "1", lang: "en" });
+    for (let i = 0; i < 6; i++) await flushPromises();
+    paths.push(...h.added);
+  }
+  assert.equal(paths.length, 2);
+  assert.notEqual(paths[0], paths[1]);
+});
+
+test("a synced track falls back to the app data folder when the temp folder fails", async () => {
+  const outcome = structuralOutcome;
+  for (const tempFails of [false, true]) {
+    const h = autoSyncHarness({ outcome, tempFails });
+    const track = { id: "1", lang: "en" };
+    h.render("https://media.test/a.mkv", track);
+    for (let i = 0; i < 6; i++) await flushPromises();
+    assert.equal(h.render("https://media.test/a.mkv", track).status, "synced");
+    assert.equal(h.added.length, 1);
+    assert.deepEqual(h.written, [{ path: h.added[0], contents: "srt text" }]);
+    // The startup sweep empties harbor-subs/prepared, so a synced track does not stay in app data.
+    assert.match(
+      h.added[0],
+      tempFails
+        ? /^\/data\/harbor-subs\/prepared\/autosync-[^/]+\.srt$/
+        : /^\/tmp\/harbor-subs\/autosync-[^/]+\.srt$/,
+    );
+  }
+});
+
 test("ASS/SSA tracks are refused before any structural cue rewrite", async () => {
   const apply = {
     decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
@@ -617,7 +766,7 @@ test("ASS/SSA tracks are refused before any structural cue rewrite", async () =>
     candidate: { kind: "affine", offsetSec: 2, ratio: 1.04 },
   };
   const run = async (trackUrl: string, externalFilename?: string) => {
-    const h = autoSyncHarness({ outcome: apply, delayOnly: false, trackUrl });
+    const h = autoSyncHarness({ outcome: apply, trackUrl });
     const track = { id: "1", lang: "en", externalFilename };
     h.render("https://media.test/a.mkv", track);
     for (let i = 0; i < 6; i++) await flushPromises();

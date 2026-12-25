@@ -208,6 +208,19 @@ export function subtitleSourceIsLocal(source: string | null | undefined): boolea
   return !!source && !/^(https?|blob|data):/i.test(source);
 }
 
+// The names Harbor gives synced tracks, previews and prepared files, so a user's own "harbor-subs" folder never matches.
+const UUID = "[\\da-f]{8}(?:-[\\da-f]{4}){3}-[\\da-f]{12}";
+const TEMPORARY_SUBTITLE_RX = new RegExp(
+  String.raw`[\\/]harbor-subs[\\/](?:(?:prepared|preview)[\\/])?(?:(?:autosync|preview)-(?:${UUID}|\d{10,})|${UUID}[\\/]subtitle)\.\w+$`,
+  "i",
+);
+
+/** Synced tracks and previews in folders that Harbor or the system empties. */
+export function subtitleSourceIsTemporary(source: string | null | undefined): boolean {
+  // The path inside an asset:// URL has its separators percent-encoded.
+  return !!source && TEMPORARY_SUBTITLE_RX.test(source.replace(/%(?:2f|5c)/gi, "/"));
+}
+
 export function rememberedSubtitleLoadMetadata(
   remembered: RememberedSub,
   downloadAuth?: SubtitleLoadMetadata["downloadAuth"],

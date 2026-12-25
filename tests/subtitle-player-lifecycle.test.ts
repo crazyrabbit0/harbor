@@ -207,6 +207,26 @@ test("mpv seeds become auto-selectable together, only after every seed settles",
   assert.deepEqual(cleaned.sort(), ["https://subs.test/en.srt", "https://subs.test/fr.srt"]);
 });
 
+test("mpv logs why a subtitle could not be prepared, without its URL", async () => {
+  const h = mpvBridgeHarness();
+  h.prepareWith(async () => {
+    throw h.preparationError("storage-error");
+  });
+  await h.bridge.load({
+    url: "fixture.mkv",
+    subtitles: [{ url: "https://subs.test/seed.srt", lang: "en" }],
+  });
+  await flushBridge();
+  assert.equal(await h.bridge.addSubtitle("https://subs.test/picked.srt", "en"), false);
+  assert.deepEqual(
+    h.warnings.filter(([message]) => /preparation failed/.test(String(message))),
+    [
+      ["[mpv] seed subtitle preparation failed", { reason: "storage-error" }],
+      ["[mpv] subtitle preparation failed", { reason: "storage-error" }],
+    ],
+  );
+});
+
 test("mpv drops a seed batch whose media was replaced before it settled", async () => {
   const h = mpvBridgeHarness();
   const slow = deferred();

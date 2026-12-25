@@ -58,6 +58,40 @@ test("the final selected subtitle starts caching before a delayed React render o
   assert.equal(h.saved.get("fixture||")?.source, "cached-6.srt");
 });
 
+test("a picked synced track is copied out of Harbor's temporary folders, a kept file is not", async () => {
+  const pick = async (source: string) => {
+    const h = memoryControlsHarness();
+    const track = { ...six, url: source, originalUrl: undefined, externalFilename: source };
+    h.mount(track).rememberSubChoice(track);
+    await flushBridge();
+    return h.saved.get("fixture||")?.source;
+  };
+  const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
+  for (const source of [
+    `C:\\Temp\\harbor-subs\\autosync-${id}.srt`,
+    `/tmp/harbor-subs/preview/preview-${id}.srt`,
+    `/data/harbor-subs/prepared/autosync-${id}.srt`,
+    `C:\\TEMP\\HARBOR-SUBS\\AUTOSYNC-${id.toUpperCase()}.SRT`,
+    `C:\\Temp\\harbor-subs\\prepared\\${id}\\subtitle.srt`,
+    "/tmp/harbor-subs/autosync-1735123456789.srt",
+    `asset://localhost/%2Ftmp%2Fharbor-subs%2Fautosync-${id}.srt`,
+  ]) {
+    assert.equal(await pick(source), "cached-6.srt", source);
+  }
+  for (const source of [
+    "/data/harbor-subs/saved/movie.srt",
+    "/data/harbor-subs/selected/selected-1.srt",
+    `C:\\Subs\\autosync-${id}.srt`,
+    "C:\\Videos\\harbor-subs\\autosync-movie.srt",
+    "C:\\Videos\\harbor-subs\\autosync-1.srt",
+    "C:\\Videos\\harbor-subs\\preview-facade.srt",
+    `C:\\Videos\\harbor-subs\\autosync-${"a".repeat(36)}.srt`,
+    "C:\\Videos\\harbor-subs\\prepared\\movie.srt",
+  ]) {
+    assert.equal(await pick(source), source);
+  }
+});
+
 test("an older player cache completion cannot overwrite a newer choice after reopening", async () => {
   const h = memoryControlsHarness();
   const oldWrite = deferred<SubChoiceInput | null>();

@@ -38,11 +38,18 @@ fn sweep_prepared_subtitles_at(temp_dir: &std::path::Path, now: SystemTime) {
             let _ = std::fs::remove_file(entry.path());
         }
     }
-    let _ = std::fs::remove_dir(&prepared);
 }
 
-pub(crate) fn sweep_prepared_subtitles(temp_dir: &std::path::Path) {
-    sweep_prepared_subtitles_at(temp_dir, SystemTime::now());
+fn sweep_prepared_subtitles(root: &std::path::Path) {
+    sweep_prepared_subtitles_at(root, SystemTime::now());
+}
+
+/// Subtitles are prepared under app data when the temp folder cannot be used.
+pub fn sweep_app_data(app: &tauri::AppHandle) {
+    use tauri::Manager;
+    if let Ok(dir) = app.path().app_data_dir() {
+        sweep_prepared_subtitles(&dir);
+    }
 }
 
 pub fn sweep_temp() {
@@ -185,12 +192,15 @@ mod tests {
         let saved = root.join("harbor-subs").join("saved");
         std::fs::create_dir_all(&prepared).unwrap();
         std::fs::create_dir_all(&saved).unwrap();
+        let loose = prepared.with_file_name("autosync-1.srt");
         std::fs::write(prepared.join("subtitle.srt"), b"private dialogue").unwrap();
+        std::fs::write(&loose, b"private dialogue").unwrap();
         std::fs::write(saved.join("kept.srt"), b"user export").unwrap();
 
         sweep_prepared_subtitles_at(&root, SystemTime::now());
 
         assert!(prepared.join("subtitle.srt").exists());
+        assert!(loose.exists());
         assert!(saved.join("kept.srt").exists());
 
         sweep_prepared_subtitles_at(
@@ -198,7 +208,9 @@ mod tests {
             SystemTime::now() + ORPHAN_MAX_AGE + Duration::from_secs(1),
         );
 
-        assert!(!root.join("harbor-subs").join("prepared").exists());
+        // The app may be adding a subtitle right now, so the folder itself stays.
+        let left = std::fs::read_dir(root.join("harbor-subs").join("prepared")).unwrap();
+        assert_eq!(left.count(), 0);
         assert!(saved.join("kept.srt").exists());
         std::fs::remove_dir_all(root).unwrap();
     }

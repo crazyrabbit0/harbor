@@ -399,7 +399,9 @@ test("native prepared subtitle files use private per-file storage", async () => 
   assert.deepEqual(calls[3], ["remove", mkdir[1], { recursive: true }]);
 });
 
-function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch") {
+function nativePreparation(
+  fail: "tempDir" | "emptyTempDir" | "blankTempDir" | "mkdir" | "write" | "both" | "fetch",
+) {
   const writes: string[] = [];
   const removed: string[] = [];
   const writtenBytes: Uint8Array[] = [];
@@ -421,7 +423,8 @@ function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch
       "@tauri-apps/api/path": {
         tempDir: async () => {
           if (fail === "tempDir") throw new Error("temp path unavailable");
-          return "T";
+          if (fail === "blankTempDir") return "  ";
+          return fail === "emptyTempDir" ? "" : "T";
         },
         appDataDir: async () => "A",
         join: async (...parts: string[]) => parts.join("/"),
@@ -454,7 +457,7 @@ function nativePreparation(fail: "tempDir" | "mkdir" | "write" | "both" | "fetch
 }
 
 test("native preparation retries local storage with the same validated Arabic bytes", async () => {
-  for (const failure of ["tempDir", "mkdir", "write"] as const) {
+  for (const failure of ["tempDir", "emptyTempDir", "blankTempDir", "mkdir", "write"] as const) {
     const h = nativePreparation(failure);
     const result = await h.run();
     assert.equal(h.downloads(), 1);
@@ -485,11 +488,62 @@ test("native preparation distinguishes storage failures from transport failures"
   assert.deepEqual(network.writes, []);
 });
 
-test("the native shell sweeps leftover prepared subtitles at startup", () => {
-  // Rust source: nothing here can run it, so the single wiring line stays a text check.
-  const pruneSource = readFileSync(
-    new URL("../src-tauri/src/temp_prune.rs", import.meta.url),
-    "utf8",
+test("a temporary subtitle goes to app data when the temp path is empty", async () => {
+  for (const empty of ["", "  "]) {
+    const written: string[] = [];
+    const temp = loadModule("src/lib/subtitles/temp-file.ts", {
+      "@tauri-apps/api/core": {
+        invoke: async (_: string, args: { path: string }) => void written.push(args.path),
+      },
+      "@tauri-apps/api/path": {
+        tempDir: async () => empty,
+        appDataDir: async () => "A",
+        join: async (...parts: string[]) => parts.join("/"),
+      },
+    });
+    const path = await temp.writeTempSubtitle("x.srt", english, () => true);
+    assert.equal(path, "A/harbor-subs/prepared/x.srt");
+    assert.deepEqual(written, [path]);
+  }
+});
+
+test("each prepared subtitle gets its own folder", async () => {
+  const h = nativePreparation("tempDir");
+  const first = await h.run();
+  const second = await h.run();
+  assert.notEqual(first.playableUrl, second.playableUrl);
+});
+
+test("a page that cannot make subtitle URLs reports not-supported, not a storage failure", async () => {
+  const web = loadModule(
+    "src/lib/subtitles/prepare.ts",
+    {
+      "@/lib/safe-fetch": { safeFetchBytes: async () => new Response() },
+      "@/lib/uuid": { randomUuid },
+      "./language": language,
+      "./encoding": encoding,
+      "./parser": parser,
+    },
+    { window: {}, Blob: undefined },
   );
-  assert.match(pruneSource, /sweep_prepared_subtitles\(&dir\);/);
+  await assert.rejects(
+    web.prepareSubtitleBytes("https://example.test/a.srt", strToU8(english), {
+      format: "srt",
+      language: "en",
+    }),
+    { reason: "not-supported" },
+  );
+});
+
+test("the native shells sweep leftover prepared subtitles at startup", () => {
+  // Rust source: nothing here can run it, so the wiring lines stay text checks.
+  const rust = (file: string) =>
+    readFileSync(new URL(`../src-tauri/src/${file}`, import.meta.url), "utf8")
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(rust("temp_prune.rs"), /sweep_prepared_subtitles\(&dir\);/);
+  for (const shell of ["lib.rs", "mobile.rs"]) {
+    const swept = /\btemp_prune::sweep_app_data\(&handle\)/.test(rust(shell));
+    assert.ok(swept, `${shell} sweeps the app data folder`);
+  }
 });

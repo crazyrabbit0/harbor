@@ -687,7 +687,7 @@ test("Auto Sync resets subtitle FPS before it applies, and reports a failed rese
   const apply = {
     decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
     tiersRun: [],
-    candidate: { kind: "affine", offsetSec: 2 },
+    candidate: { kind: "affine", offsetSec: 2, ratio: 1 },
   };
   const ok = autoSyncHarness({
     outcome: apply,
@@ -697,7 +697,7 @@ test("Auto Sync resets subtitle FPS before it applies, and reports a failed rese
   });
   const track = { id: "1", lang: "en" };
   ok.render("https://media.test/a.mkv", track);
-  await flushPromises();
+  for (let i = 0; i < 6; i++) await flushPromises();
   assert.deepEqual(order, ["reset", "reset"], "both the run and the apply reset first");
   assert.deepEqual(ok.calls, ["track 1", "delay 2"]);
   assert.equal(ok.render("https://media.test/a.mkv", track).status, "synced");
@@ -718,7 +718,7 @@ test("reverting Auto Sync restores the offset only for the media it changed", as
   const apply = {
     decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
     tiersRun: [],
-    candidate: { kind: "affine", offsetSec: 2 },
+    candidate: { kind: "affine", offsetSec: 2, ratio: 1 },
   };
   const track = { id: "1", lang: "en" };
   const same = autoSyncHarness({ outcome: apply });

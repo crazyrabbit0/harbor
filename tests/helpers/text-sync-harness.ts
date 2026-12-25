@@ -5,9 +5,12 @@ import * as timing from "../../src/lib/subtitles/text-sync.ts";
 import * as serialize from "../../src/lib/subtitles/serialize.ts";
 import type { useTextSync } from "../../src/views/player/hooks/use-text-sync.ts";
 import { emptySnapshot, type PlayerBridge } from "../../src/lib/player/bridge.ts";
+import { loadModule } from "./hook-harness.ts";
 
-/** Runs use-text-sync on a fake bridge; `addResult: false` makes the saved track fail to load. */
-export function textSyncHarness(options: { addResult?: boolean; subId?: string | null } = {}) {
+/** Runs use-text-sync on a fake bridge; `addResult: false` makes the saved track fail to load, `tempFails` every temp write. */
+export function textSyncHarness(
+  options: { addResult?: boolean; subId?: string | null; tempFails?: boolean } = {},
+) {
   const source = readFileSync(
     new URL("../../src/views/player/hooks/use-text-sync.ts", import.meta.url),
     "utf8",
@@ -80,7 +83,22 @@ export function textSyncHarness(options: { addResult?: boolean; subId?: string |
       return true;
     },
   } as unknown as PlayerBridge;
+  const native = {
+    "@tauri-apps/api/core": {
+      invoke: async (_: string, args: { path: string; contents: string }) => {
+        if (options.tempFails && args.path.startsWith("temp/")) throw new Error("access denied");
+        files.set(args.path, args.contents);
+      },
+    },
+    "@tauri-apps/api/path": {
+      appDataDir: async () => "saved",
+      tempDir: async () => "temp",
+      join: async (...parts: string[]) => parts.join("/"),
+    },
+  };
   const deps: Record<string, unknown> = {
+    ...native,
+    "@/lib/subtitles/temp-file": loadModule("src/lib/subtitles/temp-file.ts", native),
     react: {
       useRef(value: unknown) {
         const i = index++;
@@ -109,16 +127,6 @@ export function textSyncHarness(options: { addResult?: boolean; subId?: string |
           effects.set(i, { deps: values, cleanup: fn() || undefined });
         });
       },
-    },
-    "@tauri-apps/api/core": {
-      invoke: async (_: string, args: { path: string; contents: string }) => {
-        files.set(args.path, args.contents);
-      },
-    },
-    "@tauri-apps/api/path": {
-      appDataDir: async () => "saved",
-      tempDir: async () => "temp",
-      join: async (...parts: string[]) => parts.join("/"),
     },
     "@/lib/player/playback-clock": { getPlaybackPosition: () => position },
     "@/lib/subtitles/extract": { getCuesAnySource: () => readCues() },

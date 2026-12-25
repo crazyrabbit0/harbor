@@ -23,6 +23,7 @@ export function BpSubtitleSync({
   const t = useBpT();
   const autoSync = useAutoSyncHandle();
   const busy = autoSync?.status === "analyzing";
+  const applied = autoSync?.status === "synced" || autoSync?.status === "best-effort";
   const offset = offsetLabel(delaySec, t);
 
   return (
@@ -45,9 +46,7 @@ export function BpSubtitleSync({
         {autoSync && autoSync.offer !== null && (
           <Chip label={t("Use it")} onPress={() => autoSync.applyOffer()} />
         )}
-        {autoSync && autoSync.status === "synced" && (
-          <Chip label={t("Revert")} onPress={() => autoSync.revert()} />
-        )}
+        {autoSync && applied && <Chip label={t("Revert")} onPress={() => autoSync.revert()} />}
       </Row>
       {!canSync && <p className={NOTE}>{t("Needs an external subtitle")}</p>}
       <Row>

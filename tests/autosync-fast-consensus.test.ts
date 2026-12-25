@@ -261,7 +261,7 @@ test("auto-sync is a real toggle: stop reverts, and the menu turns it off", asyn
   const apply = {
     decision: { decision: "apply", reason: "fixture", pCorrect: 1 },
     tiersRun: [],
-    candidate: { kind: "affine", offsetSec: 2 },
+    candidate: { kind: "affine", offsetSec: 2, ratio: 1 },
   };
   const h = autoSyncHarness({ outcome: apply });
   const track = { id: "1", lang: "en" };

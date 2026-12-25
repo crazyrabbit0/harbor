@@ -7,6 +7,7 @@ import {
   rememberedFromChoice,
   readRememberedSub,
   subtitleSourceIsLocal,
+  subtitleSourceIsTemporary,
   writeRememberedSub,
   type SubChoiceInput,
 } from "@/lib/subtitles/subtitle-memory";
@@ -90,9 +91,8 @@ export function usePlaybackControls(params: {
         subtitleSourceIsLocal(source);
       const rememberedChoice = { ...choice, imported, streamKey: subtitleStreamKey };
       const remembered = writeRememberedSub(mediaKey, rememberedFromChoice(rememberedChoice));
-      if (!choice.external || !source || (imported && subtitleSourceIsLocal(source))) {
-        return;
-      }
+      const kept = imported && subtitleSourceIsLocal(source) && !subtitleSourceIsTemporary(source);
+      if (!choice.external || !source || kept) return;
       const bridge = bridgeRef.current;
       if (!bridge || !remembered) return;
       let off: (() => void) | null = null;

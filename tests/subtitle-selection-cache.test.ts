@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
 import { selectedSubtitleCacheName } from "../src/lib/subtitles/selected-subtitle-cache.ts";
+import {
+  subtitleSourceIsLocal,
+  subtitleSourceIsTemporary,
+} from "../src/lib/subtitles/subtitle-memory.ts";
 import { emptySnapshot } from "../src/lib/player/bridge.ts";
 import { flushPromises, hookHarness } from "./helpers/hook-harness.ts";
 
@@ -52,7 +56,8 @@ function setup() {
           store.set(key, remembered);
           return remembered;
         },
-        subtitleSourceIsLocal: (s?: string) => !!s && !/^(https?|blob|data):/i.test(s),
+        subtitleSourceIsLocal,
+        subtitleSourceIsTemporary,
       },
       "@/lib/player/imported-subs": { hasImportedSubTitle: () => false },
       "@/lib/subtitles/selected-subtitle-cache": {

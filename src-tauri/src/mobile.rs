@@ -46,6 +46,8 @@ pub fn run() {
             if let Err(error) = crash_report::initialize(app.handle()) {
                 eprintln!("[harbor::crash-report] initialization failed: {error}");
             }
+            let handle = app.handle().clone();
+            std::thread::spawn(move || temp_prune::sweep_app_data(&handle));
             torrent_engine::ensure_started_on_setup(app.handle());
             gamepad::spawn(app.handle().clone());
             Ok(())

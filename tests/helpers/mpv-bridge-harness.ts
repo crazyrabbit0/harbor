@@ -68,6 +68,8 @@ export function mpvBridgeHarness(
   const handlers = new Map<string, (event: { payload: unknown }) => void>();
   const commands: Array<{ command: string; args: Record<string, unknown> }> = [];
   const errors: string[] = [];
+  const warnings: unknown[][] = [];
+  const fakeConsole = { warn: (...args: unknown[]) => void warnings.push(args), info() {} };
   const properties = new Map<string, unknown>([
     ["sid", "no"],
     ["secondary-sid", "no"],
@@ -222,7 +224,7 @@ export function mpvBridgeHarness(
       sibling,
       sibling.exports,
       fakeWindow,
-      { warn() {}, info() {} },
+      fakeConsole,
       fakeDocument,
     );
     dependencies[`./${name}`] = sibling.exports;
@@ -235,7 +237,7 @@ export function mpvBridgeHarness(
     module,
     module.exports,
     fakeWindow,
-    { warn() {}, info() {} },
+    fakeConsole,
     fakeDocument,
   );
   const bridge = module.exports.createMpvBridge(options);
@@ -276,6 +278,15 @@ export function mpvBridgeHarness(
     },
     prepareWith(fn: typeof prepare) {
       prepare = fn;
+    },
+    /** What the bridge logged through `console.warn`. */
+    warnings,
+    /** The error class the bridge checks against, for a `prepareWith` that fails. */
+    preparationError(reason: string): Error {
+      const { SubtitlePreparationError } = dependencies["@/lib/subtitles/prepare"] as {
+        SubtitlePreparationError: new (reason: string, message: string) => Error;
+      };
+      return new SubtitlePreparationError(reason, "fixture");
     },
     /** Hands a subtitle another window already prepared to the next addSubtitle of `url`. */
     transferPrepared(url: string, prepared: unknown) {
