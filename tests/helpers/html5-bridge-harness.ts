@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 import * as bridgeTypes from "../../src/lib/player/bridge.ts";
 import * as parser from "../../src/lib/subtitles/parser.ts";
+import { SubtitlePreparationError } from "../../src/lib/subtitles/prepare.ts";
 import * as sdh from "../../src/lib/subtitles/sdh-filter.ts";
 import * as selection from "../../src/lib/player/subtitle-selection.ts";
 import * as seedBatch from "../../src/lib/subtitles/seed-batch.ts";
@@ -81,7 +82,7 @@ export function html5BridgeHarness(
       fetchAndParse: load,
     },
     "@/lib/subtitles/prepare": {
-      SubtitlePreparationError: class extends Error {},
+      SubtitlePreparationError,
       prepareSubtitle: async ({ url }: { url: string }) => ({
         cues: await load(url),
         playableUrl: `prepared:${url}`,

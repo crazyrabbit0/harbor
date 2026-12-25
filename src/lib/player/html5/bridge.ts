@@ -312,6 +312,7 @@ export function createHtml5Bridge(): PlayerBridge {
           provider: track.metadata?.provider,
           release: track.metadata?.release,
           error: e instanceof Error ? e.name : "unknown",
+          reason: e instanceof SubtitlePreparationError ? e.reason : "unknown",
         });
         if (
           track.metadata?.refreshable === true &&
