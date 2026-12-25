@@ -79,23 +79,27 @@ done
 echo "dex-tools/ (Dalvik to JVM conversion, shipped inside the installer)"
 DEXLIB="$R/tools/dex-tools/lib"
 mkdir -p "$DEXLIB"
-if [ -e "$DEXLIB/dex-tools-v2.4.jar" ]; then
+if [ -s "$DEXLIB/dex-tools-v2.4.jar" ]; then
   echo "  have dex-tools"
 else
-  # bsdtar reads zips; Windows ships it as System32/tar.exe, while Git Bash's own tar is GNU tar.
-  BSDTAR=$(command -v bsdtar || true)
-  [ -n "$BSDTAR" ] || { tar --version 2>/dev/null | grep -q bsdtar && BSDTAR=tar; } || true
-  [ -n "$BSDTAR" ] || { [ -x /c/Windows/System32/tar.exe ] && BSDTAR=/c/Windows/System32/tar.exe; } || true
-  if ! command -v unzip >/dev/null 2>&1 && [ -z "$BSDTAR" ]; then
-    echo "FAILED unzip or bsdtar is needed to extract dex-tools"
-    exit 1
-  fi
   get dex-tools-v2.4.zip "$R/tools/dex-tools" "https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip"
   verify ee7c45eb3c1d2474a6145d8d447e651a736a22d9664b6d3d3be5a5a817dda23a "$R/tools/dex-tools/dex-tools-v2.4.zip"
+  # libarchive's bsdtar reads zip files and is present where unzip is not (Arch builds, for one).
+  BSDTAR=$(command -v bsdtar || true)
+  # Windows ships it as tar.exe; the tar in Git Bash is GNU tar, which can't read zips.
+  if [ -z "$BSDTAR" ] && [ -x "$SYSTEMROOT/System32/tar.exe" ]; then BSDTAR="$SYSTEMROOT/System32/tar.exe"; fi
   if command -v unzip >/dev/null 2>&1; then
     unzip -j -o "$R/tools/dex-tools/dex-tools-v2.4.zip" 'dex-tools-v2.4/lib/*.jar' -d "$DEXLIB" >/dev/null
+  elif [ -n "$BSDTAR" ]; then
+    rm -rf "$R/tools/dex-tools/.extract"
+    mkdir -p "$R/tools/dex-tools/.extract"
+    # Relative names, since Git Bash can't always translate its own paths for a Windows program.
+    (cd "$R/tools/dex-tools" && "$BSDTAR" -xf dex-tools-v2.4.zip -C .extract)
+    cp "$R/tools/dex-tools/.extract"/dex-tools-v2.4/lib/*.jar "$DEXLIB"/
+    rm -rf "$R/tools/dex-tools/.extract"
   else
-    (cd "$DEXLIB" && "$BSDTAR" -xf ../dex-tools-v2.4.zip --strip-components 2 'dex-tools-v2.4/lib/*.jar')
+    echo "FAILED no unzip or bsdtar to extract dex-tools with"
+    exit 1
   fi
   rm -f "$R/tools/dex-tools/dex-tools-v2.4.zip"
 fi
@@ -110,7 +114,7 @@ echo
 echo "Test fixtures are not fetched:"
 echo "  samples/*.cs3 (13 fixtures, only needed by the live tests)"
 echo
-if [ -e "$DEXLIB/dex-tools-v2.4.jar" ] && [ -s "$R/libs/NewPipeExtractor-v0.26.5.jar" ] && [ -s "$R/libs/nanojson-e9d656d.jar" ]; then
+if [ -s "$DEXLIB/dex-tools-v2.4.jar" ] && [ -s "$R/libs/NewPipeExtractor-v0.26.5.jar" ] && [ -s "$R/libs/nanojson-e9d656d.jar" ]; then
   echo "deps ok"
 else
   echo "deps incomplete: run this script again."
