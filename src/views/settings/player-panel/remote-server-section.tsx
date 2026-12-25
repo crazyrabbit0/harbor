@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { t as tr } from "@/lib/i18n";
 import { useT } from "@/lib/i18n";
-import { fetchFromServer, isStreamServerReply } from "@/lib/stremio-server";
+import { fetchFromServer, isStreamServerReply, normalizeServerUrl } from "@/lib/stremio-server";
 import { Section, ToggleRow } from "../shared";
 import { ROW_ACTION, ROW_DESC, SettingGroup, SettingRow } from "../kit";
 import { BADGE_BASE } from "./choice";
@@ -19,12 +19,6 @@ const PILL = {
   connected: { label: "Connected", dot: "bg-success", chip: "bg-elevated text-success" },
   unreachable: { label: "Unreachable", dot: "bg-danger", chip: "bg-elevated text-danger" },
 };
-
-function normalizeServerUrl(raw: string): string {
-  const trimmed = raw.trim().replace(/\/+$/, "");
-  if (!trimmed) return "";
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
-}
 
 const TEST_TIMEOUT_MS = 1500;
 

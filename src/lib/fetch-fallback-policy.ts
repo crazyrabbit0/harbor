@@ -10,7 +10,7 @@ const SENSITIVE_HEADERS = new Set([
 ]);
 
 const HARBOR_POLICY_ERROR =
-  /blocked internal target|too many redirects|redirect(?: url| bad scheme| from https| cannot| cross-origin)|cross-origin redirect|response size limit exceeded|subtitle credential/i;
+  /blocked (?:internal|non-public) target|fetch queue timeout|too many redirects|redirect(?: url| bad scheme| from https| cannot| cross-origin)|cross-origin redirect|response size limit exceeded|subtitle credential/i;
 
 export function hasSensitiveRequestHeaders(headers: HeadersInit | undefined): boolean {
   if (!headers) return false;

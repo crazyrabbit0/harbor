@@ -20,9 +20,24 @@ export function bundledServerUrl(): string {
   return `http://127.0.0.1:${bundledPort}`;
 }
 
+/** The form a parsed URL has, since stream links are matched against this text. */
+export function normalizeServerUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed) return "";
+  const address = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+  try {
+    const url = new URL(address);
+    url.search = "";
+    url.hash = "";
+    return url.href.replace(/\/+$/, "");
+  } catch {
+    return address;
+  }
+}
+
 export function remoteStreamServerUrl(): string {
   const url = storedSettings().remoteStreamServerUrl;
-  return typeof url === "string" ? url.trim().replace(/\/+$/, "") : "";
+  return typeof url === "string" ? normalizeServerUrl(url) : "";
 }
 
 export function remoteStreamServerStrict(): boolean {
@@ -52,14 +67,23 @@ export function fetchFromServer(
   init: RequestInit,
   timeoutMs: number,
 ): Promise<Response> {
-  return isTauri ? safeFetchBytes(url, init, timeoutMs, undefined, true) : fetch(url, init);
+  if (isTauri) return safeFetchBytes(url, init, timeoutMs, undefined, true);
+  // The deadline also covers reading the body, so it is left running after the headers arrive.
+  const ctrl = new AbortController();
+  const stop = () => ctrl.abort();
+  if (init.signal?.aborted) stop();
+  init.signal?.addEventListener("abort", stop, { once: true });
+  setTimeout(stop, timeoutMs);
+  return fetch(url, { ...init, signal: ctrl.signal });
 }
 
-// A router or NAS page also answers with 200, but not with a JSON object.
+// Any web service can answer 200 with JSON; a streaming server's settings carry its version.
 export async function isStreamServerReply(res: Response): Promise<boolean> {
   if (!res.ok) return false;
-  const body: unknown = await res.json().catch(() => null);
-  return !!body && typeof body === "object" && !Array.isArray(body);
+  const body = (await res.json().catch(() => null)) as {
+    values?: { serverVersion?: unknown } | null;
+  } | null;
+  return typeof body?.values?.serverVersion === "string";
 }
 
 let probeCache: { ok: boolean; at: number; base: string } | null = null;

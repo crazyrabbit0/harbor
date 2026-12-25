@@ -15,7 +15,9 @@ import {
   bundledServerPort,
   bundledServerUrl,
   getCastServerStatus,
+  probeStremioServer,
   restartCastServer,
+  type CastServerStatus,
 } from "@/lib/stremio-server";
 import { openUrl } from "@/lib/window";
 import { Section } from "../shared";
@@ -35,27 +37,11 @@ const PILL: Record<EngineState, { dot: string; chip: string }> = {
   stopped: { dot: "bg-danger", chip: "bg-elevated text-danger" },
 };
 
-async function probeBundled(): Promise<boolean> {
-  try {
-    const ctrl = new AbortController();
-    const timer = window.setTimeout(() => ctrl.abort(), 1500);
-    const res = await fetch(`${bundledServerUrl()}/settings`, {
-      method: "GET",
-      signal: ctrl.signal,
-    });
-    window.clearTimeout(timer);
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
-async function readEngineState(): Promise<EngineState> {
-  const s = await getCastServerStatus();
+async function readEngineState(s: CastServerStatus | null): Promise<EngineState> {
   if (s?.ready) return "running";
   if (s?.running) return "starting";
   if (s) return "stopped";
-  return (await probeBundled()) ? "running" : "stopped";
+  return (await probeStremioServer(true, bundledServerUrl())) ? "running" : "stopped";
 }
 
 export function AddressRow({
@@ -147,8 +133,8 @@ export function ServerAddressSection() {
   const aliveRef = useRef(true);
 
   const refresh = async () => {
-    const next = await readEngineState();
     const s = await getCastServerStatus();
+    const next = await readEngineState(s);
     if (aliveRef.current) {
       setEngine(next);
       setPort(bundledServerPort());

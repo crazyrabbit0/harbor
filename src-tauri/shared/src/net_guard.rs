@@ -108,6 +108,11 @@ pub fn host_is_blocked_literal(url: &reqwest::Url) -> bool {
     }
 }
 
+/// Local access belongs to the host the caller named, so a redirect to another host loses it.
+pub fn redirect_keeps_local_access(from: &reqwest::Url, to: &reqwest::Url, allow_local: bool) -> bool {
+    allow_local && (from.host_str() == to.host_str() || host_is_blocked_literal(from))
+}
+
 // `allow_local` opts the target out of the SSRF guard for loopback, link-local,
 // and private network addresses. It is only set by callers that have explicitly
 // received a URL from the user (e.g. wiring up their own self-hosted Suwayomi
@@ -397,6 +402,18 @@ mod tests {
             let url: reqwest::Url = value.parse().unwrap();
             assert!(!host_is_blocked_literal(&url), "{value}");
         }
+    }
+
+    #[test]
+    fn local_access_does_not_follow_a_redirect_to_another_host() {
+        let keeps = |from: &str, to: &str, allow_local: bool| {
+            super::redirect_keeps_local_access(&from.parse().unwrap(), &to.parse().unwrap(), allow_local)
+        };
+        assert!(keeps("http://nas.local:11470/settings", "https://nas.local/settings", true));
+        assert!(keeps("http://127.0.0.1:4567/api", "http://localhost:4567/api/", true));
+        assert!(!keeps("https://public.example/settings", "https://127.0.0.1/admin", true));
+        assert!(!keeps("http://192.168.1.10:11470/settings", "http://169.254.169.254/", true));
+        assert!(!keeps("http://nas.local:11470/settings", "https://nas.local/settings", false));
     }
 
     #[tokio::test]

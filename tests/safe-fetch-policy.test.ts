@@ -33,6 +33,8 @@ test("plugin HTTP fallback never retries a request carrying credentials", () => 
 test("plugin HTTP fallback preserves native fetch policy failures", () => {
   for (const message of [
     "blocked internal target: 127.0.0.1",
+    "blocked non-public target: cdn.example.test",
+    "fetch queue timeout after 30000 ms",
     "too many redirects",
     "redirect from HTTPS to HTTP is not allowed",
     "cross-origin redirect cannot forward request body",
