@@ -1,6 +1,6 @@
 {
   "name": "harbor-setup",
-  "version": "0.9.247",
+  "version": "0.9.248",
   "private": true,
   "type": "module",
   "scripts": {
