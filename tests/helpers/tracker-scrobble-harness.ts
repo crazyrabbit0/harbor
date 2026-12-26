@@ -17,7 +17,7 @@ function playerWindow(listeners: Map<string, () => void>) {
   };
 }
 
-function episodeSource() {
+function episodeSource(over: Record<string, unknown> = {}) {
   const episodes = new Map<number, { season: number; episode: number }>();
   return (episode: number) => {
     if (!episodes.has(episode)) episodes.set(episode, { season: 1, episode });
@@ -25,6 +25,7 @@ function episodeSource() {
       meta: { id: "tt9", name: "Show" },
       imdbId: "tt9",
       episode: episodes.get(episode),
+      ...over,
     };
   };
 }
@@ -38,7 +39,7 @@ function recordBeacon(beacons: Beacon[]) {
 }
 
 /** Runs `useSimklScrobble` on a scripted playback clock; the pending queue is the real one. */
-export function simklScrobbleHarness() {
+export function simklScrobbleHarness(source: Record<string, unknown> = {}) {
   localStorage.clear();
   let position = 0;
   const state = { historyOk: true };
@@ -46,7 +47,7 @@ export function simklScrobbleHarness() {
   const beacons: Beacon[] = [];
   const watched: unknown[][] = [];
   const listeners = new Map<string, () => void>();
-  const sourceFor = episodeSource();
+  const sourceFor = episodeSource(source);
   const h = hookHarness(
     "src/lib/simkl/scrobble-hook.ts",
     "useSimklScrobble",

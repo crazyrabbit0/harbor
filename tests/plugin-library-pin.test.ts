@@ -7,6 +7,7 @@ import * as catalogueBase from "../src/lib/streams/plugins/extension/catalogue-b
 import { persistableAddonOrigin } from "../src/lib/cinemeta.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
 import type { Addon } from "../src/lib/addons.ts";
+import { catalogEpisodeStreamId } from "../src/lib/streams/stream-ids.ts";
 import { flushPromises, hookHarness, loadModule } from "./helpers/hook-harness.ts";
 
 const { pluginIdFromCatalogueBase } = pluginModule;
@@ -123,7 +124,8 @@ function pipelineInput(installed: Addon[], covers: Record<string, string[]> = {}
         pluginAddonById: (id: string) => installed.find((a) => a.manifest.id === id),
         pluginsForAddon: (a: Addon) => (covers[a.transportUrl] ?? []).map((id) => ({ id })),
       },
-      "./stream-ids": { unverifiedAnimeSeasonId: () => null },
+      "./stream-ids": { catalogEpisodeStreamId, unverifiedAnimeSeasonId: () => null },
+      "./title-imdb-lookup": { titleLookupNeeded: () => false },
     },
     { window: {} },
   );
@@ -192,6 +194,18 @@ test("the pipeline resolves an item's own plugin even where plugins are kept out
     settings: { ...DEFAULT, pluginsEnabled: false },
   });
   assert.deepEqual(paused.addons, [httpAddon], "with every plugin paused nothing is resolved");
+});
+
+test("a plugin's series row is asked with its own page id, never with an episode added", () => {
+  const built = pipelineInput([pluginAddon]).build({
+    meta: { ...pluginRow({ id: PLUGIN, base: PROVIDER_BASE }), type: "series" },
+    episode: { season: 1, episode: 3 },
+    addons: [httpAddon],
+  });
+  assert.deepEqual(built.forcedAddonBases, [
+    { base: PROVIDER_BASE, id: "capstan:vega:abc" },
+    { base: PLUGIN_BASE, id: "capstan:vega:abc" },
+  ]);
 });
 
 test("background work does not resolve an item's plugin", async () => {

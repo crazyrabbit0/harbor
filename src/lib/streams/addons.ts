@@ -9,7 +9,7 @@ import {
   isStatusOnlyAddon,
   isStremioLocalAddon,
 } from "./addon-detect";
-import type { AddonRankFn } from "./addon-priority";
+import { declaresStream, type AddonRankFn } from "./addon-priority";
 import { hasUncachedMarker } from "./cached";
 import { infoHashFromSources, infoHashFromUrl } from "@/lib/torrent/magnet";
 import {
@@ -46,6 +46,8 @@ export type StreamRequest = {
   type: string;
   ids: string[];
   animeIdUnverified?: boolean;
+  /** The IMDb id was found by name, so an addon that also takes the title's own id is asked with both. */
+  imdbByTitle?: boolean;
   context?: StreamRequestContext;
 };
 
@@ -169,11 +171,20 @@ export async function fetchAddonStreams(
       skipped.push(`${addon.manifest.name}(retired)`);
       continue;
     }
-    const forcedId = forcedBases.get(addon.transportUrl.replace(/\/manifest\.json$/, ""));
+    // A metadata addon can be the title's origin but serves no streams, so it is never asked for any.
+    const forcedId = declaresStream(addon)
+      ? forcedBases.get(addon.transportUrl.replace(/\/manifest\.json$/, ""))
+      : undefined;
     const ids =
       forcedId != null
         ? [forcedId]
-        : pickIds(addon, req.type, req.ids, req.animeIdUnverified === true);
+        : pickIds(
+            addon,
+            req.type,
+            req.ids,
+            req.animeIdUnverified === true,
+            req.imdbByTitle === true,
+          );
     if (ids.length > 0) {
       for (const id of ids) {
         // Local lists only persist movie/series, which can drop the type an addon's
@@ -322,12 +333,20 @@ function hasStandardIdScheme(id: string): boolean {
   return STANDARD_ID_SCHEMES.some((p) => id.startsWith(p));
 }
 
-function pickIds(addon: Addon, type: string, ids: string[], animeIdUnverified = false): string[] {
+function pickIds(
+  addon: Addon,
+  type: string,
+  ids: string[],
+  animeIdUnverified = false,
+  imdbByTitle = false,
+): string[] {
   const sorted = [...ids].sort((a, b) => idPriority(a) - idPriority(b));
   const accepted = sorted.filter((id) => addonAcceptsId(addon, type, id));
   if (accepted.length === 0) return [];
   const animeId = accepted.find((id) => ANIME_SCHEMES.some((s) => id.startsWith(s)));
   const ttId = accepted.find((id) => id.startsWith("tt"));
+  const ownId = imdbByTitle ? accepted.find((id) => !id.startsWith("tt")) : undefined;
+  if (ownId && ttId) return [ownId, ttId];
   if (!animeId || !ttId) return [accepted[0]];
   // Specials have no reliable kitsu numbering, so both identities stay.
   if (SPECIALS_SCOPED_TT_RX.test(ttId)) return [animeId, ttId];

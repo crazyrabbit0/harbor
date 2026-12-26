@@ -7,9 +7,13 @@ export function useStreamIds(
   meta: Meta,
   episode: PlayEpisode | undefined,
   imdbId: string | null,
+  imdbPending: boolean,
 ): string[] | null {
   const [streamIds, setStreamIds] = useState<string[] | null>(null);
+  // Ids from before the lookup would start a search that the answer then restarts.
+  if (imdbPending && streamIds !== null) setStreamIds(null);
   useEffect(() => {
+    if (imdbPending) return;
     let cancelled = false;
     void (async () => {
       const out = await buildStreamIdsWithIdentity(
@@ -32,6 +36,7 @@ export function useStreamIds(
     meta.id,
     meta.behaviorHints?.defaultVideoId,
     imdbId,
+    imdbPending,
     episode?.kitsuStreamId,
     episode?.videoId,
     episode?.imdbId,
@@ -40,5 +45,5 @@ export function useStreamIds(
     episode?.season,
     episode?.episode,
   ]);
-  return streamIds;
+  return imdbPending ? null : streamIds;
 }

@@ -33,7 +33,8 @@ function srcInfo(src: PlayerSrc): ScrobbleInfo {
   return {
     title: src.meta.name || undefined,
     year: Number.isFinite(year) ? year : undefined,
-    imdb: src.imdbId,
+    // A guessed id could mark another title as watched.
+    imdb: src.imdbIdVerified === false ? undefined : src.imdbId,
   };
 }
 

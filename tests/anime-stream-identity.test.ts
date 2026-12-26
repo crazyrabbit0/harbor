@@ -160,6 +160,7 @@ function addonsModule(urls: string[]) {
         isStatusOnlyAddon: () => false,
         isStremioLocalAddon: () => false,
       },
+      "./addon-priority": { declaresStream: () => true },
       "./cached": { hasUncachedMarker: () => false },
       "@/lib/torrent/magnet": {},
       "./plugins/addon": { isPluginAddon: () => false, PLUGIN_ADDON_PREFIX: "plugin:" },

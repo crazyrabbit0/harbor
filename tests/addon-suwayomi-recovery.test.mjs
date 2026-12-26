@@ -50,6 +50,7 @@ function addonsHarness(response) {
       "@/lib/debug": { dlog() {}, dwarn() {} },
       "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
       "./addon-detect": { ...detect, isAddonRanked: () => false, isStatusOnlyAddon: () => false },
+      "./addon-priority": { declaresStream: () => true },
       "./cached": { hasUncachedMarker: () => false },
       "@/lib/torrent/magnet": {},
       "./plugins/addon": { isPluginAddon: () => false, PLUGIN_ADDON_PREFIX: "plugin:" },

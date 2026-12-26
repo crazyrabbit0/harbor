@@ -92,8 +92,8 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
   const { authKey } = useAuth();
   const debrids = useDebridClients();
   const { addons } = useAddons(authKey, settings);
-  const resolvedImdb = useImdbId(meta, settings.tmdbKey);
-  const streamIds = useStreamIds(meta, episode, resolvedImdb.id);
+  const resolvedImdb = useImdbId(meta, settings.tmdbKey, addons);
+  const streamIds = useStreamIds(meta, episode, resolvedImdb.id, resolvedImdb.pending);
   const animeTitles = useAnimeAltTitles(meta);
   const { hostSource, snapshot: roomSnapshot, clientId } = useTogether();
   const resetKey = `${meta.id}\0${episode?.season ?? ""}\0${episode?.episode ?? ""}\0${settings.streamFilterLevel}`;
