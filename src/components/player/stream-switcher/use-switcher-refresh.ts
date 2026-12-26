@@ -6,6 +6,7 @@ import { buildStreamIdsWithIdentity } from "@/lib/streams/anime-identity";
 import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input";
 import { runPipeline } from "@/lib/streams/pipeline";
 import { pluginCacheTokens } from "@/lib/streams/plugins";
+import { imdbIdFoundByTitle } from "@/lib/streams/title-imdb-lookup";
 import { buildPickerConfigHash, peekPickerCache, setPickerCache } from "@/lib/picker-cache";
 import { useAddons } from "@/views/play-picker/use-addons";
 import { stampAddonOrder } from "@/views/play-picker/picker-utils";
@@ -17,16 +18,17 @@ function runRefreshPipeline(
   episode: PlayEpisode | undefined,
   input: Parameters<typeof runPipeline>[0],
   configHash: string,
+  foundImdbId: string | undefined,
   signal: AbortSignal,
 ) {
   return runPipeline(input, signal, (partial) => {
     if (signal.aborted || partial.picker.all.length === 0) return;
     stampAddonOrder(partial.picker.all, partial.raw.addon);
-    setPickerCache(meta, episode, partial, configHash, false);
+    setPickerCache(meta, episode, partial, configHash, false, foundImdbId);
   }).then((result) => {
     if (signal.aborted) return;
     stampAddonOrder(result.picker.all, result.raw.addon);
-    setPickerCache(meta, episode, result, configHash);
+    setPickerCache(meta, episode, result, configHash, true, foundImdbId);
   });
 }
 
@@ -72,8 +74,9 @@ export function useSwitcherRefresh(params: {
         strictMode,
         filterDisabled,
       });
+      const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId);
       return (
-        runRefreshPipeline(meta, episode, input, configHash, ac.signal)
+        runRefreshPipeline(meta, episode, input, configHash, foundImdbId, ac.signal)
           // keep the existing cache on failure
           .catch(() => {})
           .finally(() => {

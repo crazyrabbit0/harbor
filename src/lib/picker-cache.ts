@@ -15,6 +15,7 @@ type Entry = {
   result: StoredResult;
   fetchedAt: number;
   configHash: string;
+  foundImdbId?: string;
   complete: boolean;
 };
 
@@ -54,6 +55,7 @@ export function setPickerCache(
   result: PipelineResult,
   configHash: string,
   complete = true,
+  foundImdbId?: string,
 ): void {
   if (result.picker.all.length === 0) return;
   const stripped: StoredResult = {
@@ -70,6 +72,7 @@ export function setPickerCache(
       result: stripped,
       fetchedAt: Date.now(),
       configHash,
+      foundImdbId,
       complete,
     },
     MAX_ENTRIES,
@@ -112,15 +115,21 @@ registerEvictable("picker-cache", (aggressive) => {
   if (changed) notify();
 });
 
+/** Whether a stored list still fits; one from before the title was found lacks the streams its IMDb id gives. */
+export function pickerEntryFits(e: Entry, configHash: string, foundImdbId?: string): boolean {
+  return e.configHash === configHash && (foundImdbId == null || e.foundImdbId === foundImdbId);
+}
+
 export function getPickerCache(
   meta: Meta,
   episode: PlayEpisode | undefined,
   configHash: string,
+  foundImdbId?: string,
 ): Entry | null {
   const key = entryKey(meta, episode);
   const e = cache.get(key);
   if (!e) return null;
-  if (e.configHash !== configHash) {
+  if (!pickerEntryFits(e, configHash, foundImdbId)) {
     cache.delete(key);
     return null;
   }

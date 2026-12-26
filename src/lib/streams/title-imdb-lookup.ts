@@ -38,11 +38,20 @@ export function titleLookupNeeded(meta: Meta, addons: readonly Addon[]): boolean
   // Anime ids have their own mapping to IMDb.
   if (/^(anilist|anidb):/.test(meta.id)) return false;
   if (isCapstanId(meta.id) || meta.addonOrigin?.base?.startsWith(PLUGIN_ADDON_PREFIX)) return false;
-  return !addons.some((addon) => streamsOwnId(addon, meta));
+  return addons.length > 0 && !addons.some((addon) => streamsOwnId(addon, meta));
+}
+
+/** The IMDb id a title's streams are searched with because its own id streams nowhere. */
+export function imdbIdFoundByTitle(
+  meta: Meta,
+  addons: readonly Addon[] | null,
+  imdbId: string | null,
+): string | undefined {
+  return imdbId && addons && titleLookupNeeded(meta, addons) ? imdbId : undefined;
 }
 
 function yearOf(releaseInfo: unknown): number | null {
-  return Number(/\b\d{4}\b/.exec(String(releaseInfo ?? ""))?.[0]) || null;
+  return Number(/\b(?:18|19|20)\d{2}\b/.exec(String(releaseInfo ?? ""))?.[0]) || null;
 }
 
 /** The IMDb id of the entry with this exact name, or null when it stays open which one is meant. */
@@ -89,7 +98,7 @@ export async function findImdbByTitle(
   releaseInfo: string | undefined,
 ): Promise<string | null> {
   if (!name?.trim()) return null;
-  const key = JSON.stringify([type, name, releaseInfo]);
+  const key = JSON.stringify([type, name.trim().toLowerCase(), yearOf(releaseInfo)]);
   const known = lruGet(found, key);
   if (known) return known;
   const search = searchCinemeta(type, name, releaseInfo).then(
