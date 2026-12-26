@@ -47,9 +47,9 @@ export function NextEpisodePrefetch({
   });
   const { authKey } = useAuth();
   const debrids = useDebridClients();
-  const imdb = useImdbId(meta, settings.tmdbKey);
-  const streamIds = useStreamIds(meta, episode, imdb.id);
   const { addons: allAddons } = useAddons(authKey, settings);
+  const imdb = useImdbId(meta, settings.tmdbKey, allAddons);
+  const streamIds = useStreamIds(meta, episode, imdb.id, imdb.pending);
   const addons = useMemo(
     () =>
       allAddons

@@ -181,7 +181,11 @@ export function useEpisodeNavigation(params: {
         return;
       }
       replacePlayerSrc(
-        downloadPlayerSrc(src.meta, ep, item, { imdbId: src.imdbId, isAnime: src.isAnime }),
+        downloadPlayerSrc(src.meta, ep, item, {
+          imdbId: src.imdbId,
+          imdbIdVerified: src.imdbIdVerified,
+          isAnime: src.isAnime,
+        }),
       );
     }, withoutDownload);
   };

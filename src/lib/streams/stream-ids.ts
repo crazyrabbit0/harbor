@@ -13,6 +13,23 @@ export function unverifiedAnimeSeasonId(
   return `${scheme}:${entry}:${episode.episode}`;
 }
 
+/** A catalog's originating addon must receive episode coordinates, not the series ID. */
+export function catalogEpisodeStreamId(
+  metaId: string,
+  episode: Pick<PlayEpisode, "season" | "episode" | "videoId"> | undefined,
+  streamIds: readonly string[],
+): string {
+  if (!episode) return metaId;
+  // Native addon metadata may give a nonstandard per-video identifier.
+  if (episode.videoId && streamIds.includes(episode.videoId)) return episode.videoId;
+  // Anime entries carry one episode number and no season.
+  const scheme = ANIME_SCHEME_RX.exec(metaId)?.[0];
+  if (scheme) {
+    return streamIds.find((id) => id.startsWith(scheme)) ?? `${metaId}:${episode.episode}`;
+  }
+  return `${metaId}:${episode.season}:${episode.episode}`;
+}
+
 export function buildStreamIds(
   metaId: string,
   episode: PlayEpisode | undefined,

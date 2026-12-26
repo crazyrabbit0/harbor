@@ -150,7 +150,8 @@ export function PlayPicker({
     lastInviteProto,
   } = useTogether();
   const inSession = roomSnapshot.state === "joined";
-  const resolvedImdb = useImdbId(meta, settings.tmdbKey);
+  const { addons } = useAddons(authKey, settings);
+  const resolvedImdb = useImdbId(meta, settings.tmdbKey, addons);
   useEffect(() => {
     prefetchSegments(meta, episode);
   }, [meta, episode]);
@@ -171,7 +172,7 @@ export function PlayPicker({
     settings.resumePlayback,
     settings.resumePrompt,
   ]);
-  const streamIds = useStreamIds(meta, episode, imdbId);
+  const streamIds = useStreamIds(meta, episode, imdbId, resolvedImdb.pending);
   const animeAbsoluteEpisode = useMemo(() => animeAbsoluteFromStreamIds(streamIds), [streamIds]);
   const localMatches = useMemo(() => {
     const m = meta.id.match(/^tmdb:(?:movie|tv):(\d+)$/);
@@ -204,7 +205,6 @@ export function PlayPicker({
     downloadKey !== null && downloadResult?.key === downloadKey ? downloadResult.item : null;
   const downloadEntry = downloadMatch ? downloadLocalEntry(downloadMatch) : null;
   const diskEntries = downloadEntry ? [downloadEntry, ...localMatches] : localMatches;
-  const { addons } = useAddons(authKey, settings);
   const isAnimeLogo = /^(kitsu|mal|anilist|anidb):/.test(meta.id);
   const logoKey = `${meta.id}|${settings.tmdbKey}|${meta.logo ?? ""}|${meta.originalLanguage ?? ""}`;
   const [resolvedSeasonLogo, setResolvedSeasonLogo] = useState<{
@@ -668,6 +668,7 @@ export function PlayPicker({
     openPlayerGated({
       ...downloadPlayerSrc(metaForDisplay, episode, downloadMatch, {
         imdbId,
+        imdbIdVerified: resolvedImdb.verified,
         isAnime: isAnimeRequest,
       }),
       autoFired: true,
@@ -684,6 +685,7 @@ export function PlayPicker({
     metaForDisplay,
     episode,
     imdbId,
+    resolvedImdb.verified,
     isAnimeRequest,
     openPlayerGated,
   ]);
@@ -962,6 +964,7 @@ export function PlayPicker({
                 downloadMatch && entry.id === downloadEntry?.id
                   ? downloadPlayerSrc(metaForDisplay, episode, downloadMatch, {
                       imdbId,
+                      imdbIdVerified: resolvedImdb.verified,
                       isAnime: isAnimeRequest,
                     })
                   : localPlayerSrc(entry, undefined, episode),

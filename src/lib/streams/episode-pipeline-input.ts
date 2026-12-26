@@ -14,7 +14,8 @@ import {
   pluginIdFromCatalogueBase,
   pluginsForAddon,
 } from "./plugins/addon";
-import { unverifiedAnimeSeasonId } from "./stream-ids";
+import { catalogEpisodeStreamId, unverifiedAnimeSeasonId } from "./stream-ids";
+import { titleLookupNeeded } from "./title-imdb-lookup";
 import type { Stream } from "./types";
 
 function runtimeMinutes(runtime: string | number | undefined): number | undefined {
@@ -119,6 +120,8 @@ export function buildEpisodePipelineInput(params: {
   }
   const embedded = embeddedStreams(meta, episode, originBases[0]);
   const addonNative = isAddonNativeMeta(meta);
+  // Streams found through a looked-up IMDb id come from other addons, so they get the usual title checks.
+  const foundByTitle = imdbId != null && titleLookupNeeded(meta, addons);
   const requestType = addonNative
     ? meta.type
     : episode
@@ -159,6 +162,7 @@ export function buildEpisodePipelineInput(params: {
       type: requestType,
       ids: streamIds,
       animeIdUnverified,
+      imdbByTitle: foundByTitle,
       context: {
         imdbId: imdbId ?? null,
         title: meta.name,
@@ -185,7 +189,12 @@ export function buildEpisodePipelineInput(params: {
     addonTimeoutMs: Math.max(8, Math.min(120, settings.addonTimeoutSec ?? 30)) * 1000,
     addonRanks: resolveAddonRanks(effectiveAddons, settings.streamPriority),
     forcedAddonBases: (() => {
-      const forced = originBases.map((base) => ({ base, id: meta.id }));
+      const episodeId = catalogEpisodeStreamId(meta.id, episode, streamIds);
+      // A plugin opens the page its row names and takes the episode from the request context.
+      const forced = originBases.map((base) => ({
+        base,
+        id: base.startsWith(PLUGIN_ADDON_PREFIX) ? meta.id : episodeId,
+      }));
       if (appendedBase) forced.push({ base: appendedBase, id: meta.id });
       return forced.length > 0 ? forced : undefined;
     })(),
@@ -197,7 +206,7 @@ export function buildEpisodePipelineInput(params: {
       expectedSeason: effSeason ?? null,
       expectedEpisode: effEpisode ?? null,
       strict: strictMode,
-      disabled: filterDisabled || addonNative || embedded.length > 0,
+      disabled: filterDisabled || (addonNative && !foundByTitle) || embedded.length > 0,
       preferredLanguages: settings.preferredLanguages,
       preferredAudioLangs: settings.preferredAudioLangs,
       requirePreferredLanguage: strictMode && settings.requirePreferredLanguage,

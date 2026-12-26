@@ -7,13 +7,14 @@ export function downloadPlayerSrc(
   meta: Meta,
   episode: PlayEpisode | undefined,
   item: DownloadItem,
-  opts?: { imdbId?: string | null; isAnime?: boolean },
+  opts?: { imdbId?: string | null; imdbIdVerified?: boolean; isAnime?: boolean },
 ): PlayerSrc {
   const cut = Math.max(item.path.lastIndexOf("/"), item.path.lastIndexOf("\\"));
   const filename = cut >= 0 ? item.path.slice(cut + 1) : item.path;
   return {
     meta,
     imdbId: opts?.imdbId ?? undefined,
+    imdbIdVerified: opts?.imdbIdVerified,
     episode,
     url: item.path,
     title: meta.name || item.title,

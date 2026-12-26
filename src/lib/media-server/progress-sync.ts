@@ -15,7 +15,9 @@ type Snap = { status: string; positionSec: number; durationSec: number };
 
 function identityFromPlayer(src: PlayerSrc): MediaIdentity | null {
   const tmdb = src.meta.id.match(/^tmdb:(?:movie|tv):(\d+)$/);
-  const imdbId = src.imdbId ?? (src.meta.id.startsWith("tt") ? src.meta.id : undefined);
+  // A guessed id could mark another title as watched.
+  const known = src.imdbIdVerified === false ? undefined : src.imdbId;
+  const imdbId = known ?? (src.meta.id.startsWith("tt") ? src.meta.id : undefined);
   if (!tmdb && !imdbId) return null;
   return {
     tmdbId: tmdb ? Number(tmdb[1]) : undefined,
