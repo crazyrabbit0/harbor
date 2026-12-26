@@ -16,9 +16,11 @@ export function usePlayerWatched(params: {
   meta: Meta;
   authKey: string | null;
   imdbId: string | null;
+  imdbIdVerified: boolean | undefined;
   enabled: boolean;
 }): { watchedFor: (ep: PlayEpisode) => boolean } {
-  const { meta, authKey, imdbId, enabled } = params;
+  const { meta, authKey, enabled } = params;
+  const imdbId = params.imdbIdVerified === false ? null : params.imdbId;
   const { isConnected: traktConnected } = useTrakt();
   const { isConnected: simklConnected } = useSimkl();
   const manualWatchedVer = useSyncExternalStore(subscribeManualWatched, manualWatchedVersion);

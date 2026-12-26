@@ -69,8 +69,14 @@ test("a stream entry without prefixes goes by the ones of its addon", () => {
 
 test("prefixes that name no id are no claim to a title", () => {
   const empty = addon("empty", { resources: ["stream"], types: ["series"], idPrefixes: [""] });
-  const broken = addon("broken", { resources: ["stream"], types: ["series"], idPrefixes: "mx:" });
+  const broken = addon("broken", { resources: ["stream"], types: ["series"], idPrefixes: 507 });
   assert.equal(titleLookupNeeded(title(), [empty, broken]), true);
+});
+
+test("a single prefix written as text counts like a list with one", () => {
+  const text = addon("text", { resources: ["stream"], types: ["series"], idPrefixes: "mx:" });
+  assert.equal(titleLookupNeeded(title(), [text]), false);
+  assert.equal(titleLookupNeeded(title({ id: "other:1" }), [text]), true);
 });
 
 test("addons that are never asked for streams do not hold a title back", () => {
@@ -152,6 +158,16 @@ test("two titles that share both name and year are not guessed between", () => {
   assert.equal(pickImdbByTitle(office.slice(1, 3), "The Office", "2025"), null);
   const listedTwice = [office[0], office[0]];
   assert.equal(pickImdbByTitle(listedTwice, "The Office", "2024"), "tt10193026");
+});
+
+test("a title listed twice with different years matches on either of them", () => {
+  const twice = [
+    { id: "tt1", name: "Twin", releaseInfo: "2010" },
+    { id: "tt1", name: "Twin", releaseInfo: "2015" },
+  ];
+  assert.equal(pickImdbByTitle(twice, "Twin", "2010"), "tt1");
+  assert.equal(pickImdbByTitle(twice, "Twin", "2015"), "tt1");
+  assert.equal(pickImdbByTitle(twice, "Twin", "2012"), null);
 });
 
 test("a year is found wherever the release text carries it", () => {

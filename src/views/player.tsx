@@ -537,6 +537,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   const cast = usePlayerCast({ src: castSource, debrids, snapRef, bridgeRef, settings });
   const {
     resolvedImdbId,
+    resolvedImdbVerified,
     subAssNative,
     captureExitSnapshot,
     download,
@@ -756,6 +757,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     meta: src.meta,
     authKey,
     imdbId: resolvedImdbId,
+    imdbIdVerified: src.imdbId ? src.imdbIdVerified : resolvedImdbVerified,
     enabled: !!src.episode && (episodePanelOpen || !!adjacent.next),
   });
   const nextEpMask = spoilerMaskFor(settings, {

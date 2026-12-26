@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
 import "./_localstorage-stub.ts";
+import * as addonIdPrefixes from "../src/lib/addon-id-prefixes.ts";
 import * as addonsModule from "../src/lib/addons.ts";
 import type { Addon } from "../src/lib/addons.ts";
 import * as cache from "../src/lib/cache.ts";
@@ -176,6 +177,7 @@ function titleSearch(reply: (url: string) => Promise<unknown>) {
   const api = loadModule(
     "src/lib/streams/title-imdb-lookup.ts",
     {
+      "@/lib/addon-id-prefixes": addonIdPrefixes,
       "@/lib/cache": cache,
       "@/lib/cinemeta": cinemeta,
       "@/lib/safe-fetch": {
@@ -436,11 +438,12 @@ test("a list refreshed in the player is marked with the id the title was found u
   assert.equal(pickerCache.peekPickerCache(rings)?.foundImdbId, FOUND);
 });
 
+const anyId = {
+  manifest: { id: "any", name: "Any", resources: ["stream"], types: ["series"] },
+  transportUrl: "https://any.example/manifest.json",
+} as unknown as Addon;
+
 test("an addon that takes any id is still asked with the title's own one", async () => {
-  const anyId = {
-    manifest: { id: "any", name: "Any", resources: ["stream"], types: ["series"] },
-    transportUrl: "https://any.example/manifest.json",
-  } as unknown as Addon;
   const asked = async (imdbByTitle: boolean) => {
     const original = globalThis.fetch;
     const urls: string[] = [];
@@ -466,4 +469,78 @@ test("an addon that takes any id is still asked with the title's own one", async
     `https://any.example/stream/series/${rings.id}:1:3.json`,
     ...byImdb,
   ]);
+});
+
+test("an addon asked with both ids only counts as failed when neither brought streams", async () => {
+  const own = `${rings.id}:1:3`;
+  const search = async (failing: string, other: unknown[], failsLast: boolean) => {
+    const original = globalThis.fetch;
+    let answered!: () => void;
+    const first = new Promise<void>((resolve) => (answered = resolve));
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const fails = String(input).includes(failing);
+      if (fails === failsLast) await first;
+      else setTimeout(answered, 20);
+      return fails
+        ? new Response("", { status: 500 })
+        : new Response(JSON.stringify({ streams: other }));
+    }) as typeof fetch;
+    let failures: unknown;
+    try {
+      await fetchAddonStreams(
+        [anyId],
+        { type: "series", ids: [own, "tt7631058:1:3"], imdbByTitle: true },
+        new AbortController().signal,
+        undefined,
+        (progress) => (failures = progress.failures?.map((failure) => failure.id)),
+      );
+    } finally {
+      globalThis.fetch = original;
+    }
+    return failures;
+  };
+  const streams = [{ name: "1080p", url: "https://cdn.example/1" }];
+  for (const failing of [own, "tt7631058"]) {
+    for (const failsLast of [false, true]) {
+      const label = `${failing} fails ${failsLast ? "last" : "first"}`;
+      assert.equal(await search(failing, streams, failsLast), undefined, label);
+      assert.deepEqual(await search(failing, [], failsLast), ["any"], label);
+    }
+  }
+});
+
+test("an addon that writes its id prefix as text does not stop the search of the others", async () => {
+  const text = {
+    manifest: { ...anyId.manifest, id: "text", idPrefixes: "mx:" },
+    transportUrl: "https://text.example/manifest.json",
+  } as unknown as Addon;
+  const entry = {
+    manifest: {
+      ...anyId.manifest,
+      id: "entry",
+      resources: [{ name: "stream", types: ["series"], idPrefixes: "mx:" }],
+    },
+    transportUrl: "https://entry.example/manifest.json",
+  } as unknown as Addon;
+  const original = globalThis.fetch;
+  const asked = async (id: string) => {
+    const hosts: string[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      hosts.push(new URL(String(input)).hostname);
+      return new Response(JSON.stringify({ streams: [] }));
+    }) as typeof fetch;
+    try {
+      const request = { type: "series", ids: [id] };
+      await fetchAddonStreams([imdbStreams, text, entry], request, new AbortController().signal);
+    } finally {
+      globalThis.fetch = original;
+    }
+    return hosts.sort();
+  };
+  assert.deepEqual(await asked("tt7631058:1:3"), ["streams.example"]);
+  assert.deepEqual(await asked("mx:507:1:3"), ["entry.example", "text.example"]);
+  for (const addon of [text, entry]) {
+    assert.equal(addonsModule.addonAccepts(addon, "stream", "series", "mx:1"), true);
+    assert.equal(addonsModule.addonAccepts(addon, "stream", "series", "tt1"), false);
+  }
 });

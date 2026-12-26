@@ -1,4 +1,5 @@
 import { safeFetch as fetch, safeFetchLocal } from "@/lib/safe-fetch";
+import { fitsIdPrefixes } from "@/lib/addon-id-prefixes";
 import type { Addon } from "@/lib/addons";
 import { dlog, dwarn } from "@/lib/debug";
 import { isHarborFetchPolicyError } from "@/lib/fetch-fallback-policy";
@@ -132,6 +133,24 @@ export async function fetchAddonStreams(
     plugin?: boolean;
   }> = [];
   const skipped: string[] = [];
+  const failures: AddonFailure[] = [];
+  const noteFailure = (addonId: string, name: string, code: AddonFailureCode): void => {
+    if (failures.some((f) => f.id === addonId)) return;
+    failures.push({ id: addonId, name, code });
+  };
+  // An addon asked with two ids only failed when neither of them brought streams.
+  const resultsOf = (addon: Addon, asked: number) => {
+    let open = asked;
+    let brought = false;
+    let failed: { name: string; code: AddonFailureCode } | undefined;
+    return (name: string, { streams, failure }: AddonAnswer): void => {
+      open -= 1;
+      brought ||= streams.length > 0;
+      if (failure) failed ??= { name, code: failure };
+      if (open === 0 && !brought && failed)
+        noteFailure(addon.manifest.id, failed.name, failed.code);
+    };
+  };
   for (let i = 0; i < addons.length; i++) {
     const addon = addons[i];
     const priority = ranks ? ranks(i, addon) : i;
@@ -186,6 +205,7 @@ export async function fetchAddonStreams(
             req.imdbByTitle === true,
           );
     if (ids.length > 0) {
+      const noteResult = resultsOf(addon, ids.length);
       for (const id of ids) {
         // Local lists only persist movie/series, which can drop the type an addon's
         // catalog declared for non-standard id schemes. Retry the other declared
@@ -200,7 +220,7 @@ export async function fetchAddonStreams(
           addonId: addon.manifest.id,
           name,
           p: fetchOne(addon, req.type, id, signal, timeoutMs, altTypes).then((r) => {
-            if (r.failure) noteFailure(addon.manifest.id, name, r.failure);
+            noteResult(name, r);
             return r.streams.map((s, idx) => ({
               ...s,
               addonPriority: priority,
@@ -246,11 +266,6 @@ export async function fetchAddonStreams(
   }
   const queriedAddonIds = [...pendingByAddon.keys()];
   const settledAddonIds = new Set<string>();
-  const failures: AddonFailure[] = [];
-  const noteFailure = (addonId: string, name: string, code: AddonFailureCode): void => {
-    if (failures.some((f) => f.id === addonId)) return;
-    failures.push({ id: addonId, name, code });
-  };
   let settled = 0;
   const reportProgress = () =>
     onProgress?.({
@@ -376,17 +391,13 @@ function streamTypesAcceptingId(addon: Addon, id: string): string[] {
   const out = new Set<string>();
   if (streamResources.length > 0) {
     for (const r of streamResources) {
-      const idOk =
-        !r.idPrefixes || r.idPrefixes.length === 0 || r.idPrefixes.some((p) => id.startsWith(p));
-      if (!idOk) continue;
+      if (!fitsIdPrefixes(r.idPrefixes, id)) continue;
       for (const t of r.types ?? []) out.add(t);
     }
     return Array.from(out);
   }
   if (!resources.some((r) => r === "stream")) return [];
-  const idOk =
-    !m.idPrefixes || m.idPrefixes.length === 0 || m.idPrefixes.some((p) => id.startsWith(p));
-  if (!idOk) return [];
+  if (!fitsIdPrefixes(m.idPrefixes, id)) return [];
   return Array.from(m.types ?? []);
 }
 
@@ -400,22 +411,19 @@ function addonAcceptsId(addon: Addon, type: string, id: string): boolean {
   if (streamResources.length > 0) {
     return streamResources.some((r) => {
       const typeOk = Array.isArray(r.types) && r.types.includes(type);
-      const idOk =
-        !r.idPrefixes || r.idPrefixes.length === 0 || r.idPrefixes.some((p) => id.startsWith(p));
-      return typeOk && idOk;
+      return typeOk && fitsIdPrefixes(r.idPrefixes, id);
     });
   }
   if (!resources.some((r) => r === "stream")) return false;
   if (!m.types || !m.types.includes(type)) return false;
-  if (m.idPrefixes && m.idPrefixes.length > 0 && !m.idPrefixes.some((p) => id.startsWith(p))) {
-    return false;
-  }
-  return true;
+  return fitsIdPrefixes(m.idPrefixes, id);
 }
 
 function alternateStreamTypes(addon: Addon, type: string, id: string): string[] {
   return streamTypesAcceptingId(addon, id).filter((t) => t !== type);
 }
+
+type AddonAnswer = { streams: Stream[]; failure?: AddonFailureCode };
 
 async function fetchOne(
   addon: Addon,
@@ -424,7 +432,7 @@ async function fetchOne(
   signal: AbortSignal,
   timeoutMs: number,
   altTypes: string[] = [],
-): Promise<{ streams: Stream[]; failure?: AddonFailureCode }> {
+): Promise<AddonAnswer> {
   const base = addon.transportUrl.replace(/\/manifest\.json$/, "");
   const limit = timeoutFor(addon, timeoutMs);
   // A self-hosted addon lives on loopback/LAN, which the guarded bridge fetch

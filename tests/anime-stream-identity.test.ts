@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
 import { loadModule } from "./helpers/hook-harness.ts";
+import * as addonIdPrefixes from "../src/lib/addon-id-prefixes.ts";
 import {
   animeCoordPairs,
   findAnimeEntryNumber,
@@ -150,6 +151,7 @@ function addonsModule(urls: string[]) {
   return loadModule(
     "src/lib/streams/addons.ts",
     {
+      "@/lib/addon-id-prefixes": addonIdPrefixes,
       "@/lib/safe-fetch": { safeFetch, safeFetchLocal: safeFetch },
       "@/lib/debug": { dlog() {}, dwarn() {} },
       "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
