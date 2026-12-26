@@ -58,7 +58,7 @@ export function InstalledPane({
         </h3>
         <p className="mx-auto mt-2 max-w-md text-[13.5px] text-ink-muted">
           {t(
-            "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.",
+            "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.",
           )}
         </p>
       </div>

@@ -302,10 +302,8 @@ const catalog: Record<string, string> = {
     "· Kunci debrid (TorBox, Real-Debrid, dll.) tidak ada atau sudah kedaluwarsa.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Tambahkan kunci debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Instal addon stream (Torrentio, Comet, MediaFusion).",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Belum ada addon stream yang terinstal (Torrentio, MediaFusion, Comet).",
+  "· Install a stream addon.": "· Instal addon stream.",
+  "· No stream addon is installed yet.": "· Belum ada addon stream yang terinstal.",
   "· This title is too new and no source has it cached yet.":
     "· Judul ini terlalu baru dan belum ada sumber yang menyimpannya di cache.",
   "· currently hidden": "· saat ini disembunyikan",

@@ -19,8 +19,8 @@ const addons: Record<string, string> = {
   "Freshest on stremio-addons.net": "Mais recentes no stremio-addons.net",
   "Search addons": "Pesquisar addons",
   "No addons installed yet": "Nenhum addon instalado ainda",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Vá até Descobrir. Cinemeta e OpenSubtitles cobrem o básico; Torrentio + uma chave debrid cobrem quase todo o resto.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Vá até Descobrir. Cinemeta e OpenSubtitles cobrem o básico; um addon de streaming + uma chave debrid cobrem quase todo o resto.",
   "No installed addon matches that.": "Nenhum addon instalado corresponde a isso.",
   "Clear the search to see all {n} installed.": "Limpe a busca para ver todos os {n} instalados.",
   "Change the order addons are tried in": "Alterar a ordem em que os complementos são testados",

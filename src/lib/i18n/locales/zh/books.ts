@@ -146,8 +146,8 @@ const books: Record<string, string> = {
   Reading: "正在读取",
   "Reading manifest": "正在读取清单",
   "Reading new manifest": "正在读取新清单",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "通过 Torrentio 的动漫配置或 AIOStreams，通常可以找到更多动漫资源。请确保已在 Stremio 中安装其中一个。",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "通过带有动漫配置的视频流插件，通常可以找到更多动漫资源。请确保已在 Stremio 中安装此类插件。",
   "Browse by Award": "按奖项浏览",
   "Open the editor to add the movies, shows, and manga that belong in this collection.":
     "打开编辑器，添加属于此合集的电影、剧集和漫画。",

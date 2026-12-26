@@ -87,7 +87,7 @@ export function PickerEmptyLadder({
         allCount === 0 && (
           <EmptyState
             message={t(
-              "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.",
+              "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.",
             )}
             action={{ label: t("Set up a debrid"), onClick: onOpenStreamingSettings }}
           />

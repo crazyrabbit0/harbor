@@ -124,8 +124,8 @@ const repairs: Record<string, string> = {
     "Harbor перепробовал источники для {title} (всего: {n}), и ни один не заработал. Обычно это значит, что истёк ключ debrid, ещё не установлено дополнение с потоками или это название нигде не закешировано.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harbor создавался на английском. Поддержка других языков неполная, поэтому ваши дополнения обычно находят то, что пропускают собственные фильтры Harbor. Если вы владеете другим языком и хотите помочь, исходный код открыт.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Загляните в «Обзор». Cinemeta и OpenSubtitles закрывают основное; Torrentio + ключ debrid – почти всё остальное.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Загляните в «Обзор». Cinemeta и OpenSubtitles закрывают основное; дополнение с потоками + ключ debrid – почти всё остальное.",
   "Hero, Top 10, Trending, In Theaters, per-service rails. Your addons append underneath.":
     "Баннер, Топ-10, «В тренде», «В кино», ряды по сервисам. Ваши дополнения – ниже.",
   "How quickly the Harbor cursor moves with the right stick.":

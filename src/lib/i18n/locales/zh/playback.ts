@@ -583,20 +583,18 @@ const playback: Record<string, string> = {
     "在设置中添加 TMDB 密钥，即可在此查看演员阵容、相关影片和预告片。",
   "Last source wasn't actually cached on your debrid yet. Pick another from the list.":
     "上一个来源尚未缓存在你的 Debrid 服务中。请从列表中另选一个。",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "未找到可播放的视频流，且尚未配置 Debrid。Real-Debrid、TorBox、AllDebrid、Premiumize 或 Debrid-Link 可解锁原始种子结果。部分插件已内置 Debrid（Sootio、Comet/ElfHosted、MediaFusion/ElfHosted），无需你自己的密钥即可播放。",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "未找到可播放的视频流，且尚未配置 Debrid。Real-Debrid、TorBox、AllDebrid、Premiumize 或 Debrid-Link 可解锁原始种子结果。部分插件已内置 Debrid，无需你自己的密钥即可播放。",
   "Set up a debrid": "配置 Debrid",
   "No source returned a stream": "没有任何来源返回视频流",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "请尝试登录 Stremio，以便 Harbor 使用你的插件集合。较老或外语条目通常需要 Torrentio 搭配 Debrid 插件才能找到资源。",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "请尝试登录 Stremio，以便 Harbor 使用你的插件集合。较老或外语条目通常需要 Debrid 插件才能找到资源。",
   "We could not find a working stream": "无法找到可用的视频流",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Debrid 密钥（TorBox、Real-Debrid 等）缺失或已过期。",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· 尚未安装视频流插件（Torrentio、MediaFusion、Comet）。",
+  "· No stream addon is installed yet.": "· 尚未安装视频流插件。",
   "Debrid is down": "Debrid 服务不可用",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· 安装视频流插件（Torrentio、Comet、MediaFusion）。",
+  "· Install a stream addon.": "· 安装视频流插件。",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· 添加 Debrid 密钥（TorBox、Real-Debrid、AllDebrid、Premiumize、Debrid-Link）。",
   "No debrid configured": "未配置 Debrid",
@@ -605,8 +603,8 @@ const playback: Record<string, string> = {
   "Switch stream / TV Guide": "切换流/电视指南",
   "Where your video comes from": "视频来源",
   "P2P sources, debrid-ready": "P2P 来源，支持 debrid",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "前往“发现”。Cinemeta 和 OpenSubtitles 可满足基本需求；Torrentio + debrid 密钥几乎可满足其他所有需求。",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "前往“发现”。Cinemeta 和 OpenSubtitles 可满足基本需求；视频流插件 + debrid 密钥几乎可满足其他所有需求。",
   "URLs can carry debrid keys or tokens; reveal when you need to copy":
     "URL 可能包含 debrid 密钥或令牌；需要复制时再显示",
   "Hidden by default. Manifest paths often carry API keys (debrid tokens, OMDB keys, etc.) you don't want over a shoulder.":

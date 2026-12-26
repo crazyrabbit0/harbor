@@ -49,8 +49,8 @@ const catalog: Record<string, string> = {
   "Try deploy again": "Coba deploy lagi",
   "Try it": "Coba",
   "Try it for ${n}": "Coba seharga ${n}",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Coba masuk ke Stremio agar Harbor dapat menggunakan koleksi addon Anda. Judul lama atau asing sering kali memerlukan Torrentio + addon debrid untuk menemukan hasil.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Coba masuk ke Stremio agar Harbor dapat menggunakan koleksi addon Anda. Judul lama atau asing sering kali memerlukan addon debrid untuk menemukan hasil.",
   "Trying source {n}": "Mencoba sumber {n}",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":

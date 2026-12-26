@@ -558,8 +558,8 @@ const catalog: Record<string, string> = {
   "Have a token from another device?": "Punya token dari perangkat lain?",
   "Have the policy cancelled automatically": "Batalkan polis secara otomatis",
   Head: "Kepala",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Buka Temukan. Cinemeta dan OpenSubtitles menyediakan kebutuhan dasar; Torrentio + kunci debrid menyediakan hampir semua yang lain.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Buka Temukan. Cinemeta dan OpenSubtitles menyediakan kebutuhan dasar; addon stream + kunci debrid menyediakan hampir semua yang lain.",
   "Headings above every row on Home.": "Judul di atas setiap baris di Beranda.",
   "Headphone series": "Seri headphone",
   "Heads up": "Perhatian",

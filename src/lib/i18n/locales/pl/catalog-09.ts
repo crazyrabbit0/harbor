@@ -9,8 +9,8 @@ const catalog09: Record<string, string> = {
   "On the card": "Na karcie",
   "On the poster": "Na plakacie",
   "On the taskbar": "Na pasku zadań",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "W przeglądarce Harbor może łączyć się tylko z dodatkami zezwalającymi na dostęp z przeglądarki (Torrentio, TorBox, Cinemeta). W przypadku tytułów przed premierą źródła zazwyczaj jeszcze nie istnieją.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "W przeglądarce Harbor może łączyć się tylko z dodatkami zezwalającymi na dostęp z przeglądarki. W przypadku tytułów przed premierą źródła zazwyczaj jeszcze nie istnieją.",
   "On themoviedb.org, open Settings.": "Otwórz Ustawienia w serwisie themoviedb.org.",
   "On this computer": "Na tym komputerze",
   "On this device": "Na tym urządzeniu",

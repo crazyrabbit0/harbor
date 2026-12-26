@@ -24,8 +24,8 @@ const catalog02: Record<string, string> = {
     "Anime znika z sekcji Oglądaj dalej na ekranie głównym i pozostaje we własnym wierszu na karcie Anime.",
   "Anime of the year": "Anime roku",
   "Anime only": "Tylko anime",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Źródła anime są zwykle bogatsze przy użyciu konfiguracji anime w Torrentio lub dodatku AIOStreams. Upewnij się, że jedno z nich jest zainstalowane w Stremio.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Źródła anime są zwykle bogatsze przy użyciu dodatku do strumieniowania z konfiguracją anime. Upewnij się, że taki dodatek jest zainstalowany w Stremio.",
   "Anime tab": "Karta Anime",
   "Anime titles": "Tytuły anime",
   "Anime tweaks": "Ulepszenia anime",

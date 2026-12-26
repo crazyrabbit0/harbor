@@ -751,8 +751,8 @@ const sweepD: Record<string, string> = {
   "on the left, then": "左侧的选项，然后",
   "On the poster": "海报上",
   "On the taskbar": "在任务栏上",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "网页版 Harbor 只能访问允许浏览器访问的插件（Torrentio、TorBox、Cinemeta）。尚未发行的条目通常还没有可用来源。",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "网页版 Harbor 只能访问允许浏览器访问的插件。尚未发行的条目通常还没有可用来源。",
   "On this computer": "在此计算机上",
   "On this device": "在此设备上",
   "On this device only": "仅限此设备",

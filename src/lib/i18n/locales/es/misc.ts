@@ -5,10 +5,8 @@ const misc: Record<string, string> = {
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Agrega una clave de debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "· currently hidden": "· oculto actualmente",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Instala un complemento de fuentes (Torrentio, Comet, MediaFusion).",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Aún no hay ningún complemento de fuentes instalado (Torrentio, MediaFusion, Comet).",
+  "· Install a stream addon.": "· Instala un complemento de fuentes.",
+  "· No stream addon is installed yet.": "· Aún no hay ningún complemento de fuentes instalado.",
   "· This title is too new and no source has it cached yet.":
     "· Este título es demasiado reciente y ninguna fuente lo tiene aún en caché.",
   "'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
@@ -46,8 +44,8 @@ const misc: Record<string, string> = {
   Alignment: "Alineación",
   AMC: "AMC",
   "AniList Comments": "Comentarios de AniList",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Las fuentes de anime suelen ser más abundantes con la configuración para anime de Torrentio o con AIOStreams. Asegúrate de tener uno instalado en Stremio.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Las fuentes de anime suelen ser más abundantes con un complemento de fuentes que tenga configuración para anime. Asegúrate de tener uno instalado en Stremio.",
   "Anyone with the link can open this collection once your Harbor server is live.":
     "Cualquiera que tenga el enlace podrá abrir esta colección cuando tu servidor de Harbor esté activo.",
   Arabic: "Árabe",
@@ -273,8 +271,8 @@ const misc: Record<string, string> = {
   "No credits available": "No hay créditos disponibles",
   "No debrid configured": "No hay ningún servicio debrid configurado",
   "No matches.": "No hay coincidencias.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "No apareció ninguna fuente y no hay ningún servicio de debrid configurado. Real-Debrid, TorBox, AllDebrid, Premiumize o Debrid-Link desbloquearán los resultados de torrents sin procesar. Algunos complementos incluyen debrid integrado (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) y reproducen contenido sin tus propias claves.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "No apareció ninguna fuente y no hay ningún servicio de debrid configurado. Real-Debrid, TorBox, AllDebrid, Premiumize o Debrid-Link desbloquearán los resultados de torrents sin procesar. Algunos complementos incluyen debrid integrado y reproducen contenido sin tus propias claves.",
   "No program info": "No hay información del programa",
   "No source returned a stream": "Ningún proveedor devolvió una fuente",
   "No streaming sources yet": "Aún no hay fuentes de streaming",
@@ -286,8 +284,8 @@ const misc: Record<string, string> = {
   "Nothing here yet": "Aún no hay nada aquí",
   Official: "Oficial",
   Oldest: "Más antiguos",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "En la web, Harbor solo puede acceder a complementos que permitan el acceso desde el navegador (Torrentio, TorBox, Cinemeta). Para títulos aún no estrenados, normalmente todavía no hay fuentes.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "En la web, Harbor solo puede acceder a complementos que permitan el acceso desde el navegador. Para títulos aún no estrenados, normalmente todavía no hay fuentes.",
   "Only 1 source after filtering": "Solo queda 1 fuente después de filtrar",
   "Only 2 sources after filtering": "Solo quedan 2 fuentes después de filtrar",
   Opacity: "Opacidad",
@@ -489,8 +487,8 @@ const misc: Record<string, string> = {
   "Trending, in theaters, what's on every streamer.":
     "Tendencias, en cines y qué hay en cada servicio de streaming.",
   Troubleshooting: "Solución de problemas",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Intenta iniciar sesión en Stremio para que Harbor pueda usar tu colección de complementos. Los títulos antiguos o extranjeros suelen necesitar Torrentio y un complemento de debrid para encontrar alguna fuente.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Intenta iniciar sesión en Stremio para que Harbor pueda usar tu colección de complementos. Los títulos antiguos o extranjeros suelen necesitar un complemento de debrid para encontrar alguna fuente.",
   "Tune picks": "Ajustar selecciones",
   "Tune your picks": "Ajustar tus selecciones",
   "Tune your Top Picks": "Ajustar tus mejores selecciones",

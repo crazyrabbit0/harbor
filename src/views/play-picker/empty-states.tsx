@@ -40,14 +40,14 @@ export function NoSourcesState({
   const isWeb = typeof window !== "undefined" && !("__TAURI_INTERNALS__" in window);
   const tip = isAnime
     ? t(
-        "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.",
+        "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.",
       )
     : isWeb
       ? t(
-          "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.",
+          "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.",
         )
       : t(
-          "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.",
+          "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.",
         );
   return (
     <div className="rounded-3xl border border-edge-soft/70 bg-canvas/80 px-9 py-11">

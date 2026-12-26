@@ -2539,8 +2539,8 @@ const catalogSU: Record<string, string> = {
   "Try deploy again": "फिर डिप्लॉय करने की कोशिश करें",
   "Try it": "इसे आज़माएँ",
   "Try it for ${n}": "इसे ${n} में आज़माएँ",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Stremio में साइन इन करके देखें, ताकि Harbor आपके ऐडऑन संग्रह का इस्तेमाल कर सके। पुराने या विदेशी टाइटल के स्ट्रीम खोजने के लिए अक्सर Torrentio + डीब्रिड ऐडऑन की ज़रूरत पड़ती है।",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Stremio में साइन इन करके देखें, ताकि Harbor आपके ऐडऑन संग्रह का इस्तेमाल कर सके। पुराने या विदेशी टाइटल के स्ट्रीम खोजने के लिए अक्सर डीब्रिड ऐडऑन की ज़रूरत पड़ती है।",
   "Trying source {n}": "स्रोत {n} आज़माया जा रहा है",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":

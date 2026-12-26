@@ -333,8 +333,8 @@ const misc: Record<string, string> = {
     "前回のソースは、まだデブリッドにキャッシュされていません。リストから別のソースを選択してください。",
   "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "Harbor はこの作品で使用可能な ID を特定できませんでした。「ライブラリ」設定で TMDB キーを追加するか、Stremio にログインして検索範囲を広げてください。",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "再生可能なストリームが見つからず、デブリッドも設定されていません。Real-Debrid、TorBox、AllDebrid、Premiumize、Debrid-Link を設定すると、未処理のTorrent検索結果を利用できます。一部のアドオン（Sootio、Comet/ElfHosted、MediaFusion/ElfHosted）にはデブリッドが組み込まれているため、自分のキーがなくても再生できます。",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "再生可能なストリームが見つからず、デブリッドも設定されていません。Real-Debrid、TorBox、AllDebrid、Premiumize、Debrid-Link を設定すると、未処理のTorrent検索結果を利用できます。一部のアドオンにはデブリッドが組み込まれているため、自分のキーがなくても再生できます。",
   "Set up a debrid": "デブリッドを設定",
   "Only 1 source after filtering": "絞り込み後のソースは1件のみ",
   "Only 2 sources after filtering": "絞り込み後のソースは2件のみ",
@@ -344,12 +344,12 @@ const misc: Record<string, string> = {
     "この作品に正しく一致するリリースはまだわずかです。再生前にファイル名とサイズを確認してください。",
   "Show everything anyway": "それでもすべて表示",
   "No source returned a stream": "どのソースからもストリームが返されませんでした",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "アニメのソースは通常、Torrentio のアニメ設定または AIOStreams を使うと充実します。いずれかが Stremio にインストールされていることを確認してください。",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Web版の Harbor からアクセスできるのは、ブラウザアクセスを許可するアドオン（Torrentio、TorBox、Cinemeta）のみです。未公開作品には通常、まだソースがありません。",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Stremio にログインすると、Harbor でアドオンコレクションを利用できます。古い作品や海外作品を見つけるには、Torrentio とデブリッドアドオンが必要になることがよくあります。",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "アニメのソースは通常、アニメ設定のあるストリームアドオンを使うと充実します。そのようなアドオンが Stremio にインストールされていることを確認してください。",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Web版の Harbor からアクセスできるのは、ブラウザアクセスを許可するアドオンのみです。未公開作品には通常、まだソースがありません。",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Stremio にログインすると、Harbor でアドオンコレクションを利用できます。古い作品や海外作品を見つけるには、デブリッドアドオンが必要になることがよくあります。",
   "Strict filters dropped everything": "厳格なフィルターですべて除外されました",
   "Search wider": "検索範囲を広げる",
   "Wide search · still empty": "広範囲検索・結果なし",
@@ -359,16 +359,14 @@ const misc: Record<string, string> = {
   "We could not find a working stream": "再生可能なストリームが見つかりませんでした",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "・デブリッドキー（TorBox、Real-Debrid など）がないか、期限切れです。",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "・ストリームアドオン（Torrentio、MediaFusion、Comet）がまだインストールされていません。",
+  "· No stream addon is installed yet.": "・ストリームアドオンがまだインストールされていません。",
   "· This title is too new and no source has it cached yet.":
     "・この作品は新しすぎるため、まだどのソースにもキャッシュされていません。",
   "Browse streams manually": "ストリームを手動で選ぶ",
   "Send a bug report": "バグを報告",
   "Debrid is down": "デブリッドが停止中です",
   "No streaming sources yet": "ストリーミングソースはまだありません",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "・ストリームアドオン（Torrentio、Comet、MediaFusion）をインストールしてください。",
+  "· Install a stream addon.": "・ストリームアドオンをインストールしてください。",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "・デブリッドキー（TorBox、Real-Debrid、AllDebrid、Premiumize、Debrid-Link）を追加してください。",
   "Browse addons": "アドオンを見る",
@@ -746,8 +744,8 @@ const misc: Record<string, string> = {
   "You've reached the end · {n} addons": "以上です・アドオン{n}件",
   "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.":
     "トレンドでは、Harborを訪れるたびにスター数の伸びを記録します。明日もう一度アドオンページを開くと、急上昇中のアドオンがここに表示されます。",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "「見つける」を開いてみましょう。基本はCinemetaとOpenSubtitlesで、Torrentioとdebridキーがあれば、ほぼすべてをカバーできます。",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "「見つける」を開いてみましょう。基本はCinemetaとOpenSubtitlesで、ストリームアドオンとdebridキーがあれば、ほぼすべてをカバーできます。",
   "No installed addon matches that.": "一致するインストール済みアドオンはありません。",
   "Clear the search to see all {n} installed.":
     "検索をクリアすると、インストール済みの{n}件をすべて表示できます。",

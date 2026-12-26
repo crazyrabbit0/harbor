@@ -788,8 +788,8 @@ const catalog01: Record<string, string> = {
   "Anime of the Year": "Anime dell'anno",
   "Anime of the year": "Anime dell'anno",
   "Anime only": "Solo anime",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Le fonti anime sono in genere più complete con la configurazione anime di Torrentio o con AIOStreams. Assicurati che uno dei due sia installato in Stremio.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Le fonti anime sono in genere più complete con un Add-on di streaming che ha una configurazione anime. Assicurati che ne sia installato uno in Stremio.",
   "Anime tab": "Scheda Anime",
   "Anime titles": "Titoli anime",
   "Anime tweaks": "Ottimizzazioni per gli anime",

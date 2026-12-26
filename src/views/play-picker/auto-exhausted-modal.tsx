@@ -58,7 +58,7 @@ export function AutoExhaustedModal({
           dir="auto"
         >
           <li dir="auto">· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.</li>
-          <li dir="auto">· No stream addon is installed yet (Torrentio, MediaFusion, Comet).</li>
+          <li dir="auto">· No stream addon is installed yet.</li>
           <li dir="auto">· This title is too new and no source has it cached yet.</li>
         </ul>
         <div className="mt-7 flex flex-col gap-2.5">

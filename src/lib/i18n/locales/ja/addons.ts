@@ -18,8 +18,8 @@ const addons: Record<string, string> = {
   "Freshest on stremio-addons.net": "stremio-addons.netの最新アドオン",
   "Search addons": "アドオンを検索",
   "No addons installed yet": "インストール済みのアドオンはまだありません",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "「見つける」を開いてみましょう。基本はCinemetaとOpenSubtitlesで、Torrentioとdebridキーがあれば、ほぼすべてをカバーできます。",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "「見つける」を開いてみましょう。基本はCinemetaとOpenSubtitlesで、ストリームアドオンとdebridキーがあれば、ほぼすべてをカバーできます。",
   "No installed addon matches that.": "一致するインストール済みアドオンはありません。",
   "Clear the search to see all {n} installed.":
     "検索をクリアすると、インストール済みの{n}件をすべて表示できます。",
