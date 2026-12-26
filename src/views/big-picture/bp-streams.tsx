@@ -184,6 +184,7 @@ export function BpStreams({
         const src = await createMediaServerPlayerSrc({
           meta,
           imdbId,
+          imdbIdVerified: s.imdbIdVerified,
           episode,
           connection,
           item,
@@ -196,7 +197,16 @@ export function BpStreams({
         setHomeServerError(cause instanceof Error ? cause.message : String(cause));
       });
     },
-    [episode, homeServerCopies, meta, play, s.homeServerConnections, s.homeServerItems, s.imdbId],
+    [
+      episode,
+      homeServerCopies,
+      meta,
+      play,
+      s.homeServerConnections,
+      s.homeServerItems,
+      s.imdbId,
+      s.imdbIdVerified,
+    ],
   );
 
   const prefKey = `${meta.id}\0${episode?.season ?? ""}\0${episode?.episode ?? ""}`;

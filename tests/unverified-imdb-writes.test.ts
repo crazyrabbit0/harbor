@@ -5,8 +5,9 @@ import test from "node:test";
 import "./_localstorage-stub.ts";
 import type { DownloadItem } from "../src/lib/download/downloads-store.ts";
 import { downloadPlayerSrc } from "../src/lib/download/player-src.ts";
-import { flushPromises, hookHarness } from "./helpers/hook-harness.ts";
+import { flushPromises, hookHarness, loadModule } from "./helpers/hook-harness.ts";
 import { simklScrobbleHarness } from "./helpers/tracker-scrobble-harness.ts";
+import { ofType, treeHarness } from "./helpers/tree-render.ts";
 
 const meta = { id: "mx:507:show", type: "series" as const, name: "Show" };
 
@@ -64,4 +65,53 @@ test("a downloaded title keeps whether its IMDb id was a guess", () => {
     imdbIdVerified: false,
   });
   assert.equal(guessed.imdbIdVerified, false);
+});
+
+test("a home-server copy picked in Big Picture keeps whether its IMDb id was a guess", async () => {
+  const opened: Array<{ imdbId?: string; imdbIdVerified?: boolean }> = [];
+  const item = { id: "i", connectionId: "c", identity: {}, versions: [] };
+  const playback = loadModule("src/lib/media-server/playback.ts", {
+    "./sync": {
+      mediaServerAdapter: () => ({ playback: async () => ({ url: "http://10.0.0.5/a" }) }),
+    },
+    "./connections": {},
+    "./index-store": {},
+    "./playback-policy": {},
+  });
+  const h = treeHarness(
+    "src/views/big-picture/bp-streams.tsx",
+    {
+      "@/lib/settings": { useSettings: () => ({ settings: {} }) },
+      "@/hooks/use-media-server-health": { useMediaServerHealth: () => ({ c: "active" }) },
+      "@/lib/media-server/playback": playback,
+      "./bp-back": { pushBpBack() {} },
+      "./bp-i18n": { useBpT: () => (key: string) => key },
+      "./use-bp-page-modal": { useBpPageModal: () => () => {} },
+      "./use-bp-streams": {
+        useBpStreams: () => ({
+          imdbId: "tt9",
+          imdbIdVerified: false,
+          streams: [],
+          localFiles: [],
+          homeServerCopies: [{ key: "k", connectionId: "c", itemId: "i", version: { id: "v" } }],
+          homeServerConnections: [{ id: "c", provider: "plex", name: "Home" }],
+          homeServerItems: [item],
+        }),
+      },
+      "./use-bp-stream-play": {
+        useBpStreamPlay: () => ({ openLocal: (src: (typeof opened)[number]) => opened.push(src) }),
+      },
+    },
+    {
+      lenient: true,
+      globals: { window: { requestAnimationFrame: () => 1, cancelAnimationFrame() {} } },
+    },
+  );
+  const tree = h.render({ type: h.exports.BpStreams, props: { meta, onClose() {} } });
+  ofType(tree, "BpHomeServerRow")[0].props.onPick();
+  await flushPromises();
+  assert.deepEqual(
+    opened.map((src) => [src.imdbId, src.imdbIdVerified]),
+    [["tt9", false]],
+  );
 });
