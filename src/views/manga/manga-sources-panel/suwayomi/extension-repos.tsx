@@ -11,19 +11,6 @@ import {
 import { useT } from "@/lib/i18n";
 import { CARD, INPUT } from "../shared";
 
-const SUGGESTIONS: Array<{ label: string; sub: string; url: string }> = [
-  {
-    label: "Keiyoushi",
-    sub: "The largest community catalog",
-    url: "https://github.com/keiyoushi/extensions",
-  },
-  {
-    label: "Suwayomi",
-    sub: "Official Suwayomi extensions",
-    url: "https://github.com/Suwayomi/tachiyomi-extension",
-  },
-];
-
 function repoHost(indexUrl: string): string {
   try {
     const u = new URL(indexUrl);
@@ -124,8 +111,6 @@ export function ExtensionRepos({
 
   if (supported === false) return null;
 
-  const have = new Set(repos.map((r) => r.indexUrl.toLowerCase()));
-
   return (
     <div className={`flex flex-col gap-3 px-5 py-4 ${CARD}`}>
       <div className="flex items-center gap-2 text-ink-muted">
@@ -165,7 +150,7 @@ export function ExtensionRepos({
           onKeyDown={(e) => {
             if (e.key === "Enter") void add(url);
           }}
-          placeholder="https://github.com/keiyoushi/extensions"
+          placeholder="https://example.com/index.min.json"
           inputMode="url"
           autoCapitalize="off"
           spellCheck={false}
@@ -187,26 +172,6 @@ export function ExtensionRepos({
       </div>
 
       {error && <p className="text-[13px] font-medium text-danger">{error}</p>}
-
-      <div className="flex flex-wrap gap-2">
-        {SUGGESTIONS.filter(
-          (s) =>
-            !have.has(
-              `https://raw.githubusercontent.com/${s.url.split("github.com/")[1]}/repo/index.min.json`.toLowerCase(),
-            ),
-        ).map((s) => (
-          <button
-            key={s.url}
-            type="button"
-            onClick={() => void add(s.url)}
-            disabled={busy}
-            className="flex flex-col items-start rounded-xl bg-raised px-3.5 py-2 text-start ring-1 ring-edge-soft transition-all hover:ring-edge active:scale-[0.98] disabled:opacity-50"
-          >
-            <span className="text-[13px] font-semibold text-ink">{s.label}</span>
-            <span className="text-[11.5px] text-ink-subtle">{t(s.sub)}</span>
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
