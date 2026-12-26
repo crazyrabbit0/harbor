@@ -9,6 +9,8 @@ const catalog15: Record<string, string> = {
     "Wyświetlane są tylko tytuły zapisane na liście do obejrzenia",
   "Ways to add an eBook source": "Sposoby dodawania źródła e-booków",
   "We could not find a working stream": "Nie udało się znaleźć działającego strumienia",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor sprawdził wszystkie dostępne źródła dla „{title}{epSuffix}”, ale z żadnego nie udało się rozpocząć odtwarzania. Najczęstsze przyczyny:",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Nie udało się znaleźć nikogo pod nazwą @{handle}. Nazwa użytkownika mogła się zmienić lub profil został usunięty.",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":

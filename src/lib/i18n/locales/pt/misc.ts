@@ -360,6 +360,8 @@ const misc: Record<string, string> = {
   "Filters off · still empty": "Filtros desativados · ainda vazio",
   "This source": "Esta fonte",
   "We could not find a working stream": "Não encontramos um stream funcionando",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "O Harbor testou todas as fontes disponíveis para {title}{epSuffix}, mas nenhuma funcionou. Os motivos mais comuns são:",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Uma chave debrid (TorBox, Real-Debrid, etc.) está ausente ou expirada.",
   "· No stream addon is installed yet.": "· Nenhum addon de streaming foi instalado ainda.",

@@ -671,6 +671,8 @@ const catalog09: Record<string, string> = {
   "Watchlist shows only saved titles": "La Lista mostra solo i titoli salvati",
   "Ways to add an eBook source": "Modi per aggiungere una fonte di eBook",
   "We could not find a working stream": "Non abbiamo trovato uno stream funzionante",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor ha provato tutte le fonti disponibili per {title}{epSuffix}, ma la riproduzione non è partita con nessuna. Ecco le cause più comuni:",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Non abbiamo trovato nessuno con l'handle @{handle}. L'handle potrebbe essere cambiato o il profilo potrebbe essere stato rimosso.",
   "We couldn't load your saved favourites": "Impossibile caricare i preferiti salvati",

@@ -1017,7 +1017,6 @@ const uiFallback: Record<string, string> = {
   Timeline: "Timeline",
   "Titles you are part-way through in your local downloads, even offline.":
     "Titles you are part-way through in your local downloads, even offline.",
-  "Torrentio 4K": "Torrentio 4K",
   "Trakt progress": "Trakt progress",
   Trigger: "Trigger",
   "Tucked into the upper corner, clear of the subtitles.":

@@ -390,6 +390,8 @@ const misc: Record<string, string> = {
   "Filters off · still empty": "الفلاتر متوقفة · لا يزال فارغًا",
   "This source": "هذا المصدر",
   "We could not find a working stream": "لم نتمكن من العثور على مصدر يعمل",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "جرّب Harbor كل المصادر المتاحة لـ {title}{epSuffix} وتعذّر التشغيل من أيّ منها. إليك الأسباب الأكثر شيوعًا:",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· مفتاح debrid (TorBox، Real-Debrid، إلخ) مفقود أو منتهي الصلاحية.",
   "· No stream addon is installed yet.": "· لم يتم تثبيت أي إضافة بث حتى الآن.",

@@ -354,6 +354,8 @@ const misc: Record<string, string> = {
   "Filters off · still empty": "Фильтры выключены · всё равно пусто",
   "This source": "Этот источник",
   "We could not find a working stream": "Не удалось найти рабочий поток",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor проверил все доступные источники для «{title}»{epSuffix}, но запустить воспроизведение не удалось. Частые причины:",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Ключ дебрида (TorBox, Real-Debrid и т. д.) отсутствует или истёк.",
   "· No stream addon is installed yet.": "· Не установлено ни одного дополнения с потоками.",

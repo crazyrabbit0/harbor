@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
 import { LANGUAGES } from "../src/lib/i18n/languages.ts";
+import { parseKitsuId } from "../src/lib/providers/kitsu.ts";
+import { splitFranchiseDisplaySeason } from "../src/lib/streams/anime-identity-core.ts";
 import { type El, treeHarness } from "./helpers/tree-render.ts";
 
 const STREAM_ADDON = /torrentio|mediafusion|\bcomet\b|sootio|aio[\s-]?streams/i;
@@ -21,9 +23,16 @@ function texts(node: unknown): string[] {
 }
 
 /** Renders one component and returns what it says and which keys it asked a translation for. */
-function screen(file: string, name: string, props: object, globals: Record<string, any> = {}) {
+function screen(
+  file: string,
+  name: string,
+  props: object,
+  globals: Record<string, any> = {},
+  known: Record<string, any> = {},
+) {
   const keys = new Set<string>();
-  const t = (key: string) => {
+  const t = (key: string, vars: object = {}) => {
+    for (const [, value] of key.matchAll(/\{(\w+)\}/g)) assert.ok(value in vars, key);
     keys.add(key);
     return key;
   };
@@ -31,7 +40,10 @@ function screen(file: string, name: string, props: object, globals: Record<strin
     `src/views/${file}.tsx`,
     {
       "@/lib/i18n": { useT: () => t },
+      "@/lib/providers/kitsu": { parseKitsuId },
+      "@/lib/streams/anime-identity-core": { splitFranchiseDisplaySeason },
       "@/lib/view": { useViewActions: () => viewActions },
+      ...known,
     },
     { lenient: true, globals },
   );
@@ -78,6 +90,39 @@ test("help for a missing source names no stream addon", () => {
       said.filter((text) => STREAM_ADDON.test(text)),
       [],
     );
+  }
+});
+
+test("the sample row in the badge settings names no stream addon", () => {
+  const { said } = screen(
+    "settings/stream-badges-panel/stream-row-preview",
+    "StreamRowPreview",
+    {},
+    {},
+    {
+      "@/lib/settings": { useSettings: () => ({ settings: { showQualityBadge: false } }) },
+      "@/lib/stream-badges": { useMatchedRules: () => [] },
+    },
+  );
+  assert.match(said.join(" "), /4K/);
+  assert.doesNotMatch(said.join(" "), STREAM_ADDON);
+});
+
+test("the popups for a missing source ask for a translation of every text", () => {
+  const episode = { season: 1, episode: 2 };
+  for (const [file, name, props] of [
+    ["no-sources-modal", "NoSourcesConfiguredModal", { meta }],
+    ["no-sources-modal", "NoSourcesConfiguredModal", { meta: { ...meta, name: undefined } }],
+    ["auto-exhausted-modal", "AutoExhaustedModal", { meta, triedCount: 0 }],
+    ["auto-exhausted-modal", "AutoExhaustedModal", { meta, episode, triedCount: 1 }],
+  ] as const) {
+    const { said, keys } = screen(`play-picker/${file}`, name, props);
+    assert.deepEqual(
+      said.filter((text) => text !== "Harbor" && !keys.includes(text)),
+      [],
+      name,
+    );
+    assert.ok(keys.length > 6, `${name} asked for ${keys.length} texts`);
   }
 });
 

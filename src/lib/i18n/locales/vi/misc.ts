@@ -202,6 +202,8 @@ const misc: Record<string, string> = {
   "Filters off · still empty": "Đã tắt bộ lọc · vẫn không có kết quả",
   "This source": "Nguồn này",
   "We could not find a working stream": "Không tìm thấy luồng phát hoạt động",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor đã thử tất cả các nguồn hiện có cho {title}{epSuffix} nhưng không phát được nguồn nào. Các nguyên nhân thường gặp nhất:",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Khóa debrid (TorBox, Real-Debrid, v.v.) bị thiếu hoặc đã hết hạn.",
   "· No stream addon is installed yet.": "· Chưa cài tiện ích bổ sung nguồn phát nào.",

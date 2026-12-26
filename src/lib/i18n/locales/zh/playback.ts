@@ -590,6 +590,8 @@ const playback: Record<string, string> = {
   "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
     "请尝试登录 Stremio，以便 Harbor 使用你的插件集合。较老或外语条目通常需要 Debrid 插件才能找到资源。",
   "We could not find a working stream": "无法找到可用的视频流",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor 已尝试 {title}{epSuffix} 的所有可用播放源，均无法播放。常见原因如下：",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Debrid 密钥（TorBox、Real-Debrid 等）缺失或已过期。",
   "· No stream addon is installed yet.": "· 尚未安装视频流插件。",

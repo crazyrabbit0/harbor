@@ -594,6 +594,8 @@ const misc: Record<string, string> = {
   "Watch Time": "Durée de visionnage",
   "Watched on Trakt": "Vu sur Trakt",
   "We could not find a working stream": "Nous n’avons trouvé aucun flux fonctionnel",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor a testé toutes les sources disponibles pour {title}{epSuffix}, mais la lecture a échoué à chaque fois. Voici les causes les plus fréquentes :",
   "We need to check your age before you sail ahead. Three quick questions a working adult would know in their sleep. Get them all right and the adult shelf opens.":
     "Nous devons vérifier votre âge avant de poursuivre la traversée. Trois petites questions auxquelles tout adulte qui travaille saurait répondre les yeux fermés. Répondez correctement aux trois pour accéder au rayon adulte.",
   "Welcome aboard": "Bienvenue à bord",

@@ -548,6 +548,8 @@ const catalog: Record<string, string> = {
   "Watchlist shows only saved titles": "Daftar tontonan hanya menampilkan judul tersimpan",
   "Ways to add an eBook source": "Cara menambahkan sumber eBook",
   "We could not find a working stream": "Kami tidak dapat menemukan stream yang berfungsi",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor sudah memeriksa semua sumber yang tersedia untuk {title}{epSuffix}, tetapi tidak ada yang bisa diputar. Berikut penyebab paling umum:",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Kami tidak dapat menemukan siapa pun di @{handle}. Handle mungkin telah berubah atau profilnya telah dihapus.",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":

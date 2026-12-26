@@ -556,6 +556,8 @@ const catalog11: Record<string, string> = {
   "Watchlist shows only saved titles": "관심 목록에 저장된 작품만 표시",
   "Ways to add an eBook source": "eBook 소스 추가 방법",
   "We could not find a working stream": "작동하는 스트림을 찾지 못했습니다",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor가 {title}{epSuffix}의 모든 소스를 확인했지만 재생할 수 있는 소스가 없습니다. 주된 원인은 다음과 같습니다.",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "@{handle} 사용자를 찾을 수 없습니다. 핸들이 변경되었거나 프로필이 삭제되었을 수 있습니다.",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":

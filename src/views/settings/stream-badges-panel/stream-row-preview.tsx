@@ -13,8 +13,6 @@ import { useT } from "@/lib/i18n";
 
 export const SAMPLE_TITLE = "Movie.2026.2160p.WEB-DL.DV.Atmos.x265-GROUP";
 
-const SAMPLE_LINE = "4.31 GB · 128 seeders · Torrentio";
-
 export function StreamRowPreview({
   sample = SAMPLE_TITLE,
   headline,
@@ -27,6 +25,7 @@ export function StreamRowPreview({
   caption?: string;
 }) {
   const t = useT();
+  const addon = t("Addon");
   const { settings } = useSettings();
   const matched = useMatchedRules(sample);
   const kinds = useMemo(() => {
@@ -56,18 +55,18 @@ export function StreamRowPreview({
 
       <div className="flex items-stretch gap-4 rounded-[14px] bg-elevated/50 p-4 ring-1 ring-edge-soft/60">
         <span className="grid h-12 w-12 shrink-0 place-items-center self-center rounded-[10px] bg-raised text-[16.5px] font-semibold text-ink-subtle">
-          T
+          {addon.charAt(0)}
         </span>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           <p className="truncate text-[16.5px] font-semibold leading-[24px] text-ink">
-            {headline ?? t("Torrentio 4K")}
+            {headline ?? `${addon} 4K`}
           </p>
           <p
             className={`truncate text-[15.5px] leading-[22px] text-ink-muted ${
               detail ? "font-mono" : ""
             }`}
           >
-            {detail ?? SAMPLE_LINE}
+            {detail ?? `4.31 GB · ${t("{n} seeders", { n: 128 })} · ${addon}`}
           </p>
           <div className="flex min-h-[26px] flex-wrap items-center gap-1.5">
             {empty ? (

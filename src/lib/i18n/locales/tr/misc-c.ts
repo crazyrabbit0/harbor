@@ -1063,6 +1063,8 @@ const miscC: Record<string, string> = {
   "Watchlist badge": "İzleme listesi rozeti",
   "Ways to add an eBook source": "eKitap kaynağı ekleme yöntemleri",
   "We could not find a working stream": "Çalışan bir yayın bulamadık",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor, {title}{epSuffix} için tüm kaynakları denedi ancak hiçbirini oynatamadı. En yaygın nedenler:",
   "We need to check your age before you sail ahead. Three quick questions a working adult would know in their sleep. Get them all right and the adult shelf opens.":
     "Devam etmeden önce yaşınızı doğrulamamız gerekiyor. Çalışan her yetişkinin uykusunda bile yanıtlayabileceği üç kısa soru var. Hepsini doğru yanıtladığınızda yetişkin rafı açılır.",
   "We opened {url} in your browser. Enter the code below.":

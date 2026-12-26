@@ -357,6 +357,8 @@ const misc: Record<string, string> = {
   "Filters off · still empty": "フィルターOFF・結果なし",
   "This source": "このソース",
   "We could not find a working stream": "再生可能なストリームが見つかりませんでした",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harborで「{title}{epSuffix}」の利用可能なソースをすべて試しましたが、どれも再生できませんでした。よくある原因は次のとおりです。",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "・デブリッドキー（TorBox、Real-Debrid など）がないか、期限切れです。",
   "· No stream addon is installed yet.": "・ストリームアドオンがまだインストールされていません。",

@@ -157,6 +157,8 @@ const catalogVZ: Record<string, string> = {
   "Watchlist shows only saved titles": "वॉचलिस्ट में सिर्फ़ सेव किए गए शीर्षक दिखते हैं",
   "Ways to add an eBook source": "eBook स्रोत जोड़ने के तरीके",
   "We could not find a working stream": "हमें कोई चलने वाली स्ट्रीम नहीं मिली",
+  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
+    "Harbor ने {title}{epSuffix} के लिए सभी उपलब्ध स्रोत आज़माए, लेकिन कोई भी नहीं चला। इसकी सबसे आम वजहें हैं:",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "हमें @{handle} पर कोई नहीं मिला। शायद हैंडल बदल गया है या प्रोफ़ाइल हटा दी गई है।",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":
