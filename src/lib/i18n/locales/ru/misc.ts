@@ -330,8 +330,8 @@ const misc: Record<string, string> = {
     "Прошлый источник ещё не закэширован в вашем дебриде. Выберите другой из списка.",
   "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "Harbor не удалось определить подходящий ID для этого названия. Добавьте ключ TMDB в настройках Библиотеки или войдите в Stremio, чтобы расширить охват.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Воспроизводимые потоки не найдены, и дебрид не настроен. Real-Debrid, TorBox, AllDebrid, Premiumize или Debrid-Link откроют доступ к торрент-результатам. В некоторые дополнения дебрид уже встроен (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted), и они работают без ваших ключей.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Воспроизводимые потоки не найдены, и дебрид не настроен. Real-Debrid, TorBox, AllDebrid, Premiumize или Debrid-Link откроют доступ к торрент-результатам. В некоторые дополнения дебрид уже встроен, и они работают без ваших ключей.",
   "Set up a debrid": "Настроить дебрид",
   "Only 1 source after filtering": "После фильтрации остался 1 источник",
   "Only 2 sources after filtering": "После фильтрации осталось 2 источника",
@@ -341,12 +341,12 @@ const misc: Record<string, string> = {
     "Чистых релизов для этого названия пока мало. Проверьте имя файла и размер перед воспроизведением.",
   "Show everything anyway": "Всё равно показать всё",
   "No source returned a stream": "Ни один источник не вернул поток",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Источников аниме обычно больше через аниме-конфигурацию Torrentio или AIOStreams. Убедитесь, что одно из них установлено в Stremio.",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "В веб-версии Harbor доступны только дополнения, разрешающие доступ из браузера (Torrentio, TorBox, Cinemeta). Для ещё не вышедших названий источников обычно нет.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Попробуйте войти в Stremio, чтобы Harbor мог использовать вашу коллекцию дополнений. Для старых или зарубежных названий обычно нужны Torrentio и дополнение дебрида.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Источников аниме обычно больше через дополнение с потоками, у которого есть аниме-конфигурация. Убедитесь, что такое дополнение установлено в Stremio.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "В веб-версии Harbor доступны только дополнения, разрешающие доступ из браузера. Для ещё не вышедших названий источников обычно нет.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Попробуйте войти в Stremio, чтобы Harbor мог использовать вашу коллекцию дополнений. Для старых или зарубежных названий обычно нужно дополнение дебрида.",
   "Strict filters dropped everything": "Строгие фильтры отсеяли всё",
   "Search wider": "Расширить поиск",
   "Wide search · still empty": "Расширенный поиск · всё равно пусто",
@@ -356,16 +356,14 @@ const misc: Record<string, string> = {
   "We could not find a working stream": "Не удалось найти рабочий поток",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Ключ дебрида (TorBox, Real-Debrid и т. д.) отсутствует или истёк.",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Не установлено ни одного дополнения с потоками (Torrentio, MediaFusion, Comet).",
+  "· No stream addon is installed yet.": "· Не установлено ни одного дополнения с потоками.",
   "· This title is too new and no source has it cached yet.":
     "· Название слишком новое, ни один источник его ещё не закэшировал.",
   "Browse streams manually": "Выбрать поток вручную",
   "Send a bug report": "Отправить отчёт об ошибке",
   "Debrid is down": "Дебрид недоступен",
   "No streaming sources yet": "Пока нет источников потоков",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Установите дополнение с потоками (Torrentio, Comet, MediaFusion).",
+  "· Install a stream addon.": "· Установите дополнение с потоками.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Добавьте ключ debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "Browse addons": "Обзор дополнений",
@@ -751,8 +749,8 @@ const misc: Record<string, string> = {
   "You've reached the end · {n} addons": "Это всё · {n} дополнений",
   "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.":
     "«В тренде» отслеживает рост звёзд между вашими визитами в Harbor. Откройте страницу дополнений завтра, и лидеры роста появятся здесь.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Перейдите в Обзор. Cinemeta и OpenSubtitles закрывают основное; Torrentio плюс ключ debrid закроют почти всё остальное.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Перейдите в Обзор. Cinemeta и OpenSubtitles закрывают основное; дополнение с потоками плюс ключ debrid закроют почти всё остальное.",
   "No installed addon matches that.": "Среди установленных дополнений совпадений нет.",
   "Clear the search to see all {n} installed.":
     "Очистите поиск, чтобы увидеть все {n} установленных.",

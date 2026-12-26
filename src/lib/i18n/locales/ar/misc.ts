@@ -366,7 +366,7 @@ const misc: Record<string, string> = {
     "لم يكن المصدر الأخير مخزنًا مؤقتًا بالفعل على debrid الخاص بك. اختر مصدراً آخر من القائمة.",
   "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "لم يتمكن Harbor من حل معرّف صالح لهذا العمل. أضف مفتاح TMDB في إعدادات المكتبة أو سجّل الدخول إلى Stremio لتوسيع التغطية.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
     "لم تظهر أي مصادر قابلة للتشغيل، ولم يتم تكوين debrid. سيؤدي استخدام Real-Debrid أو TorBox أو AllDebrid أو Premiumize أو Debrid-Link إلى إظهار نتائج التورنت الخام. بعض الإضافات تدمج debrid داخلها وتعمل بدون مفاتيحك الخاصة.",
   "Set up a debrid": "إعداد debrid",
   "Only 1 source after filtering": "مصدر واحد فقط بعد التصفية",
@@ -377,12 +377,12 @@ const misc: Record<string, string> = {
     "لا تزال الإصدارات النظيفة لهذا العمل نادرة. تأكد من اسم الملف وحجمه قبل التشغيل.",
   "Show everything anyway": "إظهار كل شيء على أي حال",
   "No source returned a stream": "لم يرجع أي مصدر نتائج",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "غالبًا ما تكون مصادر الأنمي أغنى من خلال تكوين أنمي Torrentio أو AIOStreams. تأكد من تثبيت أحدهما في Stremio.",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "غالبًا ما تكون مصادر الأنمي أغنى من خلال إضافة بث ذات إعدادات للأنمي. تأكد من تثبيت واحدة في Stremio.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
     "على الويب، لا يمكن لـ Harbor الوصول إلا إلى الإضافات التي تسمح بوصول المتصفح. بالنسبة للأعمال غير الصادرة، لا يوجد مصدر عادةً.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "حاول تسجيل الدخول إلى Stremio حتى يتمكن Harbor من استخدام مجموعة إضافاتك. غالبًا ما تحتاج الأعمال القديمة أو الأجنبية إلى Torrentio + إضافة debrid للعثور على أي شيء.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "حاول تسجيل الدخول إلى Stremio حتى يتمكن Harbor من استخدام مجموعة إضافاتك. غالبًا ما تحتاج الأعمال القديمة أو الأجنبية إلى إضافة debrid للعثور على أي شيء.",
   "Strict filters dropped everything": "الفلاتر الصارمة تجاهلت كل شيء",
   "Search wider": "بحث أوسع",
   "Wide search · still empty": "بحث واسع · لا يزال فارغًا",
@@ -392,16 +392,14 @@ const misc: Record<string, string> = {
   "We could not find a working stream": "لم نتمكن من العثور على مصدر يعمل",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· مفتاح debrid (TorBox، Real-Debrid، إلخ) مفقود أو منتهي الصلاحية.",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· لم يتم تثبيت أي إضافة بث حتى الآن (Torrentio، MediaFusion، Comet).",
+  "· No stream addon is installed yet.": "· لم يتم تثبيت أي إضافة بث حتى الآن.",
   "· This title is too new and no source has it cached yet.":
     "· هذا العمل جديد جدًا ولم يقم أي مصدر بتخزينه مؤقتًا بعد.",
   "Browse streams manually": "تصفح المصادر يدويًا",
   "Send a bug report": "إرسال تقرير خطأ",
   "Debrid is down": "Debrid معطل",
   "No streaming sources yet": "لا توجد مصادر بث بعد",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· تثبيت إضافة بث (Torrentio، Comet، MediaFusion).",
+  "· Install a stream addon.": "· تثبيت إضافة بث.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· إضافة مفتاح debrid (TorBox، Real-Debrid، AllDebrid، Premiumize، Debrid-Link).",
   "Browse addons": "تصفح الإضافات",
@@ -778,8 +776,8 @@ const misc: Record<string, string> = {
   "You've reached the end · {n} addons": "لقد وصلت إلى النهاية · {n} إضافة",
   "Trending tracks star growth across your Harbor visits. Open the addons page again tomorrow and the top risers will appear here.":
     "يتتبّع قسم الرائج نمو النجوم عبر زيارات Harbor. افتح صفحة الإضافات غدًا وستظهر هنا أكثر الإضافات صعودًا.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "انتقل إلى الاكتشاف. يغطّي Cinemeta و OpenSubtitles الأساسيات؛ ويغطّي Torrentio + مفتاح debrid كل شيء تقريبًا.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "انتقل إلى الاكتشاف. يغطّي Cinemeta و OpenSubtitles الأساسيات؛ وتغطّي إضافة بث + مفتاح debrid كل شيء تقريبًا.",
   "No installed addon matches that.": "لا توجد إضافة مثبّتة تطابق ذلك.",
   "Clear the search to see all {n} installed.": "امسح البحث لرؤية جميع الـ{n} مثبّتة.",
   Reorder: "إعادة الترتيب",

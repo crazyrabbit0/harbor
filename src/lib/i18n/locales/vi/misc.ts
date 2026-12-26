@@ -178,8 +178,8 @@ const misc: Record<string, string> = {
     "Nguồn gần nhất thực ra chưa được lưu vào bộ nhớ đệm trên dịch vụ debrid của bạn. Hãy chọn nguồn khác trong danh sách.",
   "Harbor couldn't resolve a usable ID for this title. Add a TMDB key in Library settings or sign in to Stremio to broaden coverage.":
     "Harbor không thể xác định ID dùng được cho tựa phim này. Hãy thêm khóa TMDB trong phần Cài đặt thư viện hoặc đăng nhập Stremio để mở rộng phạm vi hỗ trợ.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Không tìm thấy luồng phát nào và chưa cấu hình dịch vụ debrid. Real-Debrid, TorBox, AllDebrid, Premiumize hoặc Debrid-Link sẽ mở khóa các kết quả torrent thô. Một số tiện ích bổ sung tích hợp sẵn debrid (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) và có thể phát mà không cần khóa riêng của bạn.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Không tìm thấy luồng phát nào và chưa cấu hình dịch vụ debrid. Real-Debrid, TorBox, AllDebrid, Premiumize hoặc Debrid-Link sẽ mở khóa các kết quả torrent thô. Một số tiện ích bổ sung tích hợp sẵn debrid và có thể phát mà không cần khóa riêng của bạn.",
   "Set up a debrid": "Thiết lập dịch vụ debrid",
   "Only 1 source after filtering": "Chỉ còn 1 nguồn sau khi lọc",
   "Only 2 sources after filtering": "Chỉ còn 2 nguồn sau khi lọc",
@@ -189,12 +189,12 @@ const misc: Record<string, string> = {
     "Vẫn có rất ít bản phát hành phù hợp cho tựa phim này. Hãy kiểm tra tên tệp và dung lượng trước khi phát.",
   "Show everything anyway": "Vẫn hiển thị tất cả",
   "No source returned a stream": "Không nguồn nào trả về luồng phát",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Nguồn anime thường phong phú hơn khi dùng cấu hình anime của Torrentio hoặc AIOStreams. Hãy đảm bảo đã cài một trong hai trên Stremio.",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Trên web, Harbor chỉ có thể truy cập các tiện ích bổ sung cho phép trình duyệt truy cập (Torrentio, TorBox, Cinemeta). Với nội dung chưa phát hành, thường chưa có nguồn nào.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Hãy thử đăng nhập Stremio để Harbor có thể dùng bộ sưu tập tiện ích bổ sung của bạn. Nội dung cũ hoặc nước ngoài thường cần Torrentio + một tiện ích bổ sung debrid mới tìm được nguồn.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Nguồn anime thường phong phú hơn khi dùng tiện ích bổ sung nguồn phát có cấu hình anime. Hãy đảm bảo đã cài một tiện ích như vậy trên Stremio.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Trên web, Harbor chỉ có thể truy cập các tiện ích bổ sung cho phép trình duyệt truy cập. Với nội dung chưa phát hành, thường chưa có nguồn nào.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Hãy thử đăng nhập Stremio để Harbor có thể dùng bộ sưu tập tiện ích bổ sung của bạn. Nội dung cũ hoặc nước ngoài thường cần một tiện ích bổ sung debrid mới tìm được nguồn.",
   "Strict filters dropped everything": "Bộ lọc nghiêm ngặt đã loại bỏ tất cả",
   "Search wider": "Tìm kiếm rộng hơn",
   "Wide search · still empty": "Tìm kiếm rộng · vẫn không có kết quả",
@@ -204,16 +204,14 @@ const misc: Record<string, string> = {
   "We could not find a working stream": "Không tìm thấy luồng phát hoạt động",
   "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
     "· Khóa debrid (TorBox, Real-Debrid, v.v.) bị thiếu hoặc đã hết hạn.",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Chưa cài tiện ích bổ sung nguồn phát nào (Torrentio, MediaFusion, Comet).",
+  "· No stream addon is installed yet.": "· Chưa cài tiện ích bổ sung nguồn phát nào.",
   "· This title is too new and no source has it cached yet.":
     "· Nội dung này quá mới và chưa có nguồn nào lưu vào bộ nhớ đệm.",
   "Browse streams manually": "Duyệt luồng phát thủ công",
   "Send a bug report": "Gửi báo cáo lỗi",
   "Debrid is down": "Dịch vụ debrid đang ngừng hoạt động",
   "No streaming sources yet": "Chưa có nguồn phát trực tuyến",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Cài tiện ích bổ sung nguồn phát (Torrentio, Comet, MediaFusion).",
+  "· Install a stream addon.": "· Cài tiện ích bổ sung nguồn phát.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Thêm khóa debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "Browse addons": "Duyệt tiện ích bổ sung",

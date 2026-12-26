@@ -442,8 +442,8 @@ const catalog08: Record<string, string> = {
   "No people found": "Nie znaleziono osób",
   "No picks loaded. TMDB might be unreachable.":
     "Nie wczytano żadnych propozycji. TMDB może być niedostępne.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Nie znaleziono strumieni do odtworzenia ani nie skonfigurowano usługi debrid. Real-Debrid, TorBox, AllDebrid, Premiumize lub Debrid-Link odblokuje nieprzetworzone wyniki z torrentów. Niektóre dodatki mają wbudowaną usługę debrid (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) i odtwarzają bez własnych kluczy.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Nie znaleziono strumieni do odtworzenia ani nie skonfigurowano usługi debrid. Real-Debrid, TorBox, AllDebrid, Premiumize lub Debrid-Link odblokuje nieprzetworzone wyniki z torrentów. Niektóre dodatki mają wbudowaną usługę debrid i odtwarzają bez własnych kluczy.",
   "No playable video file was found in this torrent.":
     "W tym torrencie nie znaleziono pliku wideo, który można odtworzyć.",
   "No playlist": "Brak playlisty",

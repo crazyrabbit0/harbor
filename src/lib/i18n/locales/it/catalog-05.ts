@@ -797,8 +797,8 @@ const catalog05: Record<string, string> = {
   "No people match these filters": "Nessuna persona corrisponde a questi filtri",
   "No picks loaded. TMDB might be unreachable.":
     "Nessun suggerimento caricato. TMDB potrebbe non essere raggiungibile.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Non è stato trovato alcuno stream riproducibile e non è configurato alcun servizio debrid. Real-Debrid, TorBox, AllDebrid, Premiumize o Debrid-Link permettono di accedere ai risultati torrent grezzi. Alcuni Add-on includono già il servizio debrid (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) e funzionano senza chiavi personali.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Non è stato trovato alcuno stream riproducibile e non è configurato alcun servizio debrid. Real-Debrid, TorBox, AllDebrid, Premiumize o Debrid-Link permettono di accedere ai risultati torrent grezzi. Alcuni Add-on includono già il servizio debrid e funzionano senza chiavi personali.",
   "No playlist": "Nessuna playlist",
   "No profile": "Nessun profilo",
   "No program info": "Nessuna informazione sul programma",
@@ -1117,8 +1117,8 @@ const catalog05: Record<string, string> = {
   "On the card": "Sulla scheda",
   "On the poster": "Sulla locandina",
   "On the taskbar": "Sulla barra delle applicazioni",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Sul web, Harbor può accedere solo agli Add-on che consentono l'accesso dal browser (Torrentio, TorBox, Cinemeta). Per i titoli non ancora usciti, di solito non esiste ancora alcuna fonte.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Sul web, Harbor può accedere solo agli Add-on che consentono l'accesso dal browser. Per i titoli non ancora usciti, di solito non esiste ancora alcuna fonte.",
   "On themoviedb.org, open Settings.": "Su themoviedb.org, apri Impostazioni.",
   "On this computer": "Su questo computer",
   "On this device": "Su questo dispositivo",

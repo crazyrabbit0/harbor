@@ -690,8 +690,8 @@ const catalogMO: Record<string, string> = {
   "No people found": "कोई व्यक्ति नहीं मिला",
   "No people match these filters": "इन फ़िल्टरों से मेल खाने वाला कोई व्यक्ति नहीं",
   "No picks loaded. TMDB might be unreachable.": "कोई सुझाव लोड नहीं हुआ। हो सकता है TMDB उपलब्ध न हो।",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "चलाने योग्य कोई स्ट्रीम नहीं मिली और कोई डीब्रिड कॉन्फ़िगर नहीं है। Real-Debrid, TorBox, AllDebrid, Premiumize या Debrid-Link रॉ टोरेंट नतीजे अनलॉक करेंगे। कुछ ऐडऑन में डीब्रिड पहले से शामिल होता है (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) और वे आपकी अपनी कीज़ के बिना भी चलते हैं।",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "चलाने योग्य कोई स्ट्रीम नहीं मिली और कोई डीब्रिड कॉन्फ़िगर नहीं है। Real-Debrid, TorBox, AllDebrid, Premiumize या Debrid-Link रॉ टोरेंट नतीजे अनलॉक करेंगे। कुछ ऐडऑन में डीब्रिड पहले से शामिल होता है और वे आपकी अपनी कीज़ के बिना भी चलते हैं।",
   "No playable video file was found in this torrent.":
     "इस टोरेंट में चलाने योग्य कोई वीडियो फ़ाइल नहीं मिली।",
   "No playlist": "कोई प्लेलिस्ट नहीं",
@@ -1023,8 +1023,8 @@ const catalogMO: Record<string, string> = {
   "On the card": "कार्ड पर",
   "On the poster": "पोस्टर पर",
   "On the taskbar": "टास्कबार पर",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "वेब पर Harbor केवल उन्हीं ऐडऑन तक पहुँच सकता है जो ब्राउज़र एक्सेस की अनुमति देते हैं (Torrentio, TorBox, Cinemeta)। रिलीज़ न हुए शीर्षकों के लिए आम तौर पर अभी कोई सोर्स उपलब्ध नहीं होता।",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "वेब पर Harbor केवल उन्हीं ऐडऑन तक पहुँच सकता है जो ब्राउज़र एक्सेस की अनुमति देते हैं। रिलीज़ न हुए शीर्षकों के लिए आम तौर पर अभी कोई सोर्स उपलब्ध नहीं होता।",
   "On themoviedb.org, open Settings.": "themoviedb.org पर सेटिंग्स खोलें।",
   "On this computer": "इस कंप्यूटर पर",
   "On this device": "इस डिवाइस पर",

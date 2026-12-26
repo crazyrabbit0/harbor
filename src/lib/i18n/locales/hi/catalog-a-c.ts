@@ -657,8 +657,8 @@ const catalogAC: Record<string, string> = {
   "Anime of the Year": "वर्ष का ऐनिमे",
   "Anime of the year": "वर्ष का ऐनिमे",
   "Anime only": "केवल ऐनिमे",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "ऐनिमे के स्रोत आम तौर पर Torrentio के ऐनिमे कॉन्फ़िगरेशन या AIOStreams के ज़रिए बेहतर मिलते हैं। पक्का करें कि इनमें से कोई एक Stremio में इंस्टॉल है।",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "ऐनिमे के स्रोत आम तौर पर ऐनिमे कॉन्फ़िगरेशन वाले स्ट्रीम ऐडऑन के ज़रिए बेहतर मिलते हैं। पक्का करें कि ऐसा एक ऐडऑन Stremio में इंस्टॉल है।",
   "Anime tab": "ऐनिमे टैब",
   "Anime titles": "ऐनिमे शीर्षक",
   "Anime tweaks": "ऐनिमे संबंधी बदलाव",

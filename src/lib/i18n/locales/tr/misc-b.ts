@@ -691,8 +691,8 @@ const miscB: Record<string, string> = {
   "No other Harbor answered on this network. One shows up here a moment after it starts.":
     "Bu ağdaki başka bir Harbor yanıt vermedi. Bir Harbor başlatıldıktan kısa süre sonra burada görünür.",
   "No people match these filters": "Bu filtrelerle eşleşen kimse yok",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Oynatılabilir yayın bulunamadı ve yapılandırılmış bir debrid hizmeti yok. Real-Debrid, TorBox, AllDebrid, Premiumize veya Debrid-Link, ham torrent sonuçlarını kullanılabilir hâle getirir. Bazı eklentilerde debrid yerleşik olarak bulunur (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) ve kendi anahtarlarınız olmadan oynatma sağlar.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Oynatılabilir yayın bulunamadı ve yapılandırılmış bir debrid hizmeti yok. Real-Debrid, TorBox, AllDebrid, Premiumize veya Debrid-Link, ham torrent sonuçlarını kullanılabilir hâle getirir. Bazı eklentilerde debrid yerleşik olarak bulunur ve kendi anahtarlarınız olmadan oynatma sağlar.",
   "No profile": "Profil yok",
   "No program info": "Program bilgisi yok",
   "No quality label": "Kalite etiketi yok",
@@ -815,8 +815,8 @@ const miscB: Record<string, string> = {
     "Açık olduğunda başlıklar üst veri dilinizde gösterilir (varsayılan olarak İngilizce). Kapalı olduğunda başlıklar İngilizce kalır.",
   "On the card": "Kartta",
   "On the taskbar": "Görev çubuğunda",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Web'de Harbor yalnızca tarayıcı erişimine izin veren eklentilere (Torrentio, TorBox, Cinemeta) ulaşabilir. Henüz yayımlanmamış içerikler için genellikle kaynak bulunmaz.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Web'de Harbor yalnızca tarayıcı erişimine izin veren eklentilere ulaşabilir. Henüz yayımlanmamış içerikler için genellikle kaynak bulunmaz.",
   "On themoviedb.org, open Settings.": "themoviedb.org'da Ayarlar'ı açın.",
   "On this page": "Bu sayfada",
   "On your Roku remote, press Home.": "Roku kumandanızda Ana Sayfa düğmesine basın.",

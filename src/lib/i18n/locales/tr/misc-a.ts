@@ -369,8 +369,8 @@ const miscA: Record<string, string> = {
   "Anime is hidden": "Anime gizli",
   "Anime of the year": "Yılın animesi",
   "Anime only": "Yalnızca anime",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Torrentio'nun anime yapılandırması veya AIOStreams üzerinden genellikle daha fazla anime kaynağı bulunur. Bunlardan birinin Stremio'da yüklü olduğundan emin olun.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Anime yapılandırması olan bir yayın eklentisiyle genellikle daha fazla anime kaynağı bulunur. Böyle bir eklentinin Stremio'da yüklü olduğundan emin olun.",
   "Anime titles": "Anime adları",
   "Anime4K is tuned for drawn animation. Leave this on to skip live action, or turn it off to run it on everything you watch.":
     "Anime4K, çizilmiş animasyonlar için optimize edilmiştir. Canlı çekimlerde kullanmamak için bunu açık bırakın veya izlediğiniz her şeyde çalıştırmak için kapatın.",

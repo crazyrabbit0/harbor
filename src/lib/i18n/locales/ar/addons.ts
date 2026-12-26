@@ -30,8 +30,8 @@ const addons: Record<string, string> = {
 
   "Search addons": "ابحث عن الإضافات",
   "No addons installed yet": "لا توجد إضافات مثبّتة بعد",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "توجّه إلى الاكتشاف. تغطّي Cinemeta وOpenSubtitles الأساسيات؛ وتغطّي Torrentio مع مفتاح debrid كل شيء آخر تقريبًا.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "توجّه إلى الاكتشاف. تغطّي Cinemeta وOpenSubtitles الأساسيات؛ وتغطّي إضافة بث مع مفتاح debrid كل شيء آخر تقريبًا.",
   "No installed addon matches that.": "لا توجد إضافة مثبّتة تطابق ذلك.",
   "Clear the search to see all {n} installed.":
     "امسح البحث لرؤية كل الإضافات المثبّتة البالغ عددها {n}.",

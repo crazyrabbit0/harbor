@@ -823,8 +823,8 @@ const audit: Record<string, string> = {
   "No more found for this category.": "Tidak ada lagi yang ditemukan untuk kategori ini.",
   "No other Harbor answered on this network. One shows up here a moment after it starts.":
     "Tidak ada Harbor lain yang merespons di jaringan ini. Harbor akan muncul di sini sesaat setelah aktif.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Tidak ditemukan stream yang dapat diputar dan debrid belum dikonfigurasi. Real-Debrid, TorBox, AllDebrid, Premiumize, atau Debrid-Link akan membuka hasil torrent mentah. Beberapa addon menyertakan debrid bawaan (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) dan dapat memutar konten tanpa kunci Anda sendiri.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Tidak ditemukan stream yang dapat diputar dan debrid belum dikonfigurasi. Real-Debrid, TorBox, AllDebrid, Premiumize, atau Debrid-Link akan membuka hasil torrent mentah. Beberapa addon menyertakan debrid bawaan dan dapat memutar konten tanpa kunci Anda sendiri.",
   "No styling": "Tanpa gaya",
   "No timing change was needed. This subtitle already matches the audio.":
     "Tidak diperlukan penyesuaian waktu. Subtitle ini sudah selaras dengan audio.",

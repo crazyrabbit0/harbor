@@ -35,8 +35,8 @@ const misc: Record<string, string> = {
   Adult: "Erwachsene",
   Alignment: "Ausrichtung",
   "AniList Comments": "AniList-Kommentare",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Anime-Quellen bieten über die Anime-Konfiguration von Torrentio oder AIOStreams meist mehr Inhalte. Stelle sicher, dass eines davon in Stremio installiert ist.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Anime-Quellen bieten über ein Stream-Add-on mit Anime-Konfiguration meist mehr Inhalte. Stelle sicher, dass eines in Stremio installiert ist.",
   "Anyone with the link can open this collection once your Harbor server is live.":
     "Jeder mit dem Link kann diese Sammlung öffnen, sobald dein Harbor-Server online ist.",
   "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
@@ -185,8 +185,8 @@ const misc: Record<string, string> = {
     "Harbor konnte keine verwendbare ID für diesen Titel ermitteln. Füge in den Mediathek-Einstellungen einen TMDB-Schlüssel hinzu oder melde dich bei Stremio an, um die Abdeckung zu erweitern.",
   "Harbor pulls the most popular titles each service has right now. Toggle off anything you don't subscribe to.":
     "Harbor ruft die derzeit beliebtesten Titel jedes Dienstes ab. Deaktiviere alles, was du nicht abonniert hast.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Öffne „Entdecken“. Cinemeta und OpenSubtitles decken die Grundlagen ab; Torrentio und ein Debrid-Schlüssel decken fast alles andere ab.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Öffne „Entdecken“. Cinemeta und OpenSubtitles decken die Grundlagen ab; ein Stream-Add-on und ein Debrid-Schlüssel decken fast alles andere ab.",
   Hebrew: "Hebräisch",
   "Hero, Top 10, Trending, In Theaters, per-service rails. Your addons append underneath.":
     "Hero-Bereich, Top 10, Trends, Im Kino und Reihen pro Dienst. Deine Add-ons werden darunter angefügt.",
@@ -264,8 +264,8 @@ const misc: Record<string, string> = {
   "No debrid configured": "Kein Debrid-Dienst konfiguriert",
   "No installed addon matches that.": "Kein installiertes Add-on passt dazu.",
   "No matches.": "Keine Treffer.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Es wurden keine abspielbaren Streams gefunden und es ist kein Debrid-Dienst eingerichtet. Real-Debrid, TorBox, AllDebrid, Premiumize oder Debrid-Link ermöglichen die Wiedergabe direkter Torrent-Ergebnisse. Bei einigen Add-ons ist Debrid bereits integriert (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted), sodass du sie ohne eigene Schlüssel abspielen kannst.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Es wurden keine abspielbaren Streams gefunden und es ist kein Debrid-Dienst eingerichtet. Real-Debrid, TorBox, AllDebrid, Premiumize oder Debrid-Link ermöglichen die Wiedergabe direkter Torrent-Ergebnisse. Bei einigen Add-ons ist Debrid bereits integriert, sodass du sie ohne eigene Schlüssel abspielen kannst.",
   "No program info": "Keine Programminformationen",
   "No source returned a stream": "Keine Quelle hat einen Stream geliefert",
   "No streaming sources yet": "Noch keine Streaming-Quellen",
@@ -281,8 +281,8 @@ const misc: Record<string, string> = {
   "Off · catalogs and streams hidden": "Aus · Kataloge und Streams ausgeblendet",
   Official: "Offiziell",
   "On Stremio-Addons": "Bei Stremio-Add-ons",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Im Web kann Harbor nur Add-ons erreichen, die Browserzugriff erlauben (Torrentio, TorBox, Cinemeta). Für noch nicht veröffentlichte Titel gibt es normalerweise noch keine Quelle.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Im Web kann Harbor nur Add-ons erreichen, die Browserzugriff erlauben. Für noch nicht veröffentlichte Titel gibt es normalerweise noch keine Quelle.",
   "Only 1 source after filtering": "Nach dem Filtern nur 1 Quelle",
   "Only 2 sources after filtering": "Nach dem Filtern nur 2 Quellen",
   Opacity: "Deckkraft",
@@ -489,8 +489,8 @@ const misc: Record<string, string> = {
     "„Im Trend“ verfolgt den Zuwachs an Sternen über deine Harbor-Besuche hinweg. Öffne die Add-on-Seite morgen erneut, dann erscheinen hier die größten Aufsteiger.",
   "Trending, in theaters, what's on every streamer.":
     "Trends, Kinofilme und Inhalte aller Streamingdienste.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Versuche, dich bei Stremio anzumelden, damit Harbor deine Add-on-Sammlung verwenden kann. Für ältere oder ausländische Titel brauchst du oft Torrentio und ein Debrid-Add-on, um überhaupt etwas zu finden.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Versuche, dich bei Stremio anzumelden, damit Harbor deine Add-on-Sammlung verwenden kann. Für ältere oder ausländische Titel brauchst du oft ein Debrid-Add-on, um überhaupt etwas zu finden.",
   "Tune picks": "Empfehlungen anpassen",
   "Tune your Top Picks": "Deine Top-Empfehlungen anpassen",
   "Tune your picks": "Empfehlungen anpassen",
@@ -586,10 +586,8 @@ const misc: Record<string, string> = {
     "· Ein Debrid-Schlüssel (TorBox, Real-Debrid usw.) fehlt oder ist abgelaufen.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Füge einen Debrid-Schlüssel hinzu (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Installiere ein Stream-Add-on (Torrentio, Comet, MediaFusion).",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Es ist noch kein Stream-Add-on installiert (Torrentio, MediaFusion, Comet).",
+  "· Install a stream addon.": "· Installiere ein Stream-Add-on.",
+  "· No stream addon is installed yet.": "· Es ist noch kein Stream-Add-on installiert.",
   "· This title is too new and no source has it cached yet.":
     "· Dieser Titel ist zu neu und noch bei keiner Quelle im Cache verfügbar.",
   "· currently hidden": "· derzeit ausgeblendet",

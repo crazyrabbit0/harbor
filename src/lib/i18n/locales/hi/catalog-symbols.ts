@@ -739,10 +739,8 @@ const catalogSymbols: Record<string, string> = {
     "· डीब्रिड कुंजी (TorBox, Real-Debrid, आदि) मौजूद नहीं है या उसकी समय-सीमा खत्म हो गई है।",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· डीब्रिड कुंजी जोड़ें (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link)।",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· स्ट्रीम ऐडऑन इंस्टॉल करें (Torrentio, Comet, MediaFusion)।",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· अभी कोई स्ट्रीम ऐडऑन इंस्टॉल नहीं है (Torrentio, MediaFusion, Comet)।",
+  "· Install a stream addon.": "· स्ट्रीम ऐडऑन इंस्टॉल करें।",
+  "· No stream addon is installed yet.": "· अभी कोई स्ट्रीम ऐडऑन इंस्टॉल नहीं है।",
   "· This title is too new and no source has it cached yet.":
     "· यह टाइटल बहुत नया है और अभी तक किसी स्रोत ने इसे कैश नहीं किया है।",
   "· currently hidden": "· अभी छिपा हुआ",

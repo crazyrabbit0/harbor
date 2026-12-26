@@ -404,8 +404,8 @@ const catalog: Record<string, string> = {
   "No people match these filters": "Tidak ada orang yang cocok dengan filter ini",
   "No picks loaded. TMDB might be unreachable.":
     "Tidak ada pilihan yang dimuat. TMDB mungkin tidak dapat dijangkau.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "Tidak ditemukan stream yang dapat diputar dan debrid belum dikonfigurasi. Real-Debrid, TorBox, AllDebrid, Premiumize, atau Debrid-Link akan membuka hasil torrent mentah. Beberapa addon menyertakan debrid bawaan (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) dan dapat diputar tanpa kunci Anda sendiri.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "Tidak ditemukan stream yang dapat diputar dan debrid belum dikonfigurasi. Real-Debrid, TorBox, AllDebrid, Premiumize, atau Debrid-Link akan membuka hasil torrent mentah. Beberapa addon menyertakan debrid bawaan dan dapat diputar tanpa kunci Anda sendiri.",
   "No playable video file was found in this torrent.":
     "Tidak ditemukan file video yang dapat diputar dalam torrent ini.",
   "No playlist": "Tidak ada daftar putar",
@@ -742,8 +742,8 @@ const catalog: Record<string, string> = {
   "On the card": "Di kartu",
   "On the poster": "Di poster",
   "On the taskbar": "Di bilah tugas",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Di web, Harbor hanya dapat mengakses addon yang mengizinkan akses browser (Torrentio, TorBox, Cinemeta). Untuk judul yang belum dirilis, biasanya belum ada sumber yang tersedia.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Di web, Harbor hanya dapat mengakses addon yang mengizinkan akses browser. Untuk judul yang belum dirilis, biasanya belum ada sumber yang tersedia.",
   "On themoviedb.org, open Settings.": "Di themoviedb.org, buka Pengaturan.",
   "On this computer": "Di komputer ini",
   "On this device": "Di perangkat ini",

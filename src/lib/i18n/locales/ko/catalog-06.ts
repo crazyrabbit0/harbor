@@ -618,8 +618,8 @@ const catalog06: Record<string, string> = {
   "No people found": "인물을 찾을 수 없습니다",
   "No picks loaded. TMDB might be unreachable.":
     "추천 항목을 불러오지 못했습니다. TMDB에 연결할 수 없는 상태일 수 있습니다.",
-  "No playable streams turned up, and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize, or Debrid-Link will unlock raw torrent results. Some addons bake debrid in (Sootio, Comet/ElfHosted, MediaFusion/ElfHosted) and play without your own keys.":
-    "재생 가능한 스트림을 찾지 못했고 debrid도 설정되지 않았습니다. Real-Debrid, TorBox, AllDebrid, Premiumize 또는 Debrid-Link를 사용하면 원본 토렌트 결과를 이용할 수 있습니다. 일부 애드온(Sootio, Comet/ElfHosted, MediaFusion/ElfHosted)은 debrid가 내장되어 있어 별도 키 없이 재생됩니다.",
+  "No playable streams turned up and no debrid is configured. Real-Debrid, TorBox, AllDebrid, Premiumize or Debrid-Link will unlock raw torrent results. Some addons bake debrid in and play without your own keys.":
+    "재생 가능한 스트림을 찾지 못했고 debrid도 설정되지 않았습니다. Real-Debrid, TorBox, AllDebrid, Premiumize 또는 Debrid-Link를 사용하면 원본 토렌트 결과를 이용할 수 있습니다. 일부 애드온은 debrid가 내장되어 있어 별도 키 없이 재생됩니다.",
   "No playable video file was found in this torrent.":
     "이 토렌트에서 재생 가능한 동영상 파일을 찾지 못했습니다.",
   "No playlist": "재생목록 없음",
@@ -943,8 +943,8 @@ const catalog06: Record<string, string> = {
   "On the card": "카드에서",
   "On the poster": "포스터에 표시",
   "On the taskbar": "작업 표시줄에 표시",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "웹에서 Harbor는 브라우저 접근을 허용하는 애드온(Torrentio, TorBox, Cinemeta)에만 연결할 수 있습니다. 미공개 작품은 아직 소스가 없는 경우가 일반적입니다.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "웹에서 Harbor는 브라우저 접근을 허용하는 애드온에만 연결할 수 있습니다. 미공개 작품은 아직 소스가 없는 경우가 일반적입니다.",
   "On themoviedb.org, open Settings.": "themoviedb.org에서 설정을 여세요.",
   "On this computer": "이 컴퓨터에서",
   "On this device": "이 기기",

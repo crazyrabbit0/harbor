@@ -976,10 +976,8 @@ const catalog10: Record<string, string> = {
     "· Manca una chiave debrid (TorBox, Real-Debrid, ecc.) oppure è scaduta.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Aggiungi una chiave debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Installa un Add-on di streaming (Torrentio, Comet, MediaFusion).",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Non è ancora installato alcun Add-on di streaming (Torrentio, MediaFusion, Comet).",
+  "· Install a stream addon.": "· Installa un Add-on di streaming.",
+  "· No stream addon is installed yet.": "· Non è ancora installato alcun Add-on di streaming.",
   "· This title is too new and no source has it cached yet.":
     "· Questo titolo è troppo recente e nessuna fonte lo ha ancora nella cache.",
   "· currently hidden": "· attualmente nascosto",

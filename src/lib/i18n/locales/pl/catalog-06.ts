@@ -226,8 +226,8 @@ const catalog06: Record<string, string> = {
   "Have a file?": "Masz plik?",
   "Have a token from another device?": "Masz token z innego urządzenia?",
   Head: "Nagłówek",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Przejdź do sekcji Odkrywaj. Cinemeta i OpenSubtitles zapewniają podstawowe funkcje, a Torrentio z kluczem usługi debrid wystarczy do niemal całej reszty.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Przejdź do sekcji Odkrywaj. Cinemeta i OpenSubtitles zapewniają podstawowe funkcje, a dodatek do strumieniowania z kluczem usługi debrid wystarczy do niemal całej reszty.",
   "Headings above every row on Home.": "Nagłówki nad każdym rzędem na ekranie głównym.",
   "Headphone series": "Seriale do słuchawek",
   "Heads up": "Uwaga",

@@ -874,8 +874,8 @@ const miscC: Record<string, string> = {
   "True stories": "Gerçek hikâyeler",
   "TrueHD audio unsupported": "TrueHD ses biçimi desteklenmiyor",
   "Try a genre": "Bir tür deneyin",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Harbor'ın eklenti koleksiyonunuzu kullanabilmesi için Stremio'da oturum açmayı deneyin. Eski veya yabancı içeriklerde sonuç bulmak için genellikle Torrentio ve bir debrid eklentisi gerekir.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Harbor'ın eklenti koleksiyonunuzu kullanabilmesi için Stremio'da oturum açmayı deneyin. Eski veya yabancı içeriklerde sonuç bulmak için genellikle bir debrid eklentisi gerekir.",
   Tubi: "Tubi",
   Tue: "Sal",
   "Tune picks": "Önerileri ayarla",
@@ -1653,10 +1653,8 @@ const miscC: Record<string, string> = {
     "· Bir debrid anahtarı (TorBox, Real-Debrid vb.) eksik veya süresi dolmuş.",
   "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
     "· Bir debrid anahtarı (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link) ekleyin.",
-  "· Install a stream addon (Torrentio, Comet, MediaFusion).":
-    "· Bir yayın eklentisi (Torrentio, Comet, MediaFusion) yükleyin.",
-  "· No stream addon is installed yet (Torrentio, MediaFusion, Comet).":
-    "· Henüz bir yayın eklentisi (Torrentio, MediaFusion, Comet) yüklenmemiş.",
+  "· Install a stream addon.": "· Bir yayın eklentisi yükleyin.",
+  "· No stream addon is installed yet.": "· Henüz bir yayın eklentisi yüklenmemiş.",
   "· This title is too new and no source has it cached yet.":
     "· Bu içerik çok yeni ve henüz hiçbir kaynakta önbelleğe alınmamış.",
   "· currently hidden": "· şu anda gizli",

@@ -846,8 +846,8 @@ const catalog04: Record<string, string> = {
   "Have a file?": "파일이 있나요?",
   "Have a token from another device?": "다른 기기에서 받은 토큰이 있나요?",
   Head: "헤드",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "콘텐츠 찾기로 이동하세요. Cinemeta와 OpenSubtitles로 기본 기능을 이용할 수 있으며, Torrentio와 Debrid 키를 함께 사용하면 그 밖의 거의 모든 콘텐츠를 이용할 수 있습니다.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "콘텐츠 찾기로 이동하세요. Cinemeta와 OpenSubtitles로 기본 기능을 이용할 수 있으며, 스트림 애드온과 Debrid 키를 함께 사용하면 그 밖의 거의 모든 콘텐츠를 이용할 수 있습니다.",
   "Headings above every row on Home.": "홈의 모든 행 위에 표시되는 제목입니다.",
   "Headphone series": "헤드폰으로 볼 시리즈",
   "Heads up": "알림",

@@ -205,8 +205,8 @@ const catalog09: Record<string, string> = {
   "Try deploy again": "Riprova la distribuzione",
   "Try it": "Provalo",
   "Try it for ${n}": "Provalo a ${n}",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Prova ad accedere a Stremio, così Harbor potrà usare la tua raccolta di Add-on. Per trovare risultati con titoli meno recenti o stranieri, spesso servono Torrentio e un Add-on debrid.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Prova ad accedere a Stremio, così Harbor potrà usare la tua raccolta di Add-on. Per trovare risultati con titoli meno recenti o stranieri, spesso serve un Add-on debrid.",
   "Trying source {n}": "Tentativo con la fonte {n}",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":

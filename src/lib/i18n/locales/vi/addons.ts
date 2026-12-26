@@ -19,8 +19,8 @@ const addons: Record<string, string> = {
   "Freshest on stremio-addons.net": "Mới nhất trên stremio-addons.net",
   "Search addons": "Tìm tiện ích bổ sung",
   "No addons installed yet": "Chưa cài tiện ích bổ sung nào",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Hãy vào Khám phá. Cinemeta và OpenSubtitles đáp ứng nhu cầu cơ bản; Torrentio + khóa debrid đáp ứng gần như mọi nhu cầu còn lại.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Hãy vào Khám phá. Cinemeta và OpenSubtitles đáp ứng nhu cầu cơ bản; tiện ích bổ sung nguồn phát + khóa debrid đáp ứng gần như mọi nhu cầu còn lại.",
   "No installed addon matches that.": "Không có tiện ích bổ sung đã cài đặt nào khớp.",
   "Clear the search to see all {n} installed.":
     "Xóa nội dung tìm kiếm để xem tất cả {n} tiện ích đã cài đặt.",

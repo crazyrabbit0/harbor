@@ -85,8 +85,8 @@ const catalog11: Record<string, string> = {
   "Try deploy again": "다시 배포",
   "Try it": "사용해 보기",
   "Try it for ${n}": "${n}에 체험하기",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need Torrentio + a debrid addon to find anything.":
-    "Harbor에서 애드온 모음을 사용할 수 있도록 Stremio에 로그인해 보세요. 오래되었거나 해외 작품은 보통 Torrentio와 debrid 애드온이 있어야 검색됩니다.",
+  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
+    "Harbor에서 애드온 모음을 사용할 수 있도록 Stremio에 로그인해 보세요. 오래되었거나 해외 작품은 보통 debrid 애드온이 있어야 검색됩니다.",
   "Trying source {n}": "소스 {n} 시도 중",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":

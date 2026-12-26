@@ -59,8 +59,8 @@ const addons: Record<string, string> = {
   "Hang tight, won't be a sec.": "Biraz bekleyin, hemen hazır.",
   "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
     "Harbor, kaydettikten sonra Stremio ile tekrar kontrol eder; böylece eksik kaydedilmiş bir sıralama gözden kaçmaz.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Keşfet'e gidin. Cinemeta ve OpenSubtitles temel ihtiyaçları, Torrentio + debrid anahtarı ise neredeyse geri kalan her şeyi karşılar.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Keşfet'e gidin. Cinemeta ve OpenSubtitles temel ihtiyaçları, yayın eklentisi + debrid anahtarı ise neredeyse geri kalan her şeyi karşılar.",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
     "Bilginize: Bazı eklentilerde (AIOStatus gibi) bilgiler URL'den otomatik doldurulmaz. Form boş açılırsa ayarlarınızı geri yüklemek için mevcut manifest URL'sini \"URL'den içe aktar\" alanına yapıştırın.",
   "Hidden by default. Manifest paths often carry API keys (debrid tokens, OMDB keys, etc.) you don't want over a shoulder.":

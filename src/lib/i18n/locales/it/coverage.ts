@@ -82,8 +82,8 @@ const coverage: Record<string, string> = {
   "AniList Comments": "Commenti AniList",
   Animation: "Animazione",
   "Anime Expo": "Anime Expo",
-  "Anime sources are usually richer through Torrentio's anime config or AIOStreams. Make sure one is installed in Stremio.":
-    "Le fonti anime sono in genere più complete con la configurazione anime di Torrentio o con AIOStreams. Assicurati che uno dei due sia installato in Stremio.",
+  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
+    "Le fonti anime sono in genere più complete con un Add-on di streaming che ha una configurazione anime. Assicurati che ne sia installato uno in Stremio.",
   "Any model id from openrouter.ai/models works here, including :free variants.":
     "Qui funziona qualsiasi ID modello indicato su openrouter.ai/models, incluse le varianti :free.",
   "Apply and reload": "Applica e ricarica",
@@ -459,8 +459,8 @@ const coverage: Record<string, string> = {
   Oldest: "Meno recenti",
   "On shows titles in your metadata language (English by default). Off keeps titles in English.":
     "Se attivato, mostra i titoli nella lingua dei metadati (inglese per impostazione predefinita). Se disattivato, mantiene i titoli in inglese.",
-  "On the web, Harbor can only reach addons that allow browser access (Torrentio, TorBox, Cinemeta). For unreleased titles, no source typically exists yet.":
-    "Sul web, Harbor può accedere solo agli Add-on che consentono l'accesso dal browser (Torrentio, TorBox, Cinemeta). Per i titoli non ancora usciti, di solito non esiste ancora alcuna fonte.",
+  "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
+    "Sul web, Harbor può accedere solo agli Add-on che consentono l'accesso dal browser. Per i titoli non ancora usciti, di solito non esiste ancora alcuna fonte.",
   Oneshot: "Storia autoconclusiva",
   Ongoing: "In corso",
   "Only the cash you withdrew": "Il solo denaro che hai prelevato",

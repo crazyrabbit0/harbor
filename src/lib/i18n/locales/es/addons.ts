@@ -65,8 +65,8 @@ const addons: Record<string, string> = {
   "Hang tight, won't be a sec.": "Espera un momento, no tardará.",
   "Harbor double-checks with Stremio after saving, so a half-written order can't slip through.":
     "Harbor vuelve a comprobarlo con Stremio después de guardar, para evitar que se aplique un orden incompleto.",
-  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; Torrentio + a debrid key cover almost everything else.":
-    "Ve a Descubrir. Cinemeta y OpenSubtitles cubren lo básico; Torrentio + una clave de debrid cubren casi todo lo demás.",
+  "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
+    "Ve a Descubrir. Cinemeta y OpenSubtitles cubren lo básico; un complemento de fuentes + una clave de debrid cubren casi todo lo demás.",
   'Heads-up: a few addons (like AIOStatus) don\'t pre-fill from the URL. If the form loads blank, paste the existing manifest URL into their "Import from URL" field to restore your settings.':
     'Atención: algunos complementos (como AIOStatus) no completan automáticamente los datos desde la URL. Si el formulario aparece vacío, pega la URL del manifiesto existente en su campo "Importar desde URL" para restaurar tu configuración.',
   "Hidden by default. Manifest paths often carry API keys (debrid tokens, OMDB keys, etc.) you don't want over a shoulder.":
