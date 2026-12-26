@@ -8,6 +8,7 @@ import { useSettings } from "@/lib/settings";
 import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input";
 import { runPipeline } from "@/lib/streams/pipeline";
 import { isPluginAddon, pluginCacheTokens } from "@/lib/streams/plugins";
+import { imdbIdFoundByTitle } from "@/lib/streams/title-imdb-lookup";
 import { useAddons } from "@/views/play-picker/use-addons";
 import { useAnimeAltTitles } from "@/views/play-picker/use-anime-alt-titles";
 import { useImdbId } from "@/views/play-picker/use-imdb-id";
@@ -50,7 +51,8 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
     if (!streamIds || addons === null) return;
     const stamp = `${meta.id}|${configHash}`;
     if (startedRef.current === stamp) return;
-    if (getPickerCache(meta, undefined, configHash)?.complete) return;
+    const foundImdbId = imdbIdFoundByTitle(meta, allAddons, imdb.id);
+    if (getPickerCache(meta, undefined, configHash, foundImdbId)?.complete) return;
     startedRef.current = stamp;
     const forever = new AbortController();
 
@@ -71,12 +73,12 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
       (partial) => {
         if (partial.picker.all.length === 0) return;
         stampAddonOrder(partial.picker.all, partial.raw.addon);
-        setPickerCache(meta, undefined, partial, configHash, false);
+        setPickerCache(meta, undefined, partial, configHash, false, foundImdbId);
       },
     )
       .then((r) => {
         stampAddonOrder(r.picker.all, r.raw.addon);
-        setPickerCache(meta, undefined, r, configHash);
+        setPickerCache(meta, undefined, r, configHash, true, foundImdbId);
         if (settings.instantPlaybackPreparation && r.picker.all.length > 0) {
           void prepareCachedDebridStreams(r.picker.all, debrids, undefined, forever.signal).catch(
             () => {},
@@ -89,6 +91,7 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
   }, [
     meta,
     streamIds,
+    allAddons,
     addons,
     debrids,
     settings,

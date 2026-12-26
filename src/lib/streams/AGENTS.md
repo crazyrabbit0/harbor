@@ -25,7 +25,7 @@ TS parse/trust/score/rank, plus the stream-plugin subsystem. The Rust half and t
 - An older async parse must never replace a completed picker (`pipeline.ts`); keep the generation check when adding async steps.
 - A network-failed AniZip lookup must not stick for the session; only real misses are cached (`anime-identity.ts`).
 - A movie or series whose own id no installed addon declares for streams is looked up on Cinemeta by exact name and year (`title-imdb-lookup.ts`). `useImdbId` reports `pending` meanwhile and `useStreamIds` stays `null`, so a view that builds stream ids passes both the addons and `pending` on. Two titles that fit equally well give no id.
-- An IMDb id found by name has `verified: false`. It may search for streams and subtitles but is never written to a tracker or home server, so a new `PlayerSrc` carries `imdbIdVerified` next to `imdbId`.
+- An IMDb id found by name has `verified: false`. It may search for streams and subtitles but is never written to a tracker or home server nor used to look up reported ads, so a new `PlayerSrc` carries `imdbIdVerified` next to `imdbId`.
 - The addon that listed a series is asked with the episode's id (`catalogEpisodeStreamId`), a plugin with the bare id of its page.
 - Title matching is token-exact: "Dune" must not resolve as "Dune Part Two" (`plugins/extension/detail.ts`).
 - Plugin request headers must not carry CR, LF, NUL or DEL (`plugins/adapter.ts`).

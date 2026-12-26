@@ -7,6 +7,7 @@ import {
   clearOnePickerCache,
   getPickerCache,
   peekPickerCache,
+  pickerEntryFits,
   setPickerCache,
 } from "@/lib/picker-cache";
 import { useSettings } from "@/lib/settings";
@@ -14,6 +15,7 @@ import type { AddonProgress } from "@/lib/streams/addons";
 import { pluginCacheTokens } from "@/lib/streams/plugins";
 import { runPipeline, type PipelineResult } from "@/lib/streams/pipeline";
 import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input";
+import { imdbIdFoundByTitle } from "@/lib/streams/title-imdb-lookup";
 import type { PlayEpisode } from "@/lib/view";
 import {
   pickerErrorTransport,
@@ -98,8 +100,10 @@ export function usePipelineResult({
       ].join("::")
     : null;
 
+  const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId);
   const rawCached = ready ? peekPickerCache(meta, episode) : null;
-  const cached = rawCached && rawCached.configHash === configHash ? rawCached : null;
+  const cached =
+    rawCached && pickerEntryFits(rawCached, configHash, foundImdbId) ? rawCached : null;
   const initialComplete = cached != null && cached.complete;
   const initialHead =
     !initialComplete && cached && cached.result.picker.all.length > 0 ? cached : null;
@@ -165,7 +169,7 @@ export function usePipelineResult({
   useEffect(() => {
     if (!streamIds || addons === null) return;
     const ac = new AbortController();
-    const cachedEntry = getPickerCache(meta, episode, configHash);
+    const cachedEntry = getPickerCache(meta, episode, configHash, foundImdbId);
     if (cachedEntry && cachedEntry.complete) {
       return () => ac.abort();
     }
@@ -192,7 +196,7 @@ export function usePipelineResult({
         setLoading(false);
         setFirstResultAt((prev) => prev ?? performance.now());
         setPipelineStartedAt((prev) => prev ?? startedAt);
-        setPickerCache(meta, episode, partial, configHash, false);
+        setPickerCache(meta, episode, partial, configHash, false, foundImdbId);
       },
       (progress) => {
         if (ac.signal.aborted) return;
@@ -207,7 +211,7 @@ export function usePipelineResult({
         setLoading(false);
         setPipelineDone(true);
         setAutoSettleReady(true);
-        setPickerCache(meta, episode, r, configHash);
+        setPickerCache(meta, episode, r, configHash, true, foundImdbId);
       })
       .catch((e) => {
         if (ac.signal.aborted) return;

@@ -10,6 +10,7 @@ import * as cinemeta from "../src/lib/cinemeta.ts";
 import * as addonDetect from "../src/lib/streams/addon-detect.ts";
 import { fetchAddonStreams } from "../src/lib/streams/addons.ts";
 import type { Meta } from "../src/lib/cinemeta.ts";
+import * as pickerCache from "../src/lib/picker-cache.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
 import * as pluginModule from "../src/lib/streams/plugins/addon.ts";
 import * as catalogueBase from "../src/lib/streams/plugins/extension/catalogue-base.ts";
@@ -208,6 +209,15 @@ test("a found title is searched once per session", async () => {
   ]);
 });
 
+test("another spelling of the same name and year is not searched for again", async () => {
+  const s = titleSearch(async () => ({ ok: true, json: async () => ({ metas }) }));
+  assert.equal(await s.find("series", RINGS, "2022"), "tt7631058");
+  assert.equal(await s.find("series", ` ${RINGS.toUpperCase()} `, "Sep 2022"), "tt7631058");
+  assert.equal(s.urls.length, 1);
+  assert.equal(await s.find("series", RINGS, "1999"), null, "another year is another title");
+  assert.equal(s.urls.length, 2);
+});
+
 test("a movie and a series with the same name and year are searched separately", async () => {
   const s = titleSearch(async (url) => {
     const id = url.includes("/movie/") ? "tt1" : "tt2";
@@ -242,7 +252,7 @@ test("a search that hangs is given up so the picker can go on", async () => {
   const result = s.find("series", RINGS, "2022");
   assert.equal(s.timers.size, 1);
   for (const { ms, run } of s.timers.values()) {
-    assert.ok(ms <= 6_000);
+    assert.ok(ms <= 5_000);
     run();
   }
   assert.equal(await result, null);
@@ -303,6 +313,127 @@ test("streams found through a looked-up id go through the usual title checks", (
   const own = pipelineInput("tt7631058", [imdbStreams, mxStreams]);
   assert.equal(own.trust.disabled, true, "a title its own addon streams stays unchecked");
   assert.equal(own.request.imdbByTitle, false);
+});
+
+const FOUND = "tt7631058";
+const list = { picker: { all: [{}] }, rejected: [], debridErrors: [], raw: { addon: [] } };
+
+/** What every source search shares; `ran` gets the IMDb id of each one that is started. */
+function searchMocks(ran: Array<string | null>) {
+  return {
+    "@/lib/auth": { useAuth: () => ({ authKey: "k" }) },
+    "@/lib/debrid/registry": { useDebridClients: () => [] },
+    "@/lib/settings": { useSettings: () => ({ settings: DEFAULT }) },
+    "@/lib/picker-cache": { ...pickerCache, buildPickerConfigHash: () => "hash" },
+    "@/lib/streams/plugins": { isPluginAddon: () => false, pluginCacheTokens: () => [] },
+    "@/lib/streams/episode-pipeline-input": { buildEpisodePipelineInput: (input: any) => input },
+    "@/lib/streams/pipeline": {
+      runPipeline: async (input: { imdbId: string | null }) => {
+        ran.push(input.imdbId);
+        return list;
+      },
+    },
+    "@/lib/streams/title-imdb-lookup": titleLookup,
+  };
+}
+
+/** Opens the real source search once per IMDb id over one picker cache; gives the searches it ran and whether each opened with a list. */
+async function searches(addons: Addon[], imdbIds: Array<string | null>) {
+  pickerCache.clearPickerCache();
+  const ran: Array<string | null> = [];
+  const shown: boolean[] = [];
+  for (const imdbId of imdbIds) {
+    const h = treeHarness("src/views/play-picker/use-pipeline-result.ts", {
+      ...searchMocks(ran),
+      "./picker-utils": { stampAddonOrder() {}, pickerErrorTransport: () => null },
+    });
+    const input = { meta: rings, imdbId, streamIds: [rings.id], addons, debrids: [] };
+    const first = h.run(() => h.exports.usePipelineResult({ ...input, settings: DEFAULT }));
+    shown.push(first.result !== null);
+    await flushPromises();
+  }
+  return { ran, shown };
+}
+
+test("a source list from before the title was found is not shown once it is", async () => {
+  assert.deepEqual(await searches([imdbStreams], [null, null, FOUND, FOUND]), {
+    ran: [null, FOUND],
+    shown: [false, true, false, true],
+  });
+});
+
+test("a source list found through the title is kept when a later lookup fails", async () => {
+  assert.deepEqual((await searches([imdbStreams], [FOUND, null])).ran, [FOUND]);
+});
+
+test("a title its own addon streams keeps its source list whatever its IMDb id", async () => {
+  assert.deepEqual((await searches([imdbStreams, mxStreams], [null, FOUND])).ran, [null]);
+});
+
+/** The hooks a background search takes its title from, with the IMDb id already found. */
+const foundTitle = {
+  "@/views/play-picker/use-addons": { useAddons: () => ({ addons: [imdbStreams] }) },
+  "@/views/play-picker/use-anime-alt-titles": { useAnimeAltTitles: () => null },
+  "@/views/play-picker/use-imdb-id": {
+    useImdbId: () => ({ id: FOUND, verified: false, pending: false }),
+  },
+  "@/views/play-picker/use-stream-ids": { useStreamIds: () => [FOUND] },
+  "@/views/play-picker/picker-utils": { stampAddonOrder() {} },
+};
+
+test("the next episode is prepared again once its title was found", async () => {
+  pickerCache.clearPickerCache();
+  const episode = { season: 1, episode: 4 };
+  pickerCache.setPickerCache(rings, episode, list as never, "hash");
+  const ran: Array<string | null> = [];
+  const opened: unknown[] = [];
+  const h = treeHarness("src/views/player/next-episode-prefetch.tsx", {
+    ...searchMocks(ran),
+    ...foundTitle,
+    "@/lib/settings": {
+      useSettings: () => ({ settings: { ...DEFAULT, instantPlaybackPreparation: true } }),
+    },
+    "@/lib/debrid/playback-preparation": {
+      prepareCachedDebridStreams: async (all: unknown) => opened.push(all),
+    },
+    "@/lib/player/playback-clock": { getPlaybackPosition: () => 0, usePlaybackFlag: () => true },
+    "@/lib/streams/preflight": {},
+  });
+  h.run(() => h.exports.NextEpisodePrefetch({ meta: rings, episode, durationSec: 1500 }));
+  assert.deepEqual(opened, [], "the old list is not prepared for playback");
+  await flushPromises();
+  assert.deepEqual(ran, [FOUND]);
+  assert.equal(pickerCache.peekPickerCache(rings, episode)?.foundImdbId, FOUND);
+});
+
+test("a movie is prepared by Voyage again once its title was found", async () => {
+  pickerCache.clearPickerCache();
+  const movie: Meta = { ...rings, type: "movie" };
+  pickerCache.setPickerCache(movie, undefined, list as never, "hash");
+  const ran: Array<string | null> = [];
+  const h = treeHarness("src/components/voyage/voyage-prefetch.tsx", {
+    ...searchMocks(ran),
+    ...foundTitle,
+    "@/lib/debrid/playback-preparation": { prepareCachedDebridStreams: async () => {} },
+  });
+  h.run(() => h.exports.VoyagePrefetch({ meta: movie }));
+  await flushPromises();
+  assert.deepEqual(ran, [FOUND]);
+  assert.equal(pickerCache.peekPickerCache(movie)?.foundImdbId, FOUND);
+});
+
+test("a list refreshed in the player is marked with the id the title was found under", async () => {
+  pickerCache.clearPickerCache();
+  const ran: Array<string | null> = [];
+  const h = treeHarness("src/components/player/stream-switcher/use-switcher-refresh.ts", {
+    ...searchMocks(ran),
+    ...foundTitle,
+    "@/lib/streams/anime-identity": { buildStreamIdsWithIdentity: async () => [FOUND] },
+  });
+  h.run(() => h.exports.useSwitcherRefresh({ meta: rings, imdbId: FOUND, active: true }));
+  await flushPromises();
+  assert.deepEqual(ran, [FOUND]);
+  assert.equal(pickerCache.peekPickerCache(rings)?.foundImdbId, FOUND);
 });
 
 test("an addon that takes any id is still asked with the title's own one", async () => {

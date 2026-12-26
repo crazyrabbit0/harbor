@@ -43,6 +43,10 @@ test("a title is looked up by name when no installed addon streams its own id", 
   assert.equal(titleLookupNeeded(title({ type: "movie" }), [imdbStreams, catalogOnly]), true);
 });
 
+test("nothing is looked up when no addon is there to use the answer", () => {
+  assert.equal(titleLookupNeeded(title(), []), false);
+});
+
 test("a title whose own id an addon streams keeps that id", () => {
   assert.equal(titleLookupNeeded(title(), [imdbStreams, ownStreams]), false);
 });
@@ -157,6 +161,16 @@ test("a year is found wherever the release text carries it", () => {
   }
   assert.equal(pickImdbByTitle(dune, "Dune", "Dec 2000"), "tt0142032");
   assert.equal(pickImdbByTitle(dune, "Dune", 2000 as never), "tt0142032");
+});
+
+test("a number that is no year does not count as one", () => {
+  const dune = [{ id: "tt1160419", name: "Dune", releaseInfo: "2021" }];
+  for (const text of ["1080", "2160", "1440 2021"]) {
+    assert.equal(pickImdbByTitle(dune, "Dune", text), "tt1160419", text);
+  }
+  const classic = [{ id: "tt0000001", name: "Carmencita", releaseInfo: "1894" }];
+  assert.equal(pickImdbByTitle(classic, "Carmencita", "1894"), "tt0000001");
+  assert.equal(pickImdbByTitle(classic, "Carmencita", "1994"), null);
 });
 
 test("without a year only a single exact name match is trusted", () => {

@@ -1413,8 +1413,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     prefetchDurationSec: jumpDigitsShown ? snap.durationSec : 0,
   });
   const adSegments = useAdSegments(
-    src.meta.id,
-    src.imdbId ?? null,
+    src,
     playStreamRef,
     playUrl,
     withinAdWindow(src.meta) || settings.adSkipEnabled,

@@ -8,6 +8,7 @@ import {
   getPickerCache,
   keepPrefetchedPickerCache,
   peekPickerCache,
+  pickerEntryFits,
   setPickerCache,
 } from "@/lib/picker-cache";
 import { getPlaybackPosition, usePlaybackFlag } from "@/lib/player/playback-clock";
@@ -16,6 +17,7 @@ import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input"
 import { runPipeline } from "@/lib/streams/pipeline";
 import { isPluginAddon, pluginCacheTokens } from "@/lib/streams/plugins";
 import { warmStreamUrl } from "@/lib/streams/preflight";
+import { imdbIdFoundByTitle } from "@/lib/streams/title-imdb-lookup";
 import type { RankedPicker } from "@/lib/streams/types";
 import type { PlayEpisode } from "@/lib/view";
 import { useAddons } from "@/views/play-picker/use-addons";
@@ -74,11 +76,12 @@ export function NextEpisodePrefetch({
     [allAddons, debrids, filterDisabled, strictMode],
   );
 
+  const foundImdbId = imdbIdFoundByTitle(meta, allAddons, imdb.id);
   const readyKey = `${meta.id}|${episode.season}:${episode.episode}|${pickerConfigHash}`;
   const peeked =
     streamIds && addons !== null && allAddons !== null ? peekPickerCache(meta, episode) : null;
   const cachedPicker =
-    peeked && peeked.configHash === pickerConfigHash && peeked.complete
+    peeked?.complete && pickerEntryFits(peeked, pickerConfigHash, foundImdbId)
       ? peeked.result.picker
       : null;
   const [fetchedReady, setFetchedReady] = useState<{ key: string; picker: RankedPicker } | null>(
@@ -89,7 +92,7 @@ export function NextEpisodePrefetch({
   useEffect(() => {
     if (!streamIds || addons === null || allAddons === null) return;
     keepPrefetchedPickerCache(meta, episode);
-    const cached = getPickerCache(meta, episode, pickerConfigHash);
+    const cached = getPickerCache(meta, episode, pickerConfigHash, foundImdbId);
     if (cached?.complete) return;
     const ac = new AbortController();
     const s = settingsRef.current;
@@ -114,7 +117,7 @@ export function NextEpisodePrefetch({
         if (ac.signal.aborted || r.picker.all.length === 0) return;
         stampAddonOrder(r.picker.all, r.raw.addon);
         // Without the plugins it is only a head start: the picker still asks them, so it is stored as incomplete.
-        setPickerCache(meta, episode, r, pickerConfigHash, everyAddon);
+        setPickerCache(meta, episode, r, pickerConfigHash, everyAddon, foundImdbId);
         setFetchedReady({ key: readyKey, picker: r.picker });
       })
       .catch(() => {});
@@ -130,6 +133,7 @@ export function NextEpisodePrefetch({
     filterDisabled,
     animeTitles,
     imdb.id,
+    foundImdbId,
     pickerConfigHash,
     readyKey,
   ]);

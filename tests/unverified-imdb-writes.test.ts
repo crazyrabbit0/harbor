@@ -5,6 +5,7 @@ import test from "node:test";
 import "./_localstorage-stub.ts";
 import type { DownloadItem } from "../src/lib/download/downloads-store.ts";
 import { downloadPlayerSrc } from "../src/lib/download/player-src.ts";
+import * as adFingerprint from "../src/lib/skip-intro/fingerprint.ts";
 import { flushPromises, hookHarness, loadModule } from "./helpers/hook-harness.ts";
 import { simklScrobbleHarness } from "./helpers/tracker-scrobble-harness.ts";
 import { ofType, treeHarness } from "./helpers/tree-render.ts";
@@ -56,6 +57,36 @@ test("a guessed IMDb id marks nothing as watched on a home server", async () => 
   assert.deepEqual(await homeServerWrites(false), []);
   assert.deepEqual(await homeServerWrites(true), ["watched"]);
   assert.deepEqual(await homeServerWrites(undefined), ["watched"]);
+});
+
+/** The title the player looks reported ads up under. */
+function adsLookedUpUnder(imdbIdVerified: boolean | undefined) {
+  let asked: string | undefined;
+  const fetchAdSegments = async (content: string) => {
+    asked = content;
+    return [];
+  };
+  const h = treeHarness(
+    "src/lib/skip-intro/index.ts",
+    { "./fingerprint": adFingerprint, "./adcorpus": { fetchAdSegments } },
+    { lenient: true },
+  );
+  const stream = { infoHash: "abc", fileIdx: 0 };
+  h.run(() =>
+    h.exports.useAdSegments(
+      { meta, imdbId: "tt9", imdbIdVerified },
+      stream,
+      "https://a.test",
+      true,
+    ),
+  );
+  return asked;
+}
+
+test("ads are looked up under the title's own id when its IMDb id was a guess", () => {
+  assert.equal(adsLookedUpUnder(false), meta.id);
+  assert.equal(adsLookedUpUnder(true), "tt9");
+  assert.equal(adsLookedUpUnder(undefined), "tt9");
 });
 
 test("a downloaded title keeps whether its IMDb id was a guess", () => {
