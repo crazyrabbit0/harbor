@@ -244,6 +244,35 @@ test("a refused extension action surfaces the server's reason", async () => {
   }
 });
 
+test("extension repositories come only from the user", async () => {
+  const added: string[] = [];
+  const panel = hookHarness(
+    "src/views/manga/manga-sources-panel/suwayomi/extension-repos.tsx",
+    "ExtensionRepos",
+    pickerMocks(makeT().t, {
+      "@/lib/manga/sources/suwayomi/provider": {
+        reposSupported: async () => true,
+        listExtensionRepos: async () => [],
+        addExtensionRepo: async (_config: unknown, url: string) => added.push(url),
+      },
+    }),
+  );
+  const render = () => nodes(panel.render({ config, onChanged: () => {} }));
+  render();
+  await settle();
+  const buttons = render().filter((n) => n.type === "button");
+  assert.deepEqual(buttons.map(text), ["Add"], "no repository is offered");
+  const input = render().find((n) => n.type === "input")!;
+  assert.equal(new URL(input.props.placeholder).host, "example.com");
+
+  input.props.onChange({ target: { value: "https://mine.test/index.min.json" } });
+  render()
+    .find((n) => n.type === "button")!
+    .props.onClick();
+  await settle();
+  assert.deepEqual(added, ["https://mine.test/index.min.json"]);
+});
+
 function joystick() {
   const frames: ((now: number) => void)[] = [];
   const pans: [number, number][] = [];
