@@ -347,7 +347,8 @@ fn cancellation_profile_isolation_and_removed_job_leave_originals_untouched() {
                 &uuid::Uuid::new_v4().to_string(),
                 || Ok(vec![]),
                 |_| {
-                    f.manager.remove(PROFILE, &f.job.id).unwrap();
+                    // A slow hash reports progress again, when the job is already gone.
+                    let _ = f.manager.remove(PROFILE, &f.job.id);
                 }
             )
             .unwrap_err(),
