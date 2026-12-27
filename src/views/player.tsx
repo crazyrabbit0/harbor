@@ -563,6 +563,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   const contentAdvisory = useContentAdvisory(
     settings.contentAdvisoryToast,
     resolvedImdbId,
+    src.imdbId ? src.imdbIdVerified : resolvedImdbVerified,
     src.url,
     playing,
   );

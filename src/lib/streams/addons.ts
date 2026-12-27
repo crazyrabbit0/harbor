@@ -138,17 +138,19 @@ export async function fetchAddonStreams(
     if (failures.some((f) => f.id === addonId)) return;
     failures.push({ id: addonId, name, code });
   };
-  // An addon asked with two ids only failed when neither of them brought streams.
+  // An addon asked with two ids only failed when neither brought streams; it may not know one of them.
   const resultsOf = (addon: Addon, asked: number) => {
     let open = asked;
     let brought = false;
-    let failed: { name: string; code: AddonFailureCode } | undefined;
-    return (name: string, { streams, failure }: AddonAnswer): void => {
+    let answered = false;
+    let failed: { name: string; code: AddonFailureCode; unknownId?: boolean } | undefined;
+    return (name: string, { streams, failure, unknownId }: AddonAnswer): void => {
       open -= 1;
       brought ||= streams.length > 0;
-      if (failure) failed ??= { name, code: failure };
-      if (open === 0 && !brought && failed)
-        noteFailure(addon.manifest.id, failed.name, failed.code);
+      if (!failure) answered = true;
+      else if (!failed || failed.unknownId) failed = { name, code: failure, unknownId };
+      if (open > 0 || brought || !failed || (answered && failed.unknownId)) return;
+      noteFailure(addon.manifest.id, failed.name, failed.code);
     };
   };
   for (let i = 0; i < addons.length; i++) {
@@ -423,7 +425,8 @@ function alternateStreamTypes(addon: Addon, type: string, id: string): string[] 
   return streamTypesAcceptingId(addon, id).filter((t) => t !== type);
 }
 
-type AddonAnswer = { streams: Stream[]; failure?: AddonFailureCode };
+/** `unknownId` marks a failure that only says the addon has nothing under the id. */
+type AddonAnswer = { streams: Stream[]; failure?: AddonFailureCode; unknownId?: boolean };
 
 async function fetchOne(
   addon: Addon,
@@ -441,9 +444,7 @@ async function fetchOne(
   // DNS-rebinding guard.
   const doFetch = isLocalNetworkUrl(base) ? safeFetchLocal : fetch;
 
-  const queryOnce = async (
-    t: string,
-  ): Promise<{ streams?: Stream[]; failure?: AddonFailureCode }> => {
+  const queryOnce = async (t: string): Promise<Partial<AddonAnswer>> => {
     const url = `${base}/stream/${t}/${id}.json`;
     const ac = new AbortController();
     let timedOut = false;
@@ -465,7 +466,7 @@ async function fetchOne(
       });
       if (!res.ok) {
         dwarn(`[addons] ${addon.manifest.name} returned ${res.status} for ${t}/${id}`);
-        return { failure: "http" };
+        return { failure: "http", unknownId: res.status === 404 };
       }
       const json = (await res.json()) as { streams?: RawStream[] };
       const list = json.streams ?? [];
@@ -511,7 +512,7 @@ async function fetchOne(
   };
 
   const primary = await queryOnce(type);
-  if (!primary.streams) return { streams: [], failure: primary.failure };
+  if (!primary.streams) return { ...primary, streams: [] };
   if (primary.streams.length > 0 || altTypes.length === 0) return { streams: primary.streams };
   const settled = await Promise.allSettled(altTypes.map((t) => queryOnce(t)));
   let failure: AddonFailureCode | undefined;

@@ -58,4 +58,7 @@ test("an addon's own page shows an id prefix that is written as text", () => {
       .filter((text) => typeof text === "string");
   assert.ok(shown("kitsu:").includes("kitsu:"));
   assert.ok(shown(["kitsu:", "mal:"]).includes("kitsu:, mal:"));
+  assert.ok(shown(["", "kitsu:"]).includes("kitsu:"));
+  assert.ok(shown("kitsu:").includes("ID prefixes"));
+  for (const blank of ["", [" "]]) assert.ok(!shown(blank).includes("ID prefixes"));
 });

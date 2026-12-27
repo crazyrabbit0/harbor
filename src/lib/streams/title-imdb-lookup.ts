@@ -26,7 +26,7 @@ function streamsOwnId(addon: Addon, meta: Meta): boolean {
     // The addon that listed the title is asked with the title's own id whatever its prefixes say.
     if (id === meta.addonOrigin?.id) return true;
     const prefixes = idPrefixList((named ? undefined : resource.idPrefixes) ?? idPrefixes);
-    return prefixes.some((prefix) => !!prefix && meta.id.startsWith(prefix));
+    return prefixes.some((prefix) => meta.id.startsWith(prefix));
   });
 }
 

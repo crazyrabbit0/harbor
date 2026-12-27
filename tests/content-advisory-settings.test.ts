@@ -251,8 +251,12 @@ test("the advisory hook fetches IMDb data only while enabled and starts a play k
     },
   });
   const useHook = h.exports.useContentAdvisory;
-  h.exports.useContentAdvisory = (args: [boolean, string | null, string, boolean]) =>
-    useHook(...args);
+  h.exports.useContentAdvisory = ([enabled, imdbId, srcKey, playing]: [
+    boolean,
+    string | null,
+    string,
+    boolean,
+  ]) => useHook(enabled, imdbId, true, srcKey, playing);
   const run = async (...args: [boolean, string | null, string, boolean]) => {
     h.render(args);
     await flushPromises();

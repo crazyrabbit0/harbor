@@ -97,7 +97,9 @@ export function useEpisodeNavigation(params: {
 
   const localShowKey = isLocalUrl(src.url)
     ? {
-        imdbId: src.imdbId ?? (src.meta.id.startsWith("tt") ? src.meta.id : null),
+        imdbId:
+          (src.imdbIdVerified === false ? null : src.imdbId) ??
+          (src.meta.id.startsWith("tt") ? src.meta.id : null),
         title: src.meta.name,
       }
     : null;

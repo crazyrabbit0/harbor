@@ -509,6 +509,37 @@ test("an addon asked with both ids only counts as failed when neither brought st
   }
 });
 
+test("an id the addon does not know is no failure when it answered the other one", async () => {
+  const own = `${rings.id}:1:3`;
+  const failed = async (ownStatus: number, imdbStatus: number) => {
+    const original = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const status = String(input).includes(own) ? ownStatus : imdbStatus;
+      if (status === 0) throw new TypeError("offline");
+      return new Response(status === 200 ? JSON.stringify({ streams: [] }) : "", { status });
+    }) as typeof fetch;
+    let failures: unknown;
+    try {
+      await fetchAddonStreams(
+        [anyId],
+        { type: "series", ids: [own, "tt7631058:1:3"], imdbByTitle: true },
+        new AbortController().signal,
+        undefined,
+        (progress) => (failures = progress.failures?.map((failure) => failure.code)),
+      );
+    } finally {
+      globalThis.fetch = original;
+    }
+    return failures;
+  };
+  assert.equal(await failed(404, 200), undefined);
+  assert.equal(await failed(200, 404), undefined);
+  assert.deepEqual(await failed(404, 404), ["http"]);
+  assert.deepEqual(await failed(500, 200), ["http"]);
+  assert.deepEqual(await failed(404, 0), ["unreachable"], "the real failure is told");
+  assert.deepEqual(await failed(0, 404), ["unreachable"], "the real failure is told");
+});
+
 test("an addon that writes its id prefix as text does not stop the search of the others", async () => {
   const text = {
     manifest: { ...anyId.manifest, id: "text", idPrefixes: "mx:" },
