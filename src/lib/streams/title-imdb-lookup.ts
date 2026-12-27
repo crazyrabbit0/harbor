@@ -1,3 +1,4 @@
+import { idPrefixList } from "@/lib/addon-id-prefixes";
 import type { Addon } from "@/lib/addons";
 import { lruGet, lruSet } from "@/lib/cache";
 import { hasEmbeddedStreams, isAddonNativeMeta, type Meta } from "@/lib/cinemeta";
@@ -24,10 +25,8 @@ function streamsOwnId(addon: Addon, meta: Meta): boolean {
     if ((named ? resource : resource.name) !== "stream") return false;
     // The addon that listed the title is asked with the title's own id whatever its prefixes say.
     if (id === meta.addonOrigin?.id) return true;
-    const prefixes = (named ? undefined : resource.idPrefixes) ?? idPrefixes;
-    return (
-      Array.isArray(prefixes) && prefixes.some((prefix) => !!prefix && meta.id.startsWith(prefix))
-    );
+    const prefixes = idPrefixList((named ? undefined : resource.idPrefixes) ?? idPrefixes);
+    return prefixes.some((prefix) => meta.id.startsWith(prefix));
   });
 }
 
@@ -62,17 +61,19 @@ export function pickImdbByTitle(
 ): string | null {
   const wanted = name.trim().toLowerCase();
   if (!wanted) return null;
-  const named = new Map<string, number | null>();
+  const named = new Map<string, Array<number | null>>();
   for (const entry of entries) {
     if (typeof entry?.id !== "string" || !/^tt\d+$/.test(entry.id)) continue;
     if (typeof entry.name !== "string" || entry.name.trim().toLowerCase() !== wanted) continue;
-    named.set(entry.id, yearOf(entry.releaseInfo));
+    named.set(entry.id, [...(named.get(entry.id) ?? []), yearOf(entry.releaseInfo)]);
   }
   const single = (ids: string[]) => (ids.length === 1 ? ids[0] : null);
   const year = yearOf(releaseInfo);
   if (year == null) return single([...named.keys()]);
   const yearsOff = (distance: number) =>
-    [...named].flatMap(([id, y]) => (y != null && Math.abs(y - year) === distance ? [id] : []));
+    [...named.keys()].filter((id) =>
+      named.get(id)?.some((y) => y != null && Math.abs(y - year) === distance),
+    );
   const exact = yearsOff(0);
   return single(exact.length > 0 ? exact : yearsOff(1));
 }

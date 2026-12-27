@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { AddonLogo, resolveAddonLogo } from "@/components/addon-logo";
 import addonBg from "@/assets/coastline.svg";
 import { setActiveAddon } from "@/lib/active-addon";
+import { idPrefixList } from "@/lib/addon-id-prefixes";
 import { manifestToConfigureUrl, manifestToShareUrl } from "@/lib/addon-store";
 import { categorizeAddon, isAdultAddon, type ResolvedAddon } from "@/lib/addons-store/store";
 import {
@@ -162,7 +163,7 @@ export function AddonDetail({
     .map(humanize)
     .join(", ");
   const types = (m?.types ?? []).map(humanize).join(", ");
-  const idPrefixes = m?.idPrefixes ?? [];
+  const idPrefixes = idPrefixList(m?.idPrefixes);
   const prefixValue =
     idPrefixes.slice(0, 3).join(", ") + (idPrefixes.length > 3 ? ` +${idPrefixes.length - 3}` : "");
   const catalogCount = m?.catalogs?.length ?? 0;

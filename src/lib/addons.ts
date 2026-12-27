@@ -1,4 +1,5 @@
 import { cachedAddonMeta, cachedCatalogRow, type CatalogLoad } from "@/lib/addon-catalog-cache";
+import { fitsIdPrefixes } from "@/lib/addon-id-prefixes";
 import { runLanes } from "@/lib/run-lanes";
 import { allowDirectHost, safeFetch as fetch } from "@/lib/safe-fetch";
 import type { AddonOrigin, Meta } from "./cinemeta";
@@ -113,17 +114,12 @@ export function addonAccepts(addon: Addon, resource: string, type: string, id: s
     return specific.some((r) => {
       const types = r.types ?? m.types ?? [];
       const typeOk = types.includes(type);
-      const prefixes = r.idPrefixes ?? m.idPrefixes;
-      const idOk = !prefixes || prefixes.length === 0 || prefixes.some((p) => id.startsWith(p));
-      return typeOk && idOk;
+      return typeOk && fitsIdPrefixes(r.idPrefixes ?? m.idPrefixes, id);
     });
   }
   if (!resources.some((r) => r === resource)) return false;
   if (!m.types || !m.types.includes(type)) return false;
-  if (m.idPrefixes && m.idPrefixes.length > 0 && !m.idPrefixes.some((p) => id.startsWith(p))) {
-    return false;
-  }
-  return true;
+  return fitsIdPrefixes(m.idPrefixes, id);
 }
 
 async function call<T>(path: string, body: object): Promise<T | null> {

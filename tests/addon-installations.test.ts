@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 import { isAdultText } from "../src/lib/addons-store/adult-filter.ts";
+import * as addonIdPrefixes from "../src/lib/addon-id-prefixes.ts";
 import type { Addon } from "../src/lib/addons.ts";
 
 function addon(transportUrl: string, id = "test.streams", adult = false): Addon {
@@ -44,6 +45,7 @@ async function catalog(local: Addon[], account: Addon[], adultsAllowed = false) 
     "@/lib/addons": { userAddons: async () => account },
     "@/lib/addon-store": { fetchInstalledAddons: async () => local },
     "@/lib/providers/stremio-addons": { listAddons: async () => ({ addons: [] }) },
+    "@/lib/addon-id-prefixes": addonIdPrefixes,
     "./adult-filter": { isAdultText },
     "./community": { fetchCommunityAddons: async () => [], fetchManifest: async () => null },
     "./curated": { CURATED_ADDONS: [] },

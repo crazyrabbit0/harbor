@@ -47,6 +47,7 @@ function addonsHarness(response) {
     "src/lib/streams/addons.ts",
     {
       ...shared,
+      "@/lib/addon-id-prefixes": load("src/lib/addon-id-prefixes.ts", {}),
       "@/lib/debug": { dlog() {}, dwarn() {} },
       "@/lib/fetch-fallback-policy": { isHarborFetchPolicyError: () => false },
       "./addon-detect": { ...detect, isAddonRanked: () => false, isStatusOnlyAddon: () => false },

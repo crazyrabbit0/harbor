@@ -12,18 +12,24 @@ import { fetchWatchedKeySet } from "@/lib/trakt/history";
 import { useTrakt } from "@/lib/trakt/provider";
 import type { PlayEpisode } from "@/lib/view";
 
+const NONE_SEEN: Set<string> = new Set();
+
 export function usePlayerWatched(params: {
   meta: Meta;
   authKey: string | null;
   imdbId: string | null;
+  imdbIdVerified: boolean | undefined;
   enabled: boolean;
 }): { watchedFor: (ep: PlayEpisode) => boolean } {
-  const { meta, authKey, imdbId, enabled } = params;
+  const { meta, authKey, enabled } = params;
+  const imdbId = params.imdbIdVerified === false ? null : params.imdbId;
   const { isConnected: traktConnected } = useTrakt();
   const { isConnected: simklConnected } = useSimkl();
   const manualWatchedVer = useSyncExternalStore(subscribeManualWatched, manualWatchedVersion);
   const [traktWatched, setTraktWatched] = useState<Set<string>>(() => new Set());
-  const [simklWatched, setSimklWatched] = useState<Set<string>>(() => new Set());
+  const [simklSeen, setSimklSeen] = useState({ title: "", episodes: NONE_SEEN });
+  const simklTitle = `${meta.id}|${imdbId ?? ""}`;
+  const simklWatched = simklSeen.title === simklTitle ? simklSeen.episodes : NONE_SEEN;
   const [stremioWatched, setStremioWatched] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
@@ -44,13 +50,14 @@ export function usePlayerWatched(params: {
     let cancelled = false;
     loadSimklWatchedMap()
       .then((m) => {
-        if (!cancelled) setSimklWatched(simklWatchedForId(m, imdbId, meta.id));
+        if (!cancelled)
+          setSimklSeen({ title: simklTitle, episodes: simklWatchedForId(m, imdbId, meta.id) });
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [enabled, simklConnected, meta.id, imdbId]);
+  }, [enabled, simklConnected, meta.id, imdbId, simklTitle]);
 
   useEffect(() => {
     if (!enabled || !authKey) return;
