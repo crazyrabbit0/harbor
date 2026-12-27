@@ -1,14 +1,6 @@
 const misc: Record<string, string> = {
   " · Series": " · Series",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Falta una clave de debrid (TorBox, Real-Debrid, etc.) o está vencida.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Agrega una clave de debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "· currently hidden": "· oculto actualmente",
-  "· Install a stream addon.": "· Instala un complemento de fuentes.",
-  "· No stream addon is installed yet.": "· Aún no hay ningún complemento de fuentes instalado.",
-  "· This title is too new and no source has it cached yet.":
-    "· Este título es demasiado reciente y ninguna fuente lo tiene aún en caché.",
   "'s setup page in Harbor's built-in browser. Pick your options. When you click Install on their page, Harbor catches the link automatically and updates the addon.":
     " abre su página de configuración en el navegador integrado de Harbor. Elige tus opciones. Cuando hagas clic en Instalar en su página, Harbor detectará el enlace automáticamente y actualizará el complemento.",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
@@ -44,8 +36,6 @@ const misc: Record<string, string> = {
   Alignment: "Alineación",
   AMC: "AMC",
   "AniList Comments": "Comentarios de AniList",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Las fuentes de anime suelen ser más abundantes con un complemento de fuentes que tenga configuración para anime. Asegúrate de tener uno instalado en Stremio.",
   "Anyone with the link can open this collection once your Harbor server is live.":
     "Cualquiera que tenga el enlace podrá abrir esta colección cuando tu servidor de Harbor esté activo.",
   Arabic: "Árabe",
@@ -487,8 +477,6 @@ const misc: Record<string, string> = {
   "Trending, in theaters, what's on every streamer.":
     "Tendencias, en cines y qué hay en cada servicio de streaming.",
   Troubleshooting: "Solución de problemas",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Intenta iniciar sesión en Stremio para que Harbor pueda usar tu colección de complementos. Los títulos antiguos o extranjeros suelen necesitar un complemento de debrid para encontrar alguna fuente.",
   "Tune picks": "Ajustar selecciones",
   "Tune your picks": "Ajustar tus selecciones",
   "Tune your Top Picks": "Ajustar tus mejores selecciones",
@@ -534,9 +522,6 @@ const misc: Record<string, string> = {
   War: "Guerra",
   "Watch Time": "Tiempo de visualización",
   "Watched on Trakt": "Visto en Trakt",
-  "We could not find a working stream": "No encontramos ninguna fuente que funcione",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "Harbor probó todas las fuentes disponibles para {title}{epSuffix} y ninguna funcionó. Los motivos más frecuentes son:",
   "We need to check your age before you sail ahead. Three quick questions a working adult would know in their sleep. Get them all right and the adult shelf opens.":
     "Necesitamos verificar tu edad antes de que sigas navegando. Son tres preguntas rápidas que cualquier adulto funcional respondería hasta dormido. Si aciertas todas, se abrirá la sección para adultos.",
   "Welcome aboard": "Te damos la bienvenida a bordo",

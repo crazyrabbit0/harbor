@@ -713,8 +713,6 @@ const sweep: Record<string, string> = {
     "Harbor создал аккаунт, но не вернул сессию. Попробуйте войти.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "Harbor будет использовать этот язык везде. Его можно сменить позже в настройках.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor перепробовал источники для {title} (всего: {n}), и ни один не заработал. Обычно это значит, что истёк ключ debrid, ещё не установлено Дополнение с потоками или это название нигде не закешировано.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harbor создавался на английском. Поддержка других языков неполная, поэтому ваши Дополнения обычно ловят то, что пропускают собственные фильтры Harbor. Если вы владеете другим языком и хотите помочь – исходный код открыт.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":

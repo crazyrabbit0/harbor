@@ -212,8 +212,6 @@ const settingsFill: Record<string, string> = {
   "If you were going to send something, send it to ElfHosted or Stremio above, or to one of the charities below. They all do more good with it.":
     "Si vous comptiez faire un don, faites-le à ElfHosted ou à Stremio ci-dessus, ou à l’une des associations caritatives ci-dessous. Votre argent sera plus utile dans tous les cas.",
   "If you would rather give it away": "Si vous préférez en faire don",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Inclut Comet, MediaFusion, AIOStreams, StremThru, Jackettio et bien plus, ainsi que les comptes TorBox et Usenet. Pas de Docker, pas de serveur, pas de configuration.",
   "Insecticide-treated nets. One of the most cost-effective interventions measured.":
     "Moustiquaires imprégnées d’insecticide. L’une des interventions les plus rentables jamais évaluées.",
   Interface: "Interface",

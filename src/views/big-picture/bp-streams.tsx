@@ -18,6 +18,7 @@ import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import type { ScoredStream } from "@/lib/streams/types";
 import { type PlayEpisode } from "@/lib/view";
+import { searchOutcome } from "@/views/play-picker/exhausted-words";
 import {
   anyStreamCached,
   debridBanner,
@@ -154,6 +155,8 @@ export function BpStreams({
   // offered them either.
   const localFiles = download || switching ? [] : s.localFiles;
   const homeServerCopies = download || switching ? [] : s.homeServerCopies;
+  const hasOwnCopy = localFiles.length > 0 || homeServerCopies.length > 0;
+  const found = s.result?.picker.all.length ?? 0;
   const homeServerHealth = useMediaServerHealth(s.homeServerConnections);
   const [homeServerError, setHomeServerError] = useState<string | null>(null);
   const [sourceKind, setSourceKind] = useState<BpSourceKind>(() => {
@@ -576,14 +579,17 @@ export function BpStreams({
       {play.debridDown && (
         <BpDebridDownDialog onTryAgain={play.dismissDebridDown} onBack={onClose} />
       )}
-      {s.noSources && localFiles.length === 0 && homeServerCopies.length === 0 && (
-        <BpNoSourcesDialog title={meta.name} onClose={onClose} />
-      )}
-      {play.autoExhausted && !s.noSources && !play.debridDown && (
+      {s.noSources && !hasOwnCopy && <BpNoSourcesDialog title={meta.name} onClose={onClose} />}
+      {play.autoExhausted && !s.noSources && !play.debridDown && (found > 0 || !hasOwnCopy) && (
         <BpAutoExhaustedDialog
           title={meta.name}
           episode={episode}
-          triedCount={play.autoTriedCount}
+          outcome={searchOutcome(s, s.result, {
+            tried: play.autoTriedCount,
+            found,
+            addonCount: s.addonQuorum.queriedAddonIds.length,
+            debridCount: s.debrids.length,
+          })}
           onBrowse={play.browseManually}
           onBack={onClose}
         />

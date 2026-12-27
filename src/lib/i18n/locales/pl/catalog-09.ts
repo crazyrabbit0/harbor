@@ -92,8 +92,6 @@ const catalog09: Record<string, string> = {
     "Powiadomienie otrzyma tylko pierwsze {max} z wymienionych osób.",
   "Only the primary profile can edit other profiles.":
     "Tylko profil główny może edytować inne profile.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Wyłącz tę opcję tylko wtedy, gdy masz już zainstalowany dodatek z metadanymi, taki jak AIOMetadata lub AIOStreams. Bez niego tytuły i kolekcje mogą otwierać się jako zupełnie puste. Dane Cinemeta mogą się dezaktualizować i oznaczać wydane odcinki jako TBA, dlatego warto ją zastąpić.",
   "Only when I press play": "Tylko po naciśnięciu przycisku odtwarzania",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "Tylko Ty możesz zobaczyć swoich znajomych, odznaki, aktywność i komentarze. Twoja nazwa i awatar pozostają widoczne.",

@@ -35,8 +35,6 @@ const misc: Record<string, string> = {
   Adult: "Erwachsene",
   Alignment: "Ausrichtung",
   "AniList Comments": "AniList-Kommentare",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Anime-Quellen bieten über ein Stream-Add-on mit Anime-Konfiguration meist mehr Inhalte. Stelle sicher, dass eines in Stremio installiert ist.",
   "Anyone with the link can open this collection once your Harbor server is live.":
     "Jeder mit dem Link kann diese Sammlung öffnen, sobald dein Harbor-Server online ist.",
   "Anything you install in Harbor pushes back to your Stremio account so it shows up on mobile too. Sign in via the avatar in the bottom-left of the sidebar.":
@@ -489,8 +487,6 @@ const misc: Record<string, string> = {
     "„Im Trend“ verfolgt den Zuwachs an Sternen über deine Harbor-Besuche hinweg. Öffne die Add-on-Seite morgen erneut, dann erscheinen hier die größten Aufsteiger.",
   "Trending, in theaters, what's on every streamer.":
     "Trends, Kinofilme und Inhalte aller Streamingdienste.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Versuche, dich bei Stremio anzumelden, damit Harbor deine Add-on-Sammlung verwenden kann. Für ältere oder ausländische Titel brauchst du oft ein Debrid-Add-on, um überhaupt etwas zu finden.",
   "Tune picks": "Empfehlungen anpassen",
   "Tune your Top Picks": "Deine Top-Empfehlungen anpassen",
   "Tune your picks": "Empfehlungen anpassen",
@@ -519,9 +515,6 @@ const misc: Record<string, string> = {
   War: "Krieg",
   "Watch Time": "Wiedergabezeit",
   "Watched on Trakt": "Auf Trakt angesehen",
-  "We could not find a working stream": "Wir konnten keinen funktionierenden Stream finden",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "Harbor hat alle verfügbaren Quellen für {title}{epSuffix} geprüft. Keine ließ sich abspielen. Die häufigsten Gründe:",
   "We need to check your age before you sail ahead. Three quick questions a working adult would know in their sleep. Get them all right and the adult shelf opens.":
     "Wir müssen dein Alter überprüfen, bevor du weitersegeln kannst. Drei kurze Fragen, deren Antworten jeder berufstätige Erwachsene im Schlaf kennt. Beantworte alle richtig, um den Erwachsenenbereich zu öffnen.",
   "Welcome aboard": "Willkommen an Bord",
@@ -584,14 +577,6 @@ const misc: Record<string, string> = {
   "{count} picks ready": "{count} ausgewählte Titel bereit",
   "{name}'s {sub}": "{sub} von {name}",
   "{subtitle} · ranked by current popularity": "{subtitle} · nach aktueller Beliebtheit sortiert",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Ein Debrid-Schlüssel (TorBox, Real-Debrid usw.) fehlt oder ist abgelaufen.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Füge einen Debrid-Schlüssel hinzu (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon.": "· Installiere ein Stream-Add-on.",
-  "· No stream addon is installed yet.": "· Es ist noch kein Stream-Add-on installiert.",
-  "· This title is too new and no source has it cached yet.":
-    "· Dieser Titel ist zu neu und noch bei keiner Quelle im Cache verfügbar.",
   "· currently hidden": "· derzeit ausgeblendet",
 };
 

@@ -302,8 +302,6 @@ const settingsFill: Record<string, string> = {
     "Debridgeを含む{n}個のアドオンを運用します。TorBoxとUsenetのアカウントも付属するため、debridサービスを別途購入する必要はありません。",
   "Try it for ${n}": "${n}で試す",
   "Hide this": "非表示",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Comet、MediaFusion、AIOStreams、StremThru、Jackettioなどに加え、TorBoxとUsenetのアカウントも含まれます。Dockerもサーバーも設定も不要です。",
   "Support Harbor": "Harborを支援",
   "Who keeps this running": "運営を支えているのは",
   "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":

@@ -298,14 +298,6 @@ const catalog: Record<string, string> = {
   "{word} {n} seconds. Hold for options#one": "{word} {n} detik. Tahan untuk opsi#one",
   "{word} {n}s · hold for options": "{word} {n} dtk · tahan untuk opsi",
   "{w} wins, {n} nominations": "{w} kemenangan, {n} nominasi",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Kunci debrid (TorBox, Real-Debrid, dll.) tidak ada atau sudah kedaluwarsa.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Tambahkan kunci debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon.": "· Instal addon stream.",
-  "· No stream addon is installed yet.": "· Belum ada addon stream yang terinstal.",
-  "· This title is too new and no source has it cached yet.":
-    "· Judul ini terlalu baru dan belum ada sumber yang menyimpannya di cache.",
   "· currently hidden": "· saat ini disembunyikan",
   "· {n} nom": "· {n} nominasi",
   "· {n} noms": "· {n} nominasi",

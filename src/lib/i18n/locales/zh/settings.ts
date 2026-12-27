@@ -353,8 +353,6 @@ const settings: Record<string, string> = {
   "Edit custom theme": "编辑自定义主题",
   "Edit hover style": "编辑悬停样式",
   "Home Rail Settings": "首页内容栏设置",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Stremio 选择器布局中每个来源描述的显示长度。“完整”会保留插件发送的全部内容，这对 AIOStreams 和其他自定义格式非常重要。",
   "How often the profile screen appears when you have more than one profile.":
     "拥有多个个人资料时，个人资料界面的显示频率。",
   "How you appear in Watch Together, sessions, and chat. Sits on top of your Stremio account.":

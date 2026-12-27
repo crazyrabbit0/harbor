@@ -85,8 +85,6 @@ const catalog11: Record<string, string> = {
   "Try deploy again": "다시 배포",
   "Try it": "사용해 보기",
   "Try it for ${n}": "${n}에 체험하기",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Harbor에서 애드온 모음을 사용할 수 있도록 Stremio에 로그인해 보세요. 오래되었거나 해외 작품은 보통 debrid 애드온이 있어야 검색됩니다.",
   "Trying source {n}": "소스 {n} 시도 중",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
@@ -136,8 +134,6 @@ const catalog11: Record<string, string> = {
     "영화, 시리즈, 에피소드에 Trakt 댓글 섹션을 표시하려면 켜세요.",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "큰 화면으로 읽는 동안 페이지를 넘기고 확대/축소하며 모드를 전환하세요.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "이 옵션을 끄면 Cinemeta를 완전히 제외하고 AIOMetadata 또는 AIOStreams 같은 자체 메타데이터 애드온만 사용합니다. Cinemeta의 정보가 오래되어 이미 공개된 에피소드를 TBA로 표시할 수 있습니다. 메타데이터 애드온을 설치하지 않았다면 켜 두세요. 끄면 콘텐츠의 상세 정보가 표시되지 않습니다.",
   "Turn this on to arm the four rules below.": "아래 네 가지 규칙을 활성화하려면 이 옵션을 켜세요.",
   "Turn {name} off": "{name} 끄기",
   "Turn {name} on": "{name} 켜기",
@@ -555,9 +551,6 @@ const catalog11: Record<string, string> = {
   "Watchlist only": "관심 목록만",
   "Watchlist shows only saved titles": "관심 목록에 저장된 작품만 표시",
   "Ways to add an eBook source": "eBook 소스 추가 방법",
-  "We could not find a working stream": "작동하는 스트림을 찾지 못했습니다",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "Harbor가 {title}{epSuffix}의 모든 소스를 확인했지만 재생할 수 있는 소스가 없습니다. 주된 원인은 다음과 같습니다.",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "@{handle} 사용자를 찾을 수 없습니다. 핸들이 변경되었거나 프로필이 삭제되었을 수 있습니다.",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":

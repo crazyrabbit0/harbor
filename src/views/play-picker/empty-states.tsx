@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
 import type { Rejection } from "@/lib/streams/trust";
+import { unansweredWords } from "./exhausted-words";
 import { groupRejections } from "./picker-utils";
 
 export function EmptyState({
@@ -31,24 +32,24 @@ export function NoSourcesState({
   addonCount,
   streamIds,
   isAnime,
+  onBrowseAddons,
 }: {
   addonCount: number;
   streamIds: string[];
   isAnime: boolean;
+  onBrowseAddons: (() => void) | null;
 }) {
   const t = useT();
   const isWeb = typeof window !== "undefined" && !("__TAURI_INTERNALS__" in window);
   const tip = isAnime
     ? t(
-        "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.",
+        "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed.",
       )
     : isWeb
       ? t(
           "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.",
         )
-      : t(
-          "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.",
-        );
+      : t("Older or foreign titles often need another stream addon to find anything.");
   return (
     <div className="rounded-3xl border border-edge-soft/70 bg-canvas/80 px-9 py-11">
       <div className="flex flex-col items-center gap-5 text-center">
@@ -61,11 +62,32 @@ export function NoSourcesState({
             : t("Harbor queried {n} addons and got nothing back", { n: addonCount })}
         </h2>
         <p className="max-w-md text-[13.5px] leading-relaxed text-ink-muted">{tip}</p>
+        {onBrowseAddons && (
+          <button
+            onClick={onBrowseAddons}
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-ink px-5 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            {t("Browse addons")}
+            <ArrowRight size={14} strokeWidth={2.2} />
+          </button>
+        )}
         <p className="text-[10.5px] font-mono uppercase tracking-[0.18em] text-ink-subtle/70">
           {t("Tried IDs: {ids}", { ids: streamIds.slice(0, 3).join(" · ") })}
           {streamIds.length > 3 ? t(" · +{n} more", { n: streamIds.length - 3 }) : ""}
         </p>
       </div>
+    </div>
+  );
+}
+
+/** Nothing came while an addon could not be reached or read: Harbor cannot say that there is nothing. */
+export function UnansweredState({ down }: { down: string[] }) {
+  const t = useT();
+  const { headline, words } = unansweredWords(t, down);
+  return (
+    <div className="flex flex-col items-center gap-4 rounded-3xl border border-edge-soft/70 bg-canvas/80 px-9 py-11 text-center">
+      <h2 className="font-display text-[28px] leading-tight text-ink">{headline}</h2>
+      <p className="max-w-md text-[13.5px] leading-relaxed text-ink-muted">{words}</p>
     </div>
   );
 }

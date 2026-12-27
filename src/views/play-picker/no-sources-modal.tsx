@@ -1,10 +1,12 @@
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
 import { useViewActions } from "@/lib/view";
+import { useBrowseAddons } from "./use-browse-addons";
 
 export function NoSourcesConfiguredModal({ meta }: { meta: Meta }) {
   const t = useT();
-  const { goBack, setView, openSettings } = useViewActions();
+  const { goBack, openSettings } = useViewActions();
+  const browseAddons = useBrowseAddons();
   const title = meta.name ?? t("this title");
   return (
     <main className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-black px-6">
@@ -21,19 +23,15 @@ export function NoSourcesConfiguredModal({ meta }: { meta: Meta }) {
             { title },
           )}
         </p>
-        <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-ink-muted">
-          <li>{t("· Install a stream addon.")}</li>
-          <li>
-            {t("· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).")}
-          </li>
-        </ul>
         <div className="mt-7 flex flex-col gap-2.5">
-          <button
-            onClick={() => setView("addons")}
-            className="flex h-11 items-center justify-center rounded-full bg-ink text-[14px] font-semibold text-canvas transition-opacity hover:opacity-90"
-          >
-            {t("Browse addons")}
-          </button>
+          {browseAddons && (
+            <button
+              onClick={browseAddons}
+              className="flex h-11 items-center justify-center rounded-full bg-ink text-[14px] font-semibold text-canvas transition-opacity hover:opacity-90"
+            >
+              {t("Browse addons")}
+            </button>
+          )}
           <button
             onClick={() =>
               openSettings("streaming", { tab: "services", anchor: "Debrid services" })

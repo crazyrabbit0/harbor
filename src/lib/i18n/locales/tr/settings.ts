@@ -1507,8 +1507,6 @@ const settings: Record<string, string> = {
   "In a watch party of {count}": "{count} kişilik Birlikte İzle oturumunda",
   "In scene": "Sahnede",
   "In your queue": "Kuyruğunuzda",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Comet, MediaFusion, AIOStreams, StremThru, Jackettio ve daha fazlasının yanı sıra TorBox ve Usenet hesapları da dahildir. Docker yok, sunucu yok, yapılandırma yok.",
   "Injected into a fixed-position layer above the app (pointer-events disabled by default). Wrap in a div with pointer-events:auto to make it interactive.":
     "Uygulamanın üzerinde sabit konumlu bir katmana eklenir (pointer-events varsayılan olarak devre dışıdır). Etkileşimli hâle getirmek için pointer-events:auto özelliğine sahip bir div içine alın.",
   "Insecticide-treated nets. One of the most cost-effective interventions measured.":

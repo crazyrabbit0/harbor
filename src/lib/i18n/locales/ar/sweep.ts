@@ -663,8 +663,6 @@ const sweep: Record<string, string> = {
     "أنشأ Harbor حسابك لكنه لم يُرجع جلسة. جرّب تسجيل الدخول بدلًا من ذلك.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "سيستخدم Harbor هذه اللغة في كل مكان. يمكنك تغييرها لاحقًا من الإعدادات.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "جرّب Harbor {n} من المصادر لـ {title} ولم يعمل أي منها. عادةً يعني ذلك أن مفتاح debrid قد انتهت صلاحيته، أو لم تُثبّت أي إضافة بث بعد، أو لا يوجد تخزين مؤقت لهذا العنوان في أي مكان.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "بُني Harbor بالإنجليزية. دعم اللغات المتعددة جزئي، لذا تلتقط إضافاتك عادةً ما تفوته مرشحات Harbor نفسها. إذا كنت تتحدث لغة أخرى وتريد المساعدة، فالمصدر مفتوح.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":

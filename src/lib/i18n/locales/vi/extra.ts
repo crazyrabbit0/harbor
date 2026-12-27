@@ -401,8 +401,6 @@ const extra: Record<string, string> = {
   "How dark the gradient behind the featured title on Home is. 100% is the classic look; lower it to let more of the artwork show through.":
     "Độ tối của dải màu chuyển tiếp phía sau tựa phim nổi bật trên Trang chủ. 100% là giao diện cổ điển; giảm xuống để hình minh họa hiện rõ hơn.",
   "How keys behave during playback.": "Cách các phím hoạt động trong khi phát.",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Lượng nội dung mô tả của mỗi nguồn được hiển thị trong bố cục chọn nguồn Stremio. Đầy đủ sẽ giữ lại mọi nội dung mà tiện ích bổ sung gửi, điều này quan trọng với AIOStreams và các định dạng tùy chỉnh khác.",
   "How often the profile screen appears when you have more than one profile.":
     "Tần suất hiển thị màn hình hồ sơ khi bạn có nhiều hồ sơ.",
   "How Play works": "Cách nút Phát hoạt động",

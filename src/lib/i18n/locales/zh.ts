@@ -1,5 +1,6 @@
 import uiFallback from "./ui-fallback";
 import playOrders from "./zh/play-orders";
+import pickerWords from "./zh/picker-words";
 import gameRomLibrary from "./zh/game-rom-library";
 import gameNotes from "./zh/game-notes";
 import gameLibraryRefinements from "./zh/game-library-refinements";
@@ -360,6 +361,7 @@ const zh: Record<string, string> = {
   ...gameRomLibrary,
   ...gameNotes,
   ...playOrders,
+  ...pickerWords,
 };
 
 export default zh;

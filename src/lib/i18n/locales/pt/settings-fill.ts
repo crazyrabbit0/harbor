@@ -310,8 +310,6 @@ const settingsFill: Record<string, string> = {
     "{n} addons gerenciados para você, com Debridge incluído: contas TorBox e Usenet, sem precisar comprar outro serviço de debrid.",
   "Try it for ${n}": "Experimente por ${n}",
   "Hide this": "Ocultar",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Inclui Comet, MediaFusion, AIOStreams, StremThru, Jackettio e outros, além de contas TorBox e Usenet. Sem Docker, servidor ou configuração.",
   "Support Harbor": "Apoiar o Harbor",
   "Who keeps this running": "Quem mantém tudo funcionando",
   "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":

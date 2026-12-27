@@ -347,33 +347,18 @@ const misc: Record<string, string> = {
     "Versões limpas para este título ainda são escassas. Confirme o nome do arquivo e o tamanho antes de reproduzir.",
   "Show everything anyway": "Mostrar tudo mesmo assim",
   "No source returned a stream": "Nenhuma fonte retornou um stream",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Fontes de anime costumam ser mais ricas com um addon de streaming que tenha configuração de anime. Certifique-se de que um deles esteja instalado no Stremio.",
   "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
     "Na web, o Harbor só consegue acessar addons que permitem acesso pelo navegador. Para títulos ainda não lançados, geralmente nenhuma fonte existe ainda.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Tente entrar no Stremio para que o Harbor possa usar sua coleção de addons. Títulos antigos ou estrangeiros geralmente precisam de um addon debrid para encontrar algo.",
   "Strict filters dropped everything": "Filtros rígidos eliminaram tudo",
   "Search wider": "Ampliar busca",
   "Wide search · still empty": "Busca ampla · ainda vazia",
   "Not out yet": "Ainda não lançado",
   "Filters off · still empty": "Filtros desativados · ainda vazio",
   "This source": "Esta fonte",
-  "We could not find a working stream": "Não encontramos um stream funcionando",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "O Harbor testou todas as fontes disponíveis para {title}{epSuffix}, mas nenhuma funcionou. Os motivos mais comuns são:",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Uma chave debrid (TorBox, Real-Debrid, etc.) está ausente ou expirada.",
-  "· No stream addon is installed yet.": "· Nenhum addon de streaming foi instalado ainda.",
-  "· This title is too new and no source has it cached yet.":
-    "· Este título é muito novo e nenhuma fonte o tem em cache ainda.",
   "Browse streams manually": "Navegar pelos streams manualmente",
   "Send a bug report": "Enviar um relatório de bug",
   "Debrid is down": "O Debrid está fora do ar",
   "No streaming sources yet": "Ainda sem fontes de streaming",
-  "· Install a stream addon.": "· Instale um addon de streaming.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Adicione uma chave debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "Browse addons": "Navegar pelos addons",
   seeders: "seeders",
   "this title": "este título",

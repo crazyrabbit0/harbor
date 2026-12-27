@@ -169,8 +169,6 @@ const catalog06: Record<string, string> = {
   "Harbor theme": "Motyw Harbor",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "Harbor dopasowuje do dźwięku czas wyświetlania niesynchronizowanych napisów zewnętrznych. Funkcja działa w odtwarzaczu mpv i nie zmienia osadzonych ścieżek, ponieważ są już zsynchronizowane.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor wypróbował {n} źródeł dla „{title}”, ale żadnego nie udało się odtworzyć. Zwykle oznacza to, że klucz debrid wygasł, nie zainstalowano jeszcze dodatku ze strumieniami albo ten tytuł nie jest nigdzie zapisany w pamięci podręcznej.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor używa ffmpeg do konwertowania strumieni na formaty obsługiwane przez telewizory. Wystarczy jednorazowa instalacja, a Harbor wykryje go automatycznie.",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
@@ -474,8 +472,6 @@ const catalog06: Record<string, string> = {
     "Określa, jak długo trzeba przytrzymać kierunek, zanim zacznie się powtarzać.",
   "How loud the interface sounds are.": "Głośność dźwięków interfejsu.",
   "How many films?": "Ile filmów?",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Ilość opisu każdego źródła wyświetlana w układzie selektora Stremio. Opcja „Pełny” zachowuje całą treść przesłaną przez dodatek, co ma znaczenie w przypadku AIOStreams i innych formatów niestandardowych.",
   "How much the surface blurs what is behind it.":
     "Stopień rozmycia elementów znajdujących się za powierzchnią.",
   "How much theme color the surface carries.": "Intensywność koloru motywu na powierzchni.",
@@ -673,8 +669,6 @@ const catalog06: Record<string, string> = {
   "In {providers}": "W {providers}",
   "In-app browser": "Przeglądarka w aplikacji",
   Inactive: "Nieaktywny",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Obejmuje Comet, MediaFusion, AIOStreams, StremThru, Jackettio i inne dodatki, a także konta TorBox i Usenet. Bez Dockera, serwera ani konfiguracji.",
   "Increase interface scale": "Zwiększ skalę interfejsu",
   "Increase progress": "Zwiększ postęp",
   "Increase {name}": "Zwiększ {name}",

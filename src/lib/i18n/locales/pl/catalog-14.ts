@@ -253,8 +253,6 @@ const catalog14: Record<string, string> = {
   "Try deploy again": "Spróbuj wdrożyć ponownie",
   "Try it": "Wypróbuj",
   "Try it for ${n}": "Wypróbuj za ${n}",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Zaloguj się do Stremio, aby Harbor mógł korzystać z Twojej kolekcji dodatków. Starsze lub zagraniczne tytuły często wymagają dodatku debrid, aby cokolwiek znaleźć.",
   "Trying source {n}": "Próba źródła {n}",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
@@ -304,8 +302,6 @@ const catalog14: Record<string, string> = {
     "Włącz tę opcję, aby wyświetlać sekcję komentarzy Trakt przy filmach, serialach i odcinkach.",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "Przewracaj strony, powiększaj i przełączaj tryby podczas czytania na dużym ekranie.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Wyłącz tę opcję, aby całkowicie usunąć Cinemeta i korzystać wyłącznie z własnych dodatków z metadanymi, takich jak AIOMetadata lub AIOStreams. Dane Cinemeta mogą się zdezaktualizować i oznaczać już wydane odcinki jako TBA. Pozostaw tę opcję włączoną, chyba że masz zainstalowany dodatek z metadanymi, w przeciwnym razie tytuły nie będą miały szczegółowych informacji.",
   "Turn this on to arm the four rules below.":
     "Włącz tę opcję, aby aktywować cztery poniższe reguły.",
   "Turn {name} off": "Wyłącz {name}",

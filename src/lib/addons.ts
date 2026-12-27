@@ -156,8 +156,13 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   window.addEventListener("harbor:addons-changed", invalidateUserAddons);
 }
 
-// Shared per authKey for 60 s; failures are not cached and each caller gets its own array copy.
+/** The account's addons, empty when it does not answer. */
 export async function userAddons(authKey: string): Promise<Addon[]> {
+  return (await askUserAddons(authKey)) ?? [];
+}
+
+// Null when the account does not answer. Shared per authKey for 60 s, failures excepted; each caller gets its own copy.
+export async function askUserAddons(authKey: string): Promise<Addon[] | null> {
   const hit = userAddonsCache.get(authKey);
   if (hit && Date.now() - hit.t < USER_ADDONS_TTL_MS) return [...hit.addons];
   let pending = userAddonsInflight.get(authKey);
@@ -182,7 +187,7 @@ export async function userAddons(authKey: string): Promise<Addon[]> {
     pending = request;
   }
   const addons = await pending;
-  return addons ? [...addons] : [];
+  return addons ? [...addons] : null;
 }
 
 export async function setUserAddons(authKey: string, addons: Addon[]): Promise<boolean> {

@@ -305,8 +305,6 @@ const settingsFill: Record<string, string> = {
     "{n} tiện ích bổ sung được vận hành sẵn cho bạn, kèm Debridge: tài khoản TorBox và Usenet, nên không cần mua riêng dịch vụ debrid.",
   "Try it for ${n}": "Dùng thử với giá ${n}",
   "Hide this": "Ẩn mục này",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Bao gồm Comet, MediaFusion, AIOStreams, StremThru, Jackettio và nhiều tiện ích khác, cùng tài khoản TorBox và Usenet. Không cần Docker, máy chủ hay cấu hình.",
   "Support Harbor": "Hỗ trợ Harbor",
   "Who keeps this running": "Ai duy trì dịch vụ này",
   "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":

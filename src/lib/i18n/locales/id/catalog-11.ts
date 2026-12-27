@@ -49,8 +49,6 @@ const catalog: Record<string, string> = {
   "Try deploy again": "Coba deploy lagi",
   "Try it": "Coba",
   "Try it for ${n}": "Coba seharga ${n}",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Coba masuk ke Stremio agar Harbor dapat menggunakan koleksi addon Anda. Judul lama atau asing sering kali memerlukan addon debrid untuk menemukan hasil.",
   "Trying source {n}": "Mencoba sumber {n}",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
@@ -102,8 +100,6 @@ const catalog: Record<string, string> = {
     "Aktifkan untuk menampilkan bagian komentar Trakt pada film, acara, dan episode.",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "Balik halaman, perbesar, dan ganti mode saat Anda membaca di layar besar.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Nonaktifkan ini untuk menghapus Cinemeta sepenuhnya dan hanya menggunakan addon metadata Anda sendiri, seperti AIOMetadata atau AIOStreams. Cinemeta dapat kedaluwarsa dan menampilkan episode yang sudah dirilis sebagai TBA. Biarkan aktif kecuali Anda telah memasang addon metadata, atau judul tidak akan memiliki detail.",
   "Turn this on to arm the four rules below.":
     "Aktifkan ini untuk mengaktifkan empat aturan di bawah.",
   "Turn {name} off": "Nonaktifkan {name}",
@@ -547,9 +543,6 @@ const catalog: Record<string, string> = {
   "Watchlist only": "Hanya daftar tontonan",
   "Watchlist shows only saved titles": "Daftar tontonan hanya menampilkan judul tersimpan",
   "Ways to add an eBook source": "Cara menambahkan sumber eBook",
-  "We could not find a working stream": "Kami tidak dapat menemukan stream yang berfungsi",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "Harbor sudah memeriksa semua sumber yang tersedia untuk {title}{epSuffix}, tetapi tidak ada yang bisa diputar. Berikut penyebab paling umum:",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Kami tidak dapat menemukan siapa pun di @{handle}. Handle mungkin telah berubah atau profilnya telah dihapus.",
   "We couldn't find what you were looking for. The wire got snipped: either the page moved, the addon's offline, or something glitched on our end.":

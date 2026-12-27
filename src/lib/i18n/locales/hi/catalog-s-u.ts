@@ -2539,8 +2539,6 @@ const catalogSU: Record<string, string> = {
   "Try deploy again": "फिर डिप्लॉय करने की कोशिश करें",
   "Try it": "इसे आज़माएँ",
   "Try it for ${n}": "इसे ${n} में आज़माएँ",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Stremio में साइन इन करके देखें, ताकि Harbor आपके ऐडऑन संग्रह का इस्तेमाल कर सके। पुराने या विदेशी टाइटल के स्ट्रीम खोजने के लिए अक्सर डीब्रिड ऐडऑन की ज़रूरत पड़ती है।",
   "Trying source {n}": "स्रोत {n} आज़माया जा रहा है",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
@@ -2590,8 +2588,6 @@ const catalogSU: Record<string, string> = {
     "फ़िल्मों, शो और एपिसोड पर Trakt कमेंट सेक्शन दिखाने के लिए चालू करें।",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "बड़ी स्क्रीन पर पढ़ते समय पन्ने पलटें, ज़ूम करें और मोड बदलें।",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Cinemeta को पूरी तरह हटाने और केवल अपने मेटाडेटा ऐडऑन, जैसे AIOMetadata या AIOStreams, इस्तेमाल करने के लिए इसे बंद करें। Cinemeta पुराना पड़ सकता है और पहले ही रिलीज़ हो चुके एपिसोड को TBA दिखा सकता है। जब तक कोई मेटाडेटा ऐडऑन इंस्टॉल न हो, इसे चालू रखें, वरना शीर्षकों की कोई जानकारी नहीं होगी।",
   "Turn this on to arm the four rules below.": "नीचे दिए गए चार नियम सक्रिय करने के लिए इसे चालू करें।",
   "Turn {name} off": "{name} बंद करें",
   "Turn {name} on": "{name} चालू करें",

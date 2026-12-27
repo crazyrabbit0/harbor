@@ -1,5 +1,6 @@
 import uiFallback from "./ui-fallback";
 import playOrders from "./vi/play-orders";
+import pickerWords from "./vi/picker-words";
 import gameRomLibrary from "./vi/game-rom-library";
 import gameNotes from "./vi/game-notes";
 import gameLibraryRefinements from "./vi/game-library-refinements";
@@ -407,6 +408,7 @@ const vi: Record<string, string> = {
   ...gameRomLibrary,
   ...gameNotes,
   ...playOrders,
+  ...pickerWords,
 };
 
 export default vi;

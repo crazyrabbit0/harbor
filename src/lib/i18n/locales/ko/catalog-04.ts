@@ -788,8 +788,6 @@ const catalog04: Record<string, string> = {
   "Harbor theme": "Harbor 테마",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "Harbor가 외부 자막의 싱크를 오디오에 맞게 자동으로 조정합니다. mpv 플레이어에서 작동하며, 이미 동기화된 내장 트랙은 변경하지 않습니다.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor가 {title}에 대해 {n}개의 소스를 시도했지만 모두 재생되지 않았습니다. 일반적으로 디브리드 키가 만료되었거나, 스트림 애드온이 아직 설치되지 않았거나, 이 작품이 어디에도 캐시되지 않았다는 의미입니다.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor는 ffmpeg를 사용해 스트림을 TV에서 재생할 수 있는 형식으로 변환합니다. 한 번만 설치하면 Harbor가 자동으로 감지합니다.",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":

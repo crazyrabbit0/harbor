@@ -449,8 +449,6 @@ const extra: Record<string, string> = {
   "How dark the gradient behind the featured title on Home is. 100% is the classic look; lower it to let more of the artwork show through.":
     "ホームの注目タイトル背後にあるグラデーションの暗さです。100%が従来の表示です。値を下げるとアートワークがより見えるようになります。",
   "How keys behave during playback.": "再生中のキー操作を設定します。",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Stremioのソース選択レイアウトに、各ソースの説明をどこまで表示するかを設定します。「全文」ではアドオンから送られる内容をすべて保持します。AIOStreamsなどのカスタム形式では重要です。",
   "How often the profile screen appears when you have more than one profile.":
     "プロフィールが複数ある場合に、プロフィール画面を表示する頻度です。",
   "How Play works": "再生の仕組み",

@@ -1,7 +1,13 @@
 import { useMemo, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
-import { EmptyState, FilteredOutState, NoSourcesState, TheatresEmptyState } from "./empty-states";
+import {
+  EmptyState,
+  FilteredOutState,
+  NoSourcesState,
+  TheatresEmptyState,
+  UnansweredState,
+} from "./empty-states";
 import { SourceOutages } from "./source-outages";
 import type { usePipelineResult } from "./use-pipeline-result";
 
@@ -15,12 +21,15 @@ export function PickerEmptyLadder({
   streamIds,
   debridCount,
   addonCount,
+  noStreamAddon,
+  unreadAddons,
   allCount,
   rawCount,
   strictMode,
   forceShowAll,
   onOpenLibrarySettings,
   onOpenStreamingSettings,
+  onBrowseAddons,
   onShowAll,
   onSearchWider,
 }: {
@@ -30,13 +39,17 @@ export function PickerEmptyLadder({
   pipelineDone: boolean;
   streamIds: string[] | null;
   debridCount: number;
+  /** How many addons were asked. */
   addonCount: number;
+  noStreamAddon: boolean;
+  unreadAddons: boolean;
   allCount: number;
   rawCount: number;
   strictMode: boolean;
   forceShowAll: boolean;
   onOpenLibrarySettings: () => void;
   onOpenStreamingSettings: () => void;
+  onBrowseAddons: (() => void) | null;
   onShowAll: () => void;
   onSearchWider: () => void;
 }) {
@@ -69,9 +82,16 @@ export function PickerEmptyLadder({
     return trashRejections >= Math.max(3, Math.floor(rawCount * 0.5));
   }, [result, meta.type, meta.inTheaters, meta.releaseDate, allCount, rawCount]);
 
+  const down = [...new Set(result?.addonErrors?.map((e) => e.name))];
+  const unanswered = rawCount === 0 && (unreadAddons || down.length > 0);
+  const unequipped = (noStreamAddon || addonCount === 0) && rawCount === 0 && !unanswered;
+
   return (
     <>
       {addonsSettled && allCount === 0 && <SourceOutages />}
+      {addonsSettled && !!streamIds?.length && allCount === 0 && unanswered && (
+        <UnansweredState down={down} />
+      )}
       {addonsSettled && (!streamIds || streamIds.length === 0) && (
         <EmptyState
           message={t(
@@ -80,10 +100,24 @@ export function PickerEmptyLadder({
           action={{ label: t("Open Library settings"), onClick: onOpenLibrarySettings }}
         />
       )}
+      {addonsSettled && !!streamIds?.length && allCount === 0 && unequipped && (
+        <EmptyState
+          message={
+            noStreamAddon
+              ? t("No stream addon is installed.")
+              : t("No addon in use can find sources for this title.")
+          }
+          action={
+            onBrowseAddons ? { label: t("Browse addons"), onClick: onBrowseAddons } : undefined
+          }
+        />
+      )}
       {addonsSettled &&
         streamIds &&
         streamIds.length > 0 &&
         debridCount === 0 &&
+        !unanswered &&
+        !unequipped &&
         allCount === 0 && (
           <EmptyState
             message={t(
@@ -97,8 +131,11 @@ export function PickerEmptyLadder({
         streamIds.length > 0 &&
         allCount === 0 &&
         debridCount > 0 &&
-        rawCount === 0 && (
+        rawCount === 0 &&
+        !unanswered &&
+        !unequipped && (
           <NoSourcesState
+            onBrowseAddons={onBrowseAddons}
             addonCount={addonCount}
             streamIds={streamIds}
             isAnime={meta.id.startsWith("kitsu:") || meta.id.startsWith("mal:")}

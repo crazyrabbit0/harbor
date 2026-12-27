@@ -4,9 +4,12 @@ import { exitBigPicture } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
 import type { ScoredStream } from "@/lib/streams/types";
 import { type PlayEpisode, useViewActions } from "@/lib/view";
+import { exhaustedWords, type SearchOutcome } from "@/views/play-picker/exhausted-words";
 import { formatSize, streamSummaryParts } from "@/views/play-picker/picker-utils";
+import { useBrowseAddons } from "@/views/play-picker/use-browse-addons";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 function useSeededFocus(ref: React.RefObject<HTMLButtonElement | null>, onBack: () => void) {
@@ -205,9 +208,21 @@ export function BpDebridDownDialog({
   );
 }
 
+/** Leaves Big Picture for the addons. Null for whoever may not go there and on a TV, which has no such page. */
+function useLeaveForAddons(): (() => void) | null {
+  const browseAddons = useBrowseAddons();
+  if (!browseAddons || bpTvShell()) return null;
+  return () => {
+    SFX.click();
+    exitBigPicture();
+    browseAddons();
+  };
+}
+
 export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: () => void }) {
   const t = useBpT();
   const { openSettings } = useViewActions();
+  const browseAddons = useLeaveForAddons();
   const seedRef = useRef<HTMLButtonElement | null>(null);
   useSeededFocus(seedRef, onClose);
 
@@ -234,6 +249,17 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
       >
         {t("Back")}
       </button>
+      {browseAddons && (
+        <button
+          type="button"
+          data-bp-focusable
+          data-bp-chip
+          onClick={browseAddons}
+          className={BTN_QUIET}
+        >
+          {t("Browse addons")}
+        </button>
+      )}
       <button
         type="button"
         data-bp-focusable
@@ -254,13 +280,13 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
 export function BpAutoExhaustedDialog({
   title,
   episode,
-  triedCount,
+  outcome,
   onBrowse,
   onBack,
 }: {
   title: string;
   episode?: PlayEpisode;
-  triedCount: number;
+  outcome: SearchOutcome;
   onBrowse: () => void;
   onBack: () => void;
 }) {
@@ -270,27 +296,40 @@ export function BpAutoExhaustedDialog({
   const label = episode
     ? `${title} S${episode.imdbSeason ?? episode.season}E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`
     : title;
+  const { headline, words, reasons, addonsMayHelp } = exhaustedWords(t, {
+    title: label,
+    ...outcome,
+  });
+  const leaveForAddons = useLeaveForAddons();
+  const browseAddons = addonsMayHelp ? leaveForAddons : null;
+  const body = reasons.length > 0 ? [words, t("Often it is one of these:"), ...reasons] : [words];
 
   return (
-    <BpDialogShell
-      label={t("We could not find a working stream")}
-      title={t("We could not find a working stream")}
-      body={t(
-        "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.",
-        { n: triedCount, title: label },
+    <BpDialogShell label={headline} title={headline} body={body.join(" ")}>
+      {browseAddons && (
+        <button
+          ref={seedRef}
+          type="button"
+          data-bp-focusable
+          data-bp-chip
+          data-bp-autofocus="true"
+          onClick={browseAddons}
+          className={BTN_LOUD}
+        >
+          {t("Browse addons")}
+        </button>
       )}
-    >
       <button
-        ref={seedRef}
+        ref={browseAddons ? undefined : seedRef}
         type="button"
         data-bp-focusable
         data-bp-chip
-        data-bp-autofocus="true"
+        data-bp-autofocus={browseAddons ? undefined : "true"}
         onClick={() => {
           SFX.click();
           onBrowse();
         }}
-        className={BTN_LOUD}
+        className={browseAddons ? BTN_QUIET : BTN_LOUD}
       >
         {t("Browse sources")}
       </button>

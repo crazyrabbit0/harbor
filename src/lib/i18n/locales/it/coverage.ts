@@ -82,8 +82,6 @@ const coverage: Record<string, string> = {
   "AniList Comments": "Commenti AniList",
   Animation: "Animazione",
   "Anime Expo": "Anime Expo",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Le fonti anime sono in genere più complete con un Add-on di streaming che ha una configurazione anime. Assicurati che ne sia installato uno in Stremio.",
   "Any model id from openrouter.ai/models works here, including :free variants.":
     "Qui funziona qualsiasi ID modello indicato su openrouter.ai/models, incluse le varianti :free.",
   "Apply and reload": "Applica e ricarica",

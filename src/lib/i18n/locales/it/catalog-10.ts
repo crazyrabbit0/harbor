@@ -972,14 +972,6 @@ const catalog10: Record<string, string> = {
     "{word} {n} secondo. Tieni premuto per le opzioni#one",
   "{word} {n}s · hold for options": "{word} {n} s · tieni premuto per le opzioni",
   "{w} wins, {n} nominations": "{w} vittorie, {n} candidature",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Manca una chiave debrid (TorBox, Real-Debrid, ecc.) oppure è scaduta.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Aggiungi una chiave debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
-  "· Install a stream addon.": "· Installa un Add-on di streaming.",
-  "· No stream addon is installed yet.": "· Non è ancora installato alcun Add-on di streaming.",
-  "· This title is too new and no source has it cached yet.":
-    "· Questo titolo è troppo recente e nessuna fonte lo ha ancora nella cache.",
   "· currently hidden": "· attualmente nascosto",
   "· {n} nom": "· {n} candidatura",
   "· {n} noms": "· {n} candidature",

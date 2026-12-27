@@ -377,33 +377,18 @@ const misc: Record<string, string> = {
     "لا تزال الإصدارات النظيفة لهذا العمل نادرة. تأكد من اسم الملف وحجمه قبل التشغيل.",
   "Show everything anyway": "إظهار كل شيء على أي حال",
   "No source returned a stream": "لم يرجع أي مصدر نتائج",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "غالبًا ما تكون مصادر الأنمي أغنى من خلال إضافة بث ذات إعدادات للأنمي. تأكد من تثبيت واحدة في Stremio.",
   "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
     "على الويب، لا يمكن لـ Harbor الوصول إلا إلى الإضافات التي تسمح بوصول المتصفح. بالنسبة للأعمال غير الصادرة، لا يوجد مصدر عادةً.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "حاول تسجيل الدخول إلى Stremio حتى يتمكن Harbor من استخدام مجموعة إضافاتك. غالبًا ما تحتاج الأعمال القديمة أو الأجنبية إلى إضافة debrid للعثور على أي شيء.",
   "Strict filters dropped everything": "الفلاتر الصارمة تجاهلت كل شيء",
   "Search wider": "بحث أوسع",
   "Wide search · still empty": "بحث واسع · لا يزال فارغًا",
   "Not out yet": "لم يصدر بعد",
   "Filters off · still empty": "الفلاتر متوقفة · لا يزال فارغًا",
   "This source": "هذا المصدر",
-  "We could not find a working stream": "لم نتمكن من العثور على مصدر يعمل",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "جرّب Harbor كل المصادر المتاحة لـ {title}{epSuffix} وتعذّر التشغيل من أيّ منها. إليك الأسباب الأكثر شيوعًا:",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· مفتاح debrid (TorBox، Real-Debrid، إلخ) مفقود أو منتهي الصلاحية.",
-  "· No stream addon is installed yet.": "· لم يتم تثبيت أي إضافة بث حتى الآن.",
-  "· This title is too new and no source has it cached yet.":
-    "· هذا العمل جديد جدًا ولم يقم أي مصدر بتخزينه مؤقتًا بعد.",
   "Browse streams manually": "تصفح المصادر يدويًا",
   "Send a bug report": "إرسال تقرير خطأ",
   "Debrid is down": "Debrid معطل",
   "No streaming sources yet": "لا توجد مصادر بث بعد",
-  "· Install a stream addon.": "· تثبيت إضافة بث.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· إضافة مفتاح debrid (TorBox، Real-Debrid، AllDebrid، Premiumize، Debrid-Link).",
   "Browse addons": "تصفح الإضافات",
   seeders: "مزوّدون (Seeders)",
   "this title": "هذا العنوان",

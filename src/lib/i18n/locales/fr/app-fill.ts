@@ -395,8 +395,6 @@ const appFill: Record<string, string> = {
   "On. New episodes grab themselves.":
     "Activé. Les nouveaux épisodes se récupèrent automatiquement.",
   "once every 14 days": "une fois tous les 14 jours",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Ne désactivez cette option que si vous avez déjà installé une extension de métadonnées, comme AIOMetadata ou AIOStreams. Sans cela, les titres et les collections peuvent s’ouvrir sur une page entièrement vide. Les données de Cinemeta peuvent ne plus être à jour et indiquer comme TBA des épisodes déjà sortis, d’où l’intérêt de le remplacer.",
   "Open in browser": "Ouvrir dans le navigateur",
   "Open manga": "Ouvrir le manga",
   "Open stream in browser": "Ouvrir le flux dans le navigateur",
@@ -652,8 +650,6 @@ const appFill: Record<string, string> = {
   "Tune anime": "Personnaliser les anime",
   "Turn on controller support to light up your inputs here.":
     "Activez la prise en charge des manettes pour voir vos commandes s’allumer ici.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Désactivez cette option pour supprimer complètement Cinemeta et utiliser uniquement vos propres extensions de métadonnées, comme AIOMetadata ou AIOStreams. Les données de Cinemeta peuvent devenir obsolètes et indiquer comme « à annoncer » des épisodes déjà sortis. Laissez cette option activée sauf si vous avez installé une extension de métadonnées, sinon les titres n’auront aucune information.",
   "TV uses wide rounded cards with the logo on the art, like a TV home screen. Poster is the classic grid.":
     "L’affichage TV utilise de larges vignettes arrondies, avec le logo sur l’illustration, comme sur l’écran d’accueil d’un téléviseur. L’affichage Affiche présente la grille classique.",
   "Two columns": "Deux colonnes",

@@ -369,8 +369,6 @@ const miscA: Record<string, string> = {
   "Anime is hidden": "Anime gizli",
   "Anime of the year": "Yılın animesi",
   "Anime only": "Yalnızca anime",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Anime yapılandırması olan bir yayın eklentisiyle genellikle daha fazla anime kaynağı bulunur. Böyle bir eklentinin Stremio'da yüklü olduğundan emin olun.",
   "Anime titles": "Anime adları",
   "Anime4K is tuned for drawn animation. Leave this on to skip live action, or turn it off to run it on everything you watch.":
     "Anime4K, çizilmiş animasyonlar için optimize edilmiştir. Canlı çekimlerde kullanmamak için bunu açık bırakın veya izlediğiniz her şeyde çalıştırmak için kapatın.",
@@ -1637,8 +1635,6 @@ const miscA: Record<string, string> = {
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "Harbor her yerde bu dili kullanır. Bunu daha sonra Ayarlar'dan değiştirebilirsiniz.",
   "Harbor theme": "Harbor teması",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor, {title} için {n} kaynak denedi ancak hiçbiri oynatılamadı. Bu genellikle debrid anahtarının süresinin dolduğu, henüz bir yayın eklentisinin yüklenmediği veya bu içeriğin hiçbir yerde önbelleğe alınmadığı anlamına gelir.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor, yayınları TV'lerin oynatabileceği biçimlere dönüştürmek için ffmpeg kullanır. Yalnızca bir kez yüklemeniz gerekir; Harbor yüklemeyi otomatik olarak algılar.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":

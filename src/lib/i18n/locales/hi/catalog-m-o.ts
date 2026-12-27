@@ -1105,8 +1105,6 @@ const catalogMO: Record<string, string> = {
   "Only the original sum borrowed": "केवल उधार ली गई मूल राशि",
   "Only the primary profile can edit other profiles.":
     "केवल प्राथमिक प्रोफ़ाइल अन्य प्रोफ़ाइलों में बदलाव कर सकती है।",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "इसे केवल तभी बंद करें जब आपने AIOMetadata या AIOStreams जैसा कोई मेटाडेटा ऐडऑन पहले से इंस्टॉल किया हो। इसके बिना शीर्षक और कलेक्शन पूरी तरह खाली खुल सकते हैं। Cinemeta का डेटा पुराना हो सकता है और रिलीज़ हो चुके एपिसोड को TBA दिखा सकता है, इसलिए इसे बदलने की ज़रूरत पड़ती है।",
   "Only when I press play": "केवल जब मैं प्ले दबाऊँ",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "केवल आप अपने दोस्तों, बैज, गतिविधि और टिप्पणियों को देख सकते हैं। आपका नाम और अवतार दिखाई देते रहेंगे।",

@@ -341,33 +341,18 @@ const misc: Record<string, string> = {
     "Чистых релизов для этого названия пока мало. Проверьте имя файла и размер перед воспроизведением.",
   "Show everything anyway": "Всё равно показать всё",
   "No source returned a stream": "Ни один источник не вернул поток",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "Источников аниме обычно больше через дополнение с потоками, у которого есть аниме-конфигурация. Убедитесь, что такое дополнение установлено в Stremio.",
   "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
     "В веб-версии Harbor доступны только дополнения, разрешающие доступ из браузера. Для ещё не вышедших названий источников обычно нет.",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Попробуйте войти в Stremio, чтобы Harbor мог использовать вашу коллекцию дополнений. Для старых или зарубежных названий обычно нужно дополнение дебрида.",
   "Strict filters dropped everything": "Строгие фильтры отсеяли всё",
   "Search wider": "Расширить поиск",
   "Wide search · still empty": "Расширенный поиск · всё равно пусто",
   "Not out yet": "Ещё не вышло",
   "Filters off · still empty": "Фильтры выключены · всё равно пусто",
   "This source": "Этот источник",
-  "We could not find a working stream": "Не удалось найти рабочий поток",
-  "Harbor checked every available source for {title}{epSuffix} and none of them played. The most common reasons:":
-    "Harbor проверил все доступные источники для «{title}»{epSuffix}, но запустить воспроизведение не удалось. Частые причины:",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Ключ дебрида (TorBox, Real-Debrid и т. д.) отсутствует или истёк.",
-  "· No stream addon is installed yet.": "· Не установлено ни одного дополнения с потоками.",
-  "· This title is too new and no source has it cached yet.":
-    "· Название слишком новое, ни один источник его ещё не закэшировал.",
   "Browse streams manually": "Выбрать поток вручную",
   "Send a bug report": "Отправить отчёт об ошибке",
   "Debrid is down": "Дебрид недоступен",
   "No streaming sources yet": "Пока нет источников потоков",
-  "· Install a stream addon.": "· Установите дополнение с потоками.",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· Добавьте ключ debrid (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).",
   "Browse addons": "Обзор дополнений",
   seeders: "сидеры",
   "this title": "это название",

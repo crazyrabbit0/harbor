@@ -371,8 +371,6 @@ const catalogGI: Record<string, string> = {
   "Harbor theme": "Harbor थीम",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "Harbor किसी भी बाहरी सबटाइटल के समय को आपके लिए ऑडियो से मिलाता है। यह mpv प्लेयर पर काम करता है और एम्बेडेड ट्रैक को नहीं बदलता, क्योंकि वे पहले से सिंक होते हैं।",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor ने {title} के लिए {n} स्रोत आज़माए, लेकिन उनमें से कोई भी नहीं चला। आम तौर पर इसका मतलब है कि डीब्रिड की एक्सपायर हो गई है, अभी कोई स्ट्रीम ऐडऑन इंस्टॉल नहीं है या यह टाइटल कहीं भी कैश नहीं है।",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor स्ट्रीम को ऐसे फ़ॉर्मैट में बदलने के लिए ffmpeg का उपयोग करता है जिन्हें TV पर चलाया जा सके। इसे केवल एक बार इंस्टॉल करना होता है और Harbor इसे अपने-आप पहचान लेगा।",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
@@ -698,8 +696,6 @@ const catalogGI: Record<string, string> = {
   "How loud the interface sounds are.": "इंटरफ़ेस की आवाज़ें कितनी तेज़ हैं।",
   "How many films?": "कितनी फ़िल्में?",
   "How many months the loan lasts": "लोन कितने महीनों तक चलेगा",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Stremio पिकर लेआउट हर स्रोत का कितना विवरण दिखाता है। पूर्ण विकल्प ऐडऑन से भेजी गई हर चीज़ रखता है, जो AIOStreams और दूसरे कस्टम फ़ॉर्मेट के लिए अहम है।",
   "How much the surface blurs what is behind it.": "सतह अपने पीछे की चीज़ों को कितना धुंधला करती है।",
   "How much theme color the surface carries.": "सतह में थीम का रंग कितना दिखता है।",
   "How often the profile screen appears when you have more than one profile.":
@@ -902,8 +898,6 @@ const catalogGI: Record<string, string> = {
   "In {providers}": "{providers} में",
   "In-app browser": "इन-ऐप ब्राउज़र",
   Inactive: "निष्क्रिय",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "इसमें Comet, MediaFusion, AIOStreams, StremThru, Jackettio और अन्य के साथ TorBox और Usenet अकाउंट भी शामिल हैं। Docker, सर्वर या कॉन्फ़िग की ज़रूरत नहीं।",
   "Increase interface scale": "इंटरफ़ेस स्केल बढ़ाएँ",
   "Increase progress": "प्रगति बढ़ाएँ",
   "Increase {name}": "{name} बढ़ाएँ",

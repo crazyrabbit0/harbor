@@ -134,8 +134,6 @@ const personalization: Record<string, string> = {
   "Only start the P2P engine when needed": "P2P motorunu yalnızca gerektiğinde başlat",
   "Only streams already in your debrid library.":
     "Yalnızca debrid kütüphanenizde bulunan yayınlar.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Bunu yalnızca AIOMetadata veya AIOStreams gibi bir meta veri eklentisi zaten yüklüyse kapatın. Böyle bir eklenti olmadan içerik ve koleksiyon sayfaları tamamen boş açılabilir. Cinemeta güncelliğini yitirip yayımlanmış bölümleri TBA olarak gösterebilir; bu nedenle değiştirilmesi önerilir.",
   "Open @{handle} profile": "@{handle} profilini aç",
   "Open BotFather": "BotFather'ı aç",
   "Open Cloudflare Workers": "Cloudflare Workers'ı aç",
@@ -1369,8 +1367,6 @@ const personalization: Record<string, string> = {
   "Turn on phone setup": "Telefonla kurulumu aç",
   "Turn on to show each episode's synopsis under the still.":
     "Her bölümün özetini bölüm karesinin altında göstermek için açın.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Cinemeta'yı tamamen devre dışı bırakıp yalnızca AIOMetadata veya AIOStreams gibi kendi meta veri eklentilerinizi kullanmak için bunu kapatın. Cinemeta güncelliğini yitirip yayımlanmış bölümleri TBA olarak gösterebilir. Bir meta veri eklentiniz yüklü değilse açık bırakın; aksi takdirde içeriklerin ayrıntıları gösterilmez.",
   "Turns off the fancy scaling and effects so video just plays. The lightest on your machine. Pick this if anything ever stutters or your fan screams.":
     "Video sorunsuz oynasın diye gelişmiş ölçekleme ve efektleri kapatır. Bilgisayarınızı en az yoran seçenektir. Görüntü takılıyorsa veya fanınız çok hızlanıyorsa bunu seçin.",
   "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":

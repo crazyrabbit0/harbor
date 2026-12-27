@@ -1111,8 +1111,6 @@ const settings: Record<string, string> = {
   "How far you can boost past 100 percent on the volume bar. Higher settings can get very loud.":
     "Legt fest, wie weit du die Lautstärke über 100 Prozent hinaus erhöhen kannst. Höhere Einstellungen können sehr laut werden.",
   "How keys behave during playback.": "Verhalten der Tasten während der Wiedergabe.",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Legt fest, wie viel von der Beschreibung jeder Quelle im Stremio-Auswahllayout angezeigt wird. „Vollständig“ behält alles bei, was das Add-on sendet. Das ist für AIOStreams und andere benutzerdefinierte Formate wichtig.",
   "How often the profile screen appears when you have more than one profile.":
     "Wie oft die Profilauswahl angezeigt wird, wenn du mehr als ein Profil hast.",
   "How posters appear as they load. Blur up looks smoothest; Fade is lighter on older or low-power devices; Instant turns it off.":
