@@ -622,13 +622,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "进入“漫画 > 设置来源 > 本地文件夹”，然后选择一个包含你已拥有漫画的文件夹（CBZ 文件或图片文件夹）。",
   "Native Title": "原文标题",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "在浏览器中打开 {url}。进入“扩展 / 浏览”区域，添加社区来源仓库，然后安装所需来源（有数百个可用）。Suwayomi 使用与 Mihon / Tachiyomi 生态相同的扩展仓库。",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "在浏览器中打开 {url}。进入“扩展 / 浏览”区域，添加社区来源仓库，然后安装所需来源。Suwayomi 使用与 Mihon / Tachiyomi 生态相同的扩展仓库。",
   "Press T to chat...": "按 T 键聊天…",
   "SIMKL rating picker": "SIMKL 评分选择器",
   "Sharing diagnostics": "共享诊断信息",
   "That font is {size} MB. Max is 4 MB.": "该字体大小为 {size} MB，上限为 4 MB。",
-  "This is how you get hundreds of community sources.": "这样即可获取数百个社区来源。",
   'Try a different spelling, a person\'s name, a year like "1972", or a genre like "Horror".':
     "请尝试其他拼写、人名、类似“1972”的年份或“Horror”这样的类型。",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':

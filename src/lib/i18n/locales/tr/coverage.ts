@@ -669,14 +669,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Manga > Kaynak ayarla > Yerel klasör bölümüne gidip sahibi olduğunuz mangaların bulunduğu bir klasörü seçin (CBZ dosyaları veya görsel klasörleri).",
   "Native Title": "Orijinal başlık",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "{url} adresini bir tarayıcıda açın. Uzantılar / Göz at bölümüne gidin, bir topluluk kaynak deposu ekleyin ve istediğiniz kaynakları kurun (yüzlerce seçenek vardır). Suwayomi, Mihon / Tachiyomi ekosistemiyle aynı uzantı depolarını kullanır.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "{url} adresini bir tarayıcıda açın. Uzantılar / Göz at bölümüne gidin, bir topluluk kaynak deposu ekleyin ve istediğiniz kaynakları kurun. Suwayomi, Mihon / Tachiyomi ekosistemiyle aynı uzantı depolarını kullanır.",
   "Press T to chat...": "Sohbet etmek için T'ye basın...",
   "SIMKL rating picker": "SIMKL puan seçici",
   "Sharing diagnostics": "Tanılama verileri paylaşılıyor",
   "That font is {size} MB. Max is 4 MB.": "Bu yazı tipi {size} MB. En fazla 4 MB olabilir.",
-  "This is how you get hundreds of community sources.":
-    "Yüzlerce topluluk kaynağına böyle erişirsiniz.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     '".{extension}" yazı tipi türü desteklenmiyor. TTF, OTF, WOFF veya WOFF2 kullanın.',
   "#1 this week": "Bu hafta 1. sırada",

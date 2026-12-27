@@ -647,6 +647,8 @@ const catalog: Record<string, string> = {
   "Exporting {done}/{total}…": "Mengekspor {done}/{total}…",
   "Extension dock": "Dok ekstensi",
   "Extension repositories": "Repositori ekstensi",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Tempel alamat file indeks repositori atau halaman GitHub-nya. Hanya tambahkan repositori yang Anda percayai.",
   Extensions: "Ekstensi",
   External: "Eksternal",
   "External site: {hostname}": "Situs eksternal: {hostname}",

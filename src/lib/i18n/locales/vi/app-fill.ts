@@ -464,8 +464,13 @@ const appFill: Record<string, string> = {
   "That does not look like a repository URL": "Đây có vẻ không phải là URL kho lưu trữ",
   "This server is too old to add repos from Harbor":
     "Máy chủ này quá cũ để thêm kho lưu trữ từ Harbor",
+  "Could not load this list.": "Không thể tải danh sách này.",
+  "The repository was added, but it brings no new extensions.":
+    "Đã thêm kho, nhưng kho không có tiện ích mở rộng mới nào.",
   "The server could not load that repository": "Máy chủ không thể tải kho lưu trữ đó",
   "Extension repositories": "Kho tiện ích mở rộng",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Dán địa chỉ tệp chỉ mục của kho hoặc trang GitHub của kho đó. Chỉ thêm những kho bạn tin cậy.",
   "Action failed": "Thao tác thất bại",
   "update available": "có bản cập nhật",
   "Update {name}": "Cập nhật {name}",
@@ -621,8 +626,6 @@ const appFill: Record<string, string> = {
   "Import JavaScript sources": "Nhập nguồn JavaScript",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
     "Đây là kho Tachiyomi / Mihon. Các tiện ích mở rộng này dành cho Android (APK), nên Harbor không thể chạy trực tiếp. Để dùng các nguồn này trên máy tính, hãy chạy máy chủ Suwayomi rồi kết nối Harbor với máy chủ đó trong mục Máy chủ.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Đây là kho Mangayomi. Tính năng nhập trực tiếp chưa được hỗ trợ. Để có danh mục lớn nhất hiện nay, hãy chạy máy chủ Suwayomi rồi kết nối Harbor với máy chủ đó trong mục Máy chủ.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Đây là kho Paperback (iOS) mà Harbor không thể sử dụng. Để dùng nguồn trên máy tính, hãy kết nối máy chủ Suwayomi trong mục Máy chủ.",
   "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":

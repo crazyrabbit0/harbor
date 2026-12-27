@@ -1243,14 +1243,13 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "मंगा > स्रोत सेट अप करें > लोकल फ़ोल्डर पर जाएँ और अपने पास मौजूद मंगा का फ़ोल्डर चुनें (CBZ फ़ाइलें या तस्वीरों के फ़ोल्डर)।",
   "Native Title": "मूल शीर्षक",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "{url} को ब्राउज़र में खोलें। एक्सटेंशन / ब्राउज़ सेक्शन में जाकर कोई कम्युनिटी स्रोत रिपॉज़िटरी जोड़ें, फिर अपने मनचाहे स्रोत इंस्टॉल करें (सैकड़ों उपलब्ध हैं)। Suwayomi उन्हीं एक्सटेंशन रिपॉज़िटरी का उपयोग करता है जिनका Mihon / Tachiyomi इकोसिस्टम करता है।",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "{url} को ब्राउज़र में खोलें। एक्सटेंशन / ब्राउज़ सेक्शन में जाकर कोई कम्युनिटी स्रोत रिपॉज़िटरी जोड़ें, फिर अपने मनचाहे स्रोत इंस्टॉल करें। Suwayomi उन्हीं एक्सटेंशन रिपॉज़िटरी का उपयोग करता है जिनका Mihon / Tachiyomi इकोसिस्टम करता है।",
   Override: "ओवरराइड",
   "Press T to chat...": "चैट के लिए T दबाएँ...",
   "SIMKL rating picker": "SIMKL रेटिंग चुनने का कंट्रोल",
   "Sharing diagnostics": "डायग्नोस्टिक जानकारी साझा करना",
   "That font is {size} MB. Max is 4 MB.": "इस फ़ॉन्ट का आकार {size} MB है। अधिकतम 4 MB है।",
-  "This is how you get hundreds of community sources.": "इस तरह आपको सैकड़ों कम्युनिटी स्रोत मिलते हैं।",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     'फ़ॉन्ट टाइप ".{extension}" सपोर्ट नहीं होता। TTF, OTF, WOFF या WOFF2 का इस्तेमाल करें।',
   "#1 this week": "इस हफ़्ते नंबर 1",

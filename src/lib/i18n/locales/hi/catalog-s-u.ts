@@ -1959,6 +1959,9 @@ const catalogSU: Record<string, string> = {
     "सर्वर URL, यूज़रनेम या पासवर्ड गलत है। प्लेलिस्ट संपादित करें और अपने प्रोवाइडर द्वारा भेजे गए क्रेडेंशियल फिर से जाँचें।",
   "The server answered with status {status}. Is that a streaming server?":
     "सर्वर ने {status} स्टेटस के साथ जवाब दिया। क्या यह स्ट्रीमिंग सर्वर है?",
+  "Could not load this list.": "यह लिस्ट लोड नहीं हो सकी।",
+  "The repository was added, but it brings no new extensions.":
+    "रिपॉज़िटरी जोड़ दी गई, लेकिन उससे कोई नया एक्सटेंशन नहीं मिला।",
   "The server could not load that repository": "सर्वर उस रिपॉज़िटरी को लोड नहीं कर सका",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "सर्वर तक पहुँचा जा सकता है, लेकिन वह कोई डेटा नहीं भेज रहा है। URL जाँचें या अपने प्रोवाइडर से संपर्क करें।",
@@ -2118,8 +2121,6 @@ const catalogSU: Record<string, string> = {
     "यह Mangayomi रेपो है, लेकिन इसके स्रोत Dart का उपयोग करते हैं या मंगा नहीं हैं, इसलिए Harbor उन्हें इंपोर्ट नहीं कर सकता।",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "यह Mangayomi रेपो है। Harbor इसके JavaScript स्रोतों को नेटिव रूप से चलाता है। इन स्रोतों को अपनी मंगा लाइब्रेरी में जोड़ने के लिए इंपोर्ट करें।",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "यह Mangayomi रेपो है। नेटिव इंपोर्ट अभी समर्थित नहीं है। अभी सबसे बड़ा कैटलॉग पाने के लिए Suwayomi सर्वर चलाएँ और सर्वर सेक्शन से Harbor को उससे कनेक्ट करें।",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "यह Paperback (iOS) रेपो है, जिसका Harbor उपयोग नहीं कर सकता। डेस्कटॉप स्रोतों के लिए सर्वर सेक्शन से Suwayomi सर्वर कनेक्ट करें।",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

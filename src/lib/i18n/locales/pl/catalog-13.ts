@@ -524,6 +524,9 @@ const catalog13: Record<string, string> = {
     "Adres URL serwera, nazwa użytkownika lub hasło są nieprawidłowe. Edytuj playlistę i ponownie sprawdź dane logowania otrzymane od dostawcy.",
   "The server answered with status {status}. Is that a streaming server?":
     "Serwer odpowiedział kodem stanu {status}. Czy to na pewno serwer strumieniowania?",
+  "Could not load this list.": "Nie udało się wczytać listy.",
+  "The repository was added, but it brings no new extensions.":
+    "Repozytorium zostało dodane, ale nie wnosi żadnych nowych rozszerzeń.",
   "The server could not load that repository": "Serwer nie mógł wczytać tego repozytorium",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "Serwer jest dostępny, ale nie przesyła żadnych danych. Sprawdź adres URL lub skontaktuj się z dostawcą.",
@@ -684,8 +687,6 @@ const catalog13: Record<string, string> = {
     "To repozytorium Mangayomi, ale jego źródła używają języka Dart albo nie zawierają mang, dlatego Harbor nie może ich zaimportować.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "To repozytorium Mangayomi. Harbor natywnie obsługuje zawarte w nim źródła JavaScript. Zaimportuj je, aby dodać te źródła do swojej biblioteki mangi.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "To repozytorium Mangayomi. Import natywny nie jest jeszcze obsługiwany. Aby uzyskać obecnie największy katalog, uruchom serwer Suwayomi i połącz z nim Harbor w sekcji Serwery.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "To repozytorium Paperback (iOS), z którego Harbor nie może korzystać. Aby używać źródeł na komputerze, połącz serwer Suwayomi w sekcji Serwery.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

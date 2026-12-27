@@ -98,8 +98,8 @@ const currentTail: Record<string, string> = {
     "아직 적합한 릴리스가 없습니다. 너무 최신 작품일 수 있습니다. Harbor 필터에서 다른 영화로 판단된 결과를 모두 제외했습니다.",
   "Not cached": "캐시되지 않음",
   "Not cached yet": "아직 캐시되지 않음",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "브라우저에서 {url}을(를) 여세요. Extensions / Browse 영역으로 이동하여 커뮤니티 소스 저장소를 추가한 다음 원하는 소스를 설치하세요. 수백 개의 소스를 이용할 수 있습니다. Suwayomi는 Mihon / Tachiyomi 생태계와 같은 확장 저장소를 사용합니다.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "브라우저에서 {url}을(를) 여세요. Extensions / Browse 영역으로 이동하여 커뮤니티 소스 저장소를 추가한 다음 원하는 소스를 설치하세요. Suwayomi는 Mihon / Tachiyomi 생태계와 같은 확장 저장소를 사용합니다.",
   "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Up to {count} files, 100 MB each.":
     "PNG, JPG, WebP, GIF, MP4, WebM, MOV. 최대 {count}개, 파일당 100MB.",
   "Paused on": "일시 정지된 기기",
@@ -138,8 +138,6 @@ const currentTail: Record<string, string> = {
   "Theme is missing a name.": "테마 이름이 없습니다.",
   "This file isn't a Harbor theme.": "Harbor 테마 파일이 아닙니다.",
   "This file isn't a readable theme.": "읽을 수 있는 테마 파일이 아닙니다.",
-  "This is how you get hundreds of community sources.":
-    "이 방법으로 수백 개의 커뮤니티 소스를 추가할 수 있습니다.",
   "This theme file is missing a name.": "이 테마 파일에 이름이 없습니다.",
   "This theme file is missing its colors.": "이 테마 파일에 색상 정보가 없습니다.",
   "This theme is missing a color ({color}).": "이 테마에 색상({color})이 없습니다.",

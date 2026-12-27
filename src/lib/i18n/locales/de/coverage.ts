@@ -668,14 +668,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Gehe zu Manga > Quelle einrichten > Lokaler Ordner und wähle einen Ordner mit Manga aus, die dir bereits gehören, entweder CBZ-Dateien oder Ordner mit Bildern.",
   "Native Title": "Originaltitel",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Öffne {url} in einem Browser. Gehe zum Bereich Erweiterungen / Durchsuchen, füge ein Community-Quellen-Repository hinzu und installiere anschließend die gewünschten Quellen. Es stehen Hunderte zur Verfügung. Suwayomi verwendet dieselben Erweiterungs-Repositorys wie das Mihon-/Tachiyomi-Ökosystem.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Öffne {url} in einem Browser. Gehe zum Bereich Erweiterungen / Durchsuchen, füge ein Community-Quellen-Repository hinzu und installiere anschließend die gewünschten Quellen. Suwayomi verwendet dieselben Erweiterungs-Repositorys wie das Mihon-/Tachiyomi-Ökosystem.",
   "SIMKL rating picker": "SIMKL-Bewertungsauswahl",
   "Sharing diagnostics": "Diagnosedaten teilen",
   "That font is {size} MB. Max is 4 MB.":
     "Diese Schriftart ist {size} MB groß. Maximal sind 4 MB erlaubt.",
-  "This is how you get hundreds of community sources.":
-    "So erhältst du Zugriff auf Hunderte Community-Quellen.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     "Der Schriftarttyp „.{extension}“ wird nicht unterstützt. Verwende TTF, OTF, WOFF oder WOFF2.",
   "#1 this week": "Nr. 1 diese Woche",

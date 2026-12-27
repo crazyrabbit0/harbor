@@ -191,13 +191,11 @@ const audit: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "انتقل إلى «المانغا > إعداد مصدر > مجلد محلي»، ثم اختر مجلد مانغا تملكه بالفعل، سواء كان يحتوي ملفات CBZ أو مجلدات صور.",
   "Native Title": "العنوان الأصلي",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "افتح {url} في متصفح. انتقل إلى قسم «الإضافات / تصفّح»، وأضف مستودع مصادر مجتمعيًا، ثم ثبّت المصادر التي تريدها، فهناك مئات المصادر. يستخدم Suwayomi مستودعات الإضافات نفسها في منظومة Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "افتح {url} في متصفح. انتقل إلى قسم «الإضافات / تصفّح»، وأضف مستودع مصادر مجتمعيًا، ثم ثبّت المصادر التي تريدها. يستخدم Suwayomi مستودعات الإضافات نفسها في منظومة Mihon / Tachiyomi.",
   "SIMKL rating picker": "منتقي تقييم SIMKL",
   "Sharing diagnostics": "مشاركة بيانات التشخيص",
   "That font is {size} MB. Max is 4 MB.": "حجم هذا الخط {size} ميغابايت. الحد الأقصى 4 ميغابايت.",
-  "This is how you get hundreds of community sources.":
-    "بهذه الطريقة تحصل على مئات المصادر المجتمعية.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     "نوع الخط «.{extension}» غير مدعوم. استخدم TTF أو OTF أو WOFF أو WOFF2.",
   "#1 this week": "الأول هذا الأسبوع",

@@ -171,6 +171,8 @@ const system: Record<string, string> = {
   "Could not update showcase": "无法更新展示作品",
   Reload: "重新加载",
   "This server is too old to add repos from Harbor": "此服务器版本过旧，无法通过 Harbor 添加仓库",
+  "Could not load this list.": "无法加载此列表。",
+  "The repository was added, but it brings no new extensions.": "仓库已添加，但没有带来新的扩展。",
   "The server could not load that repository": "服务器无法加载该仓库",
   "Action failed": "操作失败",
   "update available": "有可用更新",
@@ -313,8 +315,8 @@ const system: Record<string, string> = {
   "Write a scraper for any site, host it, and install it like any other plugin":
     "为任意网站编写抓取器，将其托管后像其他插件一样安装",
   "Write one JavaScript file": "编写一个 JavaScript 文件",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "在您的设备上安装所需来源（有数百个可用），然后添加其地址（例如",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "在您的设备上安装所需来源，然后添加其地址（例如",
   "under Your server above. Everything you enable there shows up here.":
     "位于上方的“您的服务器”下。您在那里启用的所有内容都会显示在这里。",
   "update to v{version}": "更新至 v{version}",

@@ -987,8 +987,8 @@ const coverage: Record<string, string> = {
     "Manga > Configura una sorgente > Cartella locale, quindi scegli una cartella di manga che già possiedi (file CBZ o cartelle di immagini).",
   "Message: {message}": "Messaggio: {message}",
   "Native Title": "Titolo originale",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Apri {url} in un browser. Vai alla sezione Estensioni / Esplora, aggiungi un repository di sorgenti della community, poi installa le sorgenti che desideri (ce ne sono centinaia). Suwayomi usa gli stessi repository di estensioni dell'ecosistema Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Apri {url} in un browser. Vai alla sezione Estensioni / Esplora, aggiungi un repository di sorgenti della community, poi installa le sorgenti che desideri. Suwayomi usa gli stessi repository di estensioni dell'ecosistema Mihon / Tachiyomi.",
   Override: "Sostituisci",
   "Path: {path}": "Percorso: {path}",
   "Platform: {platform}": "Piattaforma: {platform}",
@@ -998,8 +998,6 @@ const coverage: Record<string, string> = {
   "Staff pick": "Scelto dalla redazione",
   "That font is {size} MB. Max is 4 MB.":
     "Questo font occupa {size} MB. La dimensione massima è 4 MB.",
-  "This is how you get hundreds of community sources.":
-    "È così che puoi ottenere centinaia di sorgenti della community.",
   "Time: {time}": "Ora: {time}",
   "Title: {title}": "Titolo: {title}",
   "Unhandled promise rejection.": "Rifiuto di una Promise non gestito.",

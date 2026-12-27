@@ -666,14 +666,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "「マンガ」>「ソースを設定」>「ローカルフォルダー」を開き、所有しているマンガのフォルダー（CBZファイルまたは画像フォルダー）を選択します。",
   "Native Title": "原題",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "ブラウザーで{url}を開きます。「Extensions / Browse」に移動し、コミュニティのソースリポジトリを追加して、使いたいソースをインストールしてください（数百種類利用できます）。Suwayomiでは、Mihon / Tachiyomiエコシステムと同じ拡張機能リポジトリが使用されます。",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "ブラウザーで{url}を開きます。「Extensions / Browse」に移動し、コミュニティのソースリポジトリを追加して、使いたいソースをインストールしてください。Suwayomiでは、Mihon / Tachiyomiエコシステムと同じ拡張機能リポジトリが使用されます。",
   "Press T to chat...": "Tキーを押してチャット...",
   "SIMKL rating picker": "SIMKL評価ピッカー",
   "Sharing diagnostics": "診断情報を共有",
   "That font is {size} MB. Max is 4 MB.": "このフォントは{size} MBです。上限は4 MBです。",
-  "This is how you get hundreds of community sources.":
-    "この方法で数百種類のコミュニティソースを利用できます。",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     "フォント形式「.{extension}」には対応していません。TTF、OTF、WOFF、WOFF2のいずれかを使用してください。",
   "#1 this week": "今週第1位",

@@ -322,7 +322,7 @@ export type ExtensionRepo = { name: string; indexUrl: string; isLegacy: boolean 
 export async function gqlListExtensionRepos(client: SuwayomiClient): Promise<ExtensionRepo[]> {
   const data = await gql(client, `query { extensionStores { nodes { name indexUrl isLegacy } } }`);
   const nodes = data?.extensionStores?.nodes;
-  if (!Array.isArray(nodes)) return [];
+  if (!Array.isArray(nodes)) throw new Error("suwayomi_repos_unavailable");
   return nodes
     .filter((n: any) => n?.indexUrl)
     .map((n: any) => ({
@@ -332,15 +332,20 @@ export async function gqlListExtensionRepos(client: SuwayomiClient): Promise<Ext
     }));
 }
 
+/** The address the repository is kept under, null when refused; throws when the server does not answer. */
 export async function gqlAddExtensionRepo(
   client: SuwayomiClient,
   indexUrl: string,
-): Promise<boolean> {
+): Promise<string | null> {
   const q = `mutation($url: String!) {
     addExtensionStore(input: { indexUrl: $url }) { extensionStore { indexUrl } }
   }`;
-  const data = await gql(client, q, { url: indexUrl });
-  return !!data?.addExtensionStore?.extensionStore;
+  const data = await gqlMutation(client, q, { url: indexUrl }).catch((err: Error) => {
+    if (err.message === "suwayomi_graphql_unreachable") throw err;
+    return null;
+  });
+  const stored = data?.addExtensionStore?.extensionStore;
+  return stored ? String(stored.indexUrl) : null;
 }
 
 export async function gqlRemoveExtensionRepo(
@@ -351,12 +356,18 @@ export async function gqlRemoveExtensionRepo(
     removeExtensionStore(input: { indexUrl: $url }) { clientMutationId }
   }`;
   const data = await gql(client, q, { url: indexUrl });
-  return data != null;
+  return data?.removeExtensionStore != null;
 }
 
-export async function gqlFetchExtensions(client: SuwayomiClient): Promise<boolean> {
-  const data = await gql(client, `mutation { fetchExtensions(input: {}) { clientMutationId } }`);
-  return data != null;
+/** Reads every repository again and returns the addresses of those with extensions, null when that failed. */
+export async function gqlFetchExtensions(client: SuwayomiClient): Promise<Set<string> | null> {
+  const data = await gql(
+    client,
+    `mutation { fetchExtensions(input: {}) { extensions { storeIndexUrl } } }`,
+  );
+  const extensions = data?.fetchExtensions?.extensions;
+  if (!Array.isArray(extensions)) return null;
+  return new Set(extensions.map((e: any) => String(e?.storeIndexUrl)));
 }
 
 export async function gqlReposSupported(client: SuwayomiClient): Promise<boolean> {

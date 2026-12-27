@@ -287,14 +287,12 @@ const surfaces5: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Откройте «Манга > Настроить источник > Локальная папка» и выберите папку с принадлежащей вам мангой: файлами CBZ или папками с изображениями.",
   "Native Title": "Оригинальное название",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Откройте {url} в браузере. Перейдите в раздел «Расширения / Обзор», добавьте репозиторий источников сообщества, затем установите нужные источники, их доступны сотни. Suwayomi использует те же репозитории расширений, что и экосистема Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Откройте {url} в браузере. Перейдите в раздел «Расширения / Обзор», добавьте репозиторий источников сообщества, затем установите нужные источники. Suwayomi использует те же репозитории расширений, что и экосистема Mihon / Tachiyomi.",
   "SIMKL rating picker": "Выбор оценки SIMKL",
   "Sharing diagnostics": "Передача диагностических данных",
   "That font is {size} MB. Max is 4 MB.":
     "Размер этого шрифта составляет {size} МБ. Максимальный размер: 4 МБ.",
-  "This is how you get hundreds of community sources.":
-    "Так можно получить доступ к сотням источников сообщества.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     "Тип шрифта «.{extension}» не поддерживается. Используйте TTF, OTF, WOFF или WOFF2.",
   "#1 this week": "№ 1 на этой неделе",

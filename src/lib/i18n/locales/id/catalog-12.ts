@@ -472,8 +472,8 @@ const catalog: Record<string, string> = {
   "on disk": "di disk",
   "on the left, then": "di sebelah kiri, lalu",
   "on the {themeName} theme.": "pada tema {themeName}.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "di perangkat Anda, instal sumber yang Anda inginkan di dalamnya (tersedia ratusan), lalu tambahkan alamatnya (seperti",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "di perangkat Anda, instal sumber yang Anda inginkan di dalamnya, lalu tambahkan alamatnya (seperti",
   "once every 14 days": "setiap 14 hari sekali",
   optional: "opsional",
   "optional cover": "sampul opsional",

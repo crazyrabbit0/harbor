@@ -309,8 +309,8 @@ const manga: Record<string, string> = {
   like: "như",
   "list view": "chế độ xem danh sách",
   "matches every page image in order.": "khớp với mọi ảnh trang theo thứ tự.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "trên máy của bạn, cài đặt các nguồn mong muốn vào đó (có hàng trăm nguồn), rồi thêm địa chỉ của nó (như",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "trên máy của bạn, cài đặt các nguồn mong muốn vào đó, rồi thêm địa chỉ của nó (như",
   "optional cover": "ảnh bìa không bắt buộc",
   or: "hoặc",
   "page {n}": "trang {n}",

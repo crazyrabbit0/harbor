@@ -155,6 +155,8 @@ const catalog05: Record<string, string> = {
   "Exporting {done}/{total}…": "Eksportowanie {done}/{total}…",
   "Extension dock": "Panel rozszerzeń",
   "Extension repositories": "Repozytoria rozszerzeń",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Wklej adres pliku indeksu repozytorium lub jego strony na GitHubie. Dodawaj tylko zaufane repozytoria.",
   Extensions: "Rozszerzenia",
   External: "Zewnętrzne",
   "External site: {hostname}": "Witryna zewnętrzna: {hostname}",

@@ -363,8 +363,8 @@ const catalog12: Record<string, string> = {
   "on disk": "디스크에 있음",
   "on the left, then": "왼쪽에서 선택한 후:",
   "on the {themeName} theme.": "{themeName} 테마에서.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "사용자의 기기에서 실행하고, 원하는 소스를 그 안에 설치한 다음(수백 개 제공), 해당 주소를 추가하세요(예:",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "사용자의 기기에서 실행하고, 원하는 소스를 그 안에 설치한 다음, 해당 주소를 추가하세요(예:",
   "once every 14 days": "14일에 한 번",
   optional: "선택 사항",
   "optional cover": "선택적 표지",

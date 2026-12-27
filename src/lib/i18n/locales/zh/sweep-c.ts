@@ -69,6 +69,8 @@ const sweepC: Record<string, string> = {
   "Exporting {done}/{total}…": "正在导出 {done}/{total}…",
   "Extension dock": "扩展坞",
   "Extension repositories": "扩展仓库",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "粘贴仓库索引文件或其 GitHub 页面的地址。请仅添加你信任的仓库。",
   Extensions: "扩展",
   External: "外部",
   "External | {hostname}": "外部 | {hostname}",

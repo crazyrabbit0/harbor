@@ -672,14 +672,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Ve a Manga > Configurar una fuente > Carpeta local y elige una carpeta de manga que ya tengas (archivos CBZ o carpetas de imágenes).",
   "Native Title": "Título original",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Abre {url} en un navegador. Ve a la sección Extensiones / Explorar, agrega un repositorio comunitario de fuentes e instala las fuentes que quieras (hay cientos disponibles). Suwayomi utiliza los mismos repositorios de extensiones que el ecosistema de Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Abre {url} en un navegador. Ve a la sección Extensiones / Explorar, agrega un repositorio comunitario de fuentes e instala las fuentes que quieras. Suwayomi utiliza los mismos repositorios de extensiones que el ecosistema de Mihon / Tachiyomi.",
   Override: "Anular",
   "SIMKL rating picker": "Selector de calificación de SIMKL",
   "Sharing diagnostics": "Compartir diagnósticos",
   "That font is {size} MB. Max is 4 MB.": "Esa fuente ocupa {size} MB. El máximo es 4 MB.",
-  "This is how you get hundreds of community sources.":
-    "Así puedes obtener cientos de fuentes de la comunidad.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     'El tipo de fuente ".{extension}" no es compatible. Usa TTF, OTF, WOFF o WOFF2.',
   "#1 this week": "#1 esta semana",

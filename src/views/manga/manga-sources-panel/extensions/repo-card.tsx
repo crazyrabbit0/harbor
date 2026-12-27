@@ -28,12 +28,6 @@ function foreignMessage(kind: ForeignRepoKind, count: number, t: (s: string) => 
           "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.",
         ) + ` (${count})`
       );
-    case "mangayomi":
-      return (
-        t(
-          "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.",
-        ) + ` (${count})`
-      );
     case "paperback":
       return (
         t(

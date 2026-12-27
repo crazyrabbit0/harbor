@@ -290,6 +290,8 @@ const appFill: Record<string, string> = {
   "Exported {ok}, {fail} failed": "{ok} exportiert, {fail} fehlgeschlagen",
   "Exporting {done}/{total}…": "Export läuft: {done}/{total}…",
   "Extension repositories": "Erweiterungs-Repositories",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Füge die Adresse der Indexdatei eines Repositorys oder seiner GitHub-Seite ein. Füge nur Repositorys hinzu, denen du vertraust.",
   "Favorite Anime": "Lieblingsanime",
   "Favorite Characters": "Lieblingsfiguren",
   "Favorite Manga": "Lieblingsmanga",
@@ -882,6 +884,9 @@ const appFill: Record<string, string> = {
     "Die derzeit meistgesehenen Filme und Serien auf {name} in {region}.",
   "The primary manages profiles and can't be deleted. Transfer it here to delete the old one.":
     "Das primäre Profil verwaltet Profile und kann nicht gelöscht werden. Übertrage den Primärstatus hierher, um das alte zu löschen.",
+  "Could not load this list.": "Liste konnte nicht geladen werden.",
+  "The repository was added, but it brings no new extensions.":
+    "Das Repository wurde hinzugefügt, bringt aber keine neuen Erweiterungen mit.",
   "The server could not load that repository": "Der Server konnte dieses Repository nicht laden",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
     "Das Schiff segelt davon. Danke, dass du mit Harbor zugesehen hast. Jetzt ist es Zeit, auf die Erwachsenen zu hören.",
@@ -906,8 +911,6 @@ const appFill: Record<string, string> = {
     "Dies ist ein Mangayomi-Repository, aber seine Quellen verwenden Dart oder sind keine Manga-Quellen, daher kann Harbor sie nicht importieren.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Dies ist ein Mangayomi-Repository. Harbor führt dessen JavaScript-Quellen nativ aus. Importiere sie, um diese Quellen zu deiner Manga-Mediathek hinzuzufügen.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Dies ist ein Mangayomi-Repository. Der native Import wird noch nicht unterstützt. Für den derzeit größten Katalog kannst du einen Suwayomi-Server betreiben und Harbor im Bereich „Server“ damit verbinden.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Dies ist ein Paperback-Repository (iOS), das Harbor nicht verwenden kann. Verbinde für Desktop-Quellen im Bereich „Server“ einen Suwayomi-Server.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

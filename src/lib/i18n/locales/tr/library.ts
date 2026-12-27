@@ -459,8 +459,8 @@ const library: Record<string, string> = {
   like: "örneğin",
   "list view": "liste görünümü",
   "matches every page image in order.": "tüm sayfa görsellerini sırasıyla eşleştirir.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "bilgisayarınızda çalıştırın, istediğiniz kaynakları içine yükleyin (yüzlerce seçenek vardır), ardından adresini ekleyin (örneğin",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "bilgisayarınızda çalıştırın, istediğiniz kaynakları içine yükleyin, ardından adresini ekleyin (örneğin",
   "optional cover": "isteğe bağlı kapak",
   or: "veya",
   "page {n}": "sayfa {n}",

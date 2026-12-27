@@ -34,8 +34,8 @@ const catalog16: Record<string, string> = {
   "on disk": "na dysku",
   "on the left, then": "po lewej stronie, a następnie",
   "on the {themeName} theme.": "w motywie {themeName}.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "na swoim komputerze, zainstaluj w nim wybrane źródła (dostępne są setki), a następnie dodaj jego adres (np.",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "na swoim komputerze, zainstaluj w nim wybrane źródła, a następnie dodaj jego adres (np.",
   "once every 14 days": "raz na 14 dni",
   optional: "opcjonalnie",
   "optional cover": "opcjonalna okładka",
