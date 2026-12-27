@@ -204,27 +204,29 @@ export async function reposSupported(config: ServerConfig): Promise<boolean> {
 
 export async function listExtensionRepos(config: ServerConfig): Promise<ExtensionRepo[]> {
   const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") return [];
+  if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
   return gqlListExtensionRepos(client);
 }
 
-export async function addExtensionRepo(config: ServerConfig, url: string): Promise<void> {
+/** Adds a repository and says whether the server lists any extension from it, null when it could not say. */
+export async function addExtensionRepo(config: ServerConfig, url: string): Promise<boolean | null> {
   const indexUrls = extensionRepoUrls(url);
   if (indexUrls.length === 0) throw new Error("invalid_url");
   const client = configClient(config);
   if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
-  let added = false;
+  let stored: string | null = null;
   for (const indexUrl of indexUrls) {
-    added = await gqlAddExtensionRepo(client, indexUrl);
-    if (added) break;
+    stored = await gqlAddExtensionRepo(client, indexUrl);
+    if (stored) break;
   }
-  if (!added) throw new Error("repo_rejected");
-  await gqlFetchExtensions(client);
+  if (!stored) throw new Error("repo_rejected");
+  const listed = await gqlFetchExtensions(client);
+  return listed && listed.has(stored);
 }
 
 export async function removeExtensionRepo(config: ServerConfig, indexUrl: string): Promise<void> {
   const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") return;
-  await gqlRemoveExtensionRepo(client, indexUrl);
+  if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
+  if (!(await gqlRemoveExtensionRepo(client, indexUrl))) throw new Error("repo_not_removed");
   await gqlFetchExtensions(client);
 }

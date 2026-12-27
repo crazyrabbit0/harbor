@@ -506,6 +506,9 @@ const appFill: Record<string, string> = {
   "That does not look like a repository URL": "リポジトリのURLではないようです",
   "This server is too old to add repos from Harbor":
     "このサーバーは古すぎるため、Harborからリポジトリを追加できません",
+  "Could not load this list.": "リストを読み込めませんでした。",
+  "The repository was added, but it brings no new extensions.":
+    "リポジトリを追加しましたが、新しい拡張機能はありません。",
   "The server could not load that repository": "サーバーでこのリポジトリを読み込めませんでした",
   "Extension repositories": "拡張機能リポジトリ",
   "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":

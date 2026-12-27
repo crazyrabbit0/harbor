@@ -5,6 +5,7 @@ import {
   removeMangaSource,
   setActiveMangaSource,
 } from "@/lib/manga/sources";
+import { clearSuwayomiAuth } from "@/lib/manga/sources/suwayomi/auth-registry";
 import { normalizeSuwayomiBase } from "@/lib/manga/sources/suwayomi/base-url";
 import {
   SUWAYOMI_SERVERS_KEY,
@@ -99,6 +100,7 @@ export function addServer(
   };
   const rest = listServers().filter((s) => s.id !== id);
   if (!write([...rest, server])) return null;
+  if (!server.auth) clearSuwayomiAuth(clean);
   setActiveServer(id);
   const src = linkServerSource(server);
   if (src) setActiveMangaSource(src.id);
@@ -122,6 +124,7 @@ export function updateServer(
     auth: patch.auth === null ? undefined : normalizeAuth(patch.auth ?? current.auth),
   };
   if (!write(list.map((s) => (s.id === id ? next : s)))) return null;
+  if (!next.auth) clearSuwayomiAuth(next.baseUrl);
   const activeSrc = activeMangaSourceId();
   const stale = listMangaSources().filter(
     (s) => s.kind === "suwayomi" && sourceMatchesServer(s.baseUrl, current.baseUrl),

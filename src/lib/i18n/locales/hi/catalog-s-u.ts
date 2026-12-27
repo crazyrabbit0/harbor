@@ -1959,6 +1959,9 @@ const catalogSU: Record<string, string> = {
     "सर्वर URL, यूज़रनेम या पासवर्ड गलत है। प्लेलिस्ट संपादित करें और अपने प्रोवाइडर द्वारा भेजे गए क्रेडेंशियल फिर से जाँचें।",
   "The server answered with status {status}. Is that a streaming server?":
     "सर्वर ने {status} स्टेटस के साथ जवाब दिया। क्या यह स्ट्रीमिंग सर्वर है?",
+  "Could not load this list.": "यह लिस्ट लोड नहीं हो सकी।",
+  "The repository was added, but it brings no new extensions.":
+    "रिपॉज़िटरी जोड़ दी गई, लेकिन उससे कोई नया एक्सटेंशन नहीं मिला।",
   "The server could not load that repository": "सर्वर उस रिपॉज़िटरी को लोड नहीं कर सका",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "सर्वर तक पहुँचा जा सकता है, लेकिन वह कोई डेटा नहीं भेज रहा है। URL जाँचें या अपने प्रोवाइडर से संपर्क करें।",

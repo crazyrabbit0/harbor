@@ -524,6 +524,9 @@ const catalog13: Record<string, string> = {
     "Adres URL serwera, nazwa użytkownika lub hasło są nieprawidłowe. Edytuj playlistę i ponownie sprawdź dane logowania otrzymane od dostawcy.",
   "The server answered with status {status}. Is that a streaming server?":
     "Serwer odpowiedział kodem stanu {status}. Czy to na pewno serwer strumieniowania?",
+  "Could not load this list.": "Nie udało się wczytać listy.",
+  "The repository was added, but it brings no new extensions.":
+    "Repozytorium zostało dodane, ale nie wnosi żadnych nowych rozszerzeń.",
   "The server could not load that repository": "Serwer nie mógł wczytać tego repozytorium",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "Serwer jest dostępny, ale nie przesyła żadnych danych. Sprawdź adres URL lub skontaktuj się z dostawcą.",

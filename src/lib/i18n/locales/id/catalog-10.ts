@@ -519,6 +519,9 @@ const catalog: Record<string, string> = {
     "URL server, nama pengguna, atau kata sandi salah. Edit playlist dan periksa kembali kredensial yang dikirim penyedia Anda.",
   "The server answered with status {status}. Is that a streaming server?":
     "Server merespons dengan status {status}. Apakah itu server streaming?",
+  "Could not load this list.": "Gagal memuat daftar ini.",
+  "The repository was added, but it brings no new extensions.":
+    "Repositori telah ditambahkan, tetapi tidak membawa ekstensi baru.",
   "The server could not load that repository": "Server tidak dapat memuat repositori tersebut",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "Server dapat dijangkau, tetapi tidak mengirimkan data apa pun. Periksa URL atau hubungi penyedia Anda.",

@@ -464,6 +464,9 @@ const appFill: Record<string, string> = {
   "That does not look like a repository URL": "Đây có vẻ không phải là URL kho lưu trữ",
   "This server is too old to add repos from Harbor":
     "Máy chủ này quá cũ để thêm kho lưu trữ từ Harbor",
+  "Could not load this list.": "Không thể tải danh sách này.",
+  "The repository was added, but it brings no new extensions.":
+    "Đã thêm kho, nhưng kho không có tiện ích mở rộng mới nào.",
   "The server could not load that repository": "Máy chủ không thể tải kho lưu trữ đó",
   "Extension repositories": "Kho tiện ích mở rộng",
   "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":

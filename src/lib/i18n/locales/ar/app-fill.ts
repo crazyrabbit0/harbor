@@ -852,6 +852,9 @@ const appFill: Record<string, string> = {
   "That does not look like a repository URL": "لا يبدو هذا كعنوان URL لمستودع",
   "This server is too old to add repos from Harbor":
     "هذا الخادم قديم جدًا لإضافة المستودعات عبر Harbor",
+  "Could not load this list.": "تعذّر تحميل هذه القائمة.",
+  "The repository was added, but it brings no new extensions.":
+    "أُضيف المستودع، لكنه لا يوفر أي إضافات جديدة.",
   "The server could not load that repository": "تعذّر على الخادم تحميل ذلك المستودع",
   "Extension repositories": "مستودعات الإضافات",
   "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":

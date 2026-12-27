@@ -1196,6 +1196,9 @@ const personalization: Record<string, string> = {
     "Bir içeriğin meta verilerini diskte dosyanın yanına dışa aktarırken Harbor'ın her görsel için kullandığı indirme çözünürlüğü.",
   "The server answered with status {status}. Is that a streaming server?":
     "Sunucu {status} durumuyla yanıt verdi. Bu bir yayın sunucusu mu?",
+  "Could not load this list.": "Liste yüklenemedi.",
+  "The repository was added, but it brings no new extensions.":
+    "Depo eklendi, ancak yeni bir eklenti getirmiyor.",
   "The server could not load that repository": "Sunucu bu depoyu yükleyemedi",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
     "Gemi limandan ayrılıyor. Harbor ile izlediğiniz için teşekkürler, artık büyüklerinizi dinleme zamanı.",

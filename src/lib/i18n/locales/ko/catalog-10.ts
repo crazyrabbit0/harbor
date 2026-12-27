@@ -587,6 +587,9 @@ const catalog10: Record<string, string> = {
     "서버 URL, 사용자 이름 또는 비밀번호가 잘못되었습니다. 재생목록을 수정하고 제공업체에서 받은 인증 정보를 다시 확인하세요.",
   "The server answered with status {status}. Is that a streaming server?":
     "서버가 상태 {status}(으)로 응답했습니다. 스트리밍 서버가 맞나요?",
+  "Could not load this list.": "목록을 불러오지 못했습니다.",
+  "The repository was added, but it brings no new extensions.":
+    "저장소를 추가했지만 새로운 확장 프로그램이 없습니다.",
   "The server could not load that repository": "서버에서 해당 저장소를 불러오지 못했습니다",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "서버에 연결할 수 있지만 아무 데이터도 전송하지 않습니다. URL을 확인하거나 제공업체에 문의하세요.",

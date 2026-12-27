@@ -603,6 +603,9 @@ const appFill: Record<string, string> = {
     "Esa ruta no se pudo trazar. Prueba otra dirección.",
   "The primary manages profiles and can't be deleted. Transfer it here to delete the old one.":
     "El perfil principal administra los perfiles y no se puede eliminar. Transfiere esa función aquí para eliminar el anterior.",
+  "Could not load this list.": "No se pudo cargar esta lista.",
+  "The repository was added, but it brings no new extensions.":
+    "El repositorio se agregó, pero no aporta ninguna extensión nueva.",
   "The server could not load that repository": "El servidor no pudo cargar ese repositorio",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
     "El barco está zarpando. Gracias por ver contenido con Harbor; es hora de escuchar a los adultos responsables.",

@@ -25,4 +25,4 @@ Framework-free manga logic. UI is `src/views/manga/`: `manga-reader/` (reader, p
 
 ## Tests
 
-`tests/manga-*` (7), `suwayomi-*` (3), `addon-suwayomi-recovery.test.mjs`. Mangayomi sources have no tests.
+`tests/manga-*` (8), `suwayomi-*` (3), `addon-suwayomi-recovery.test.mjs`. Mangayomi sources have no tests.

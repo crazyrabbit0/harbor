@@ -171,6 +171,8 @@ const system: Record<string, string> = {
   "Could not update showcase": "无法更新展示作品",
   Reload: "重新加载",
   "This server is too old to add repos from Harbor": "此服务器版本过旧，无法通过 Harbor 添加仓库",
+  "Could not load this list.": "无法加载此列表。",
+  "The repository was added, but it brings no new extensions.": "仓库已添加，但没有带来新的扩展。",
   "The server could not load that repository": "服务器无法加载该仓库",
   "Action failed": "操作失败",
   "update available": "有可用更新",

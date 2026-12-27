@@ -977,6 +977,9 @@ const catalog08: Record<string, string> = {
     "L'URL del server, il nome utente o la password non sono corretti. Modifica la playlist e ricontrolla le credenziali inviate dal provider.",
   "The server answered with status {status}. Is that a streaming server?":
     "Il server ha risposto con il codice di stato {status}. È un server di streaming?",
+  "Could not load this list.": "Impossibile caricare la lista.",
+  "The repository was added, but it brings no new extensions.":
+    "Il repository è stato aggiunto, ma non porta nuove estensioni.",
   "The server could not load that repository":
     "Il server non è riuscito a caricare quel repository",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
