@@ -238,10 +238,21 @@ test("a picker that could not read or reach an addon does not say what is missin
 
 test("a picker whose filters hid every source says only that, also when an addon was down", () => {
   const result = { rejected: [], addonErrors: [{ id: "one", name: "One", code: "timeout" }] };
-  for (const more of [{ unreadAddons: true }, { result }]) {
-    const { said } = read(ladder({ ...more, rawCount: 3 }));
-    assert.match(said, /Strict filters dropped everything/);
-    assert.doesNotMatch(said, /cannot tell whether/);
+  for (const debridCount of [0, 1])
+    for (const more of [{}, { unreadAddons: true }, { result }]) {
+      const { said } = read(ladder({ ...more, debridCount, rawCount: 3 }));
+      assert.match(said, /Strict filters dropped everything/);
+      assert.doesNotMatch(said, /cannot tell whether|debrid/);
+    }
+});
+
+test("a film that is still in cinemas is called that, with or without debrid", () => {
+  const rejected = Array.from({ length: 3 }, () => ({ reason: "scam-score-9" }));
+  const inCinemas = { meta: { ...meta, inTheaters: true }, result: { rejected }, rawCount: 3 };
+  for (const debridCount of [0, 1]) {
+    const { said } = read(ladder({ ...inCinemas, debridCount }));
+    assert.match(said, /^Not out yet/);
+    assert.doesNotMatch(said, /Strict filters|Set up a debrid/);
   }
 });
 
@@ -292,6 +303,24 @@ test("the desktop and Big Picture say the same of a search and lead to the addon
 test("sources that were found and tried are not called too new to exist", () => {
   for (const view of popups({ rawCount: 2, found: 2, tried: 2 }))
     assert.doesNotMatch(read(view).said, /no source has it yet/);
+});
+
+test("whoever has a debrid service is not told that a key is missing", () => {
+  for (const state of [{}, { rawCount: 2, found: 2, tried: 2 }])
+    for (const debridCount of [0, 1])
+      for (const view of popups({ ...state, debridCount }))
+        assert.equal(/debrid key .* missing/.test(read(view).said), debridCount === 0);
+  for (const view of popups({ rawCount: 2, found: 2, tried: 2 }))
+    assert.match(read(view).said, /Your debrid subscription has expired/);
+});
+
+test("both Big Picture dialogs start on the way to the addons, or on their own way on", () => {
+  for (const view of [bpPopup({ noStreamAddon: true }), bpNoSources])
+    assert.equal(read(view).buttons[0], BROWSE);
+  as({ kid: {} }, () => {
+    assert.equal(read(bpPopup({ noStreamAddon: true })).buttons[0], "Browse sources");
+    assert.equal(read(bpNoSources).buttons[0], "Back");
+  });
 });
 
 test("the ways to the addons open them, also out of Big Picture", () => {

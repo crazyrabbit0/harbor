@@ -63,6 +63,7 @@ export function exhaustedWords(
   }: SearchOutcome & { title: string },
 ): { headline: string; words: string; reasons: string[]; addonsMayHelp: boolean } {
   const plain = { reasons: [], addonsMayHelp: false };
+  const noKey = t("A debrid key (TorBox, Real-Debrid and others) is missing or has expired.");
   if (tried > 0) {
     return {
       headline: t("No source played"),
@@ -70,7 +71,7 @@ export function exhaustedWords(
         title,
       }),
       reasons: [
-        t("A debrid key (TorBox, Real-Debrid and others) is missing or has expired."),
+        debridCount > 0 ? t("Your debrid subscription has expired.") : noKey,
         t(
           "The provider's server could not be reached. It may be offline, or you have no connection.",
         ),
@@ -113,8 +114,7 @@ export function exhaustedWords(
     t("The title is too new and no source has it yet."),
     t("Older or foreign titles often need another stream addon to find anything."),
   ];
-  if (debridCount === 0)
-    reasons.push(t("A debrid key (TorBox, Real-Debrid and others) is missing or has expired."));
+  if (debridCount === 0) reasons.push(noKey);
   return {
     headline,
     words: t("No addon has a source for {title}.", { title }),

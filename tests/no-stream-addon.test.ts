@@ -179,6 +179,22 @@ test("an addon that cannot be read may be a stream addon", async () => {
   assert.deepEqual((await opens("a")).knows(), THERE);
 });
 
+test("an unread addon matters only when it could be asked for streams", async () => {
+  accounts = { a: [made("details", ["meta"]), made("aiostatus", [])] };
+  assert.deepEqual((await opens("a")).knows(), MISSING, "a status card never brings any");
+  accounts = { b: [made("details", ["meta"]), made("away", [])] };
+  addonStore.setAddonEnabled(made("away").transportUrl, false);
+  assert.deepEqual((await opens("b")).knows(), THERE, "one that is switched off may bring some");
+});
+
+test("an addon that was read and offers nothing is not an unread one", async () => {
+  readable = [made("bare", [])];
+  accounts = { a: [made("bare", [])] };
+  assert.deepEqual((await opens("a")).knows(), MISSING);
+  storeHere("one", { transportUrl: made("bare").transportUrl });
+  assert.deepEqual((await opens(null)).knows(), MISSING);
+});
+
 test("what is known of one account is not said of the next", async () => {
   accounts = { a: [made("details", ["meta"])], b: [made("streams")] };
   const picker = await opens("a");
@@ -186,7 +202,9 @@ test("what is known of one account is not said of the next", async () => {
   let tell: (value?: unknown) => void = () => {};
   answering = new Promise((done) => (tell = done));
   picker.signsIn("b");
+  assert.equal(picker.names(), undefined, "nor is it searched with their addons");
   await picker.settles();
+  assert.equal(picker.names(), undefined);
   assert.deepEqual(picker.knows(), THERE);
   tell();
   await picker.settles();
@@ -201,6 +219,7 @@ test("another person's addons are read as soon as they are there", async () => {
   assert.deepEqual(picker.knows(), MISSING);
   active("two");
   page.dispatchEvent(new Event("harbor:active-profile-changed"));
+  assert.equal(picker.names(), undefined);
   await picker.settles();
   assert.equal(picker.names(), "streams");
   assert.deepEqual(picker.knows(), THERE);
