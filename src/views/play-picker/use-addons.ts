@@ -31,38 +31,39 @@ function hasAnyResources(a: Addon): boolean {
   return (a.manifest.resources ?? []).length > 0;
 }
 
-/** Whether an addon is asked for streams, or may be once its manifest can be read. */
-function mayStream(a: Addon): boolean {
-  if (isStatusOnlyAddon(a) || isStremioLocalAddon(a) || isRetiredTorboxAddon(a)) return false;
-  return !hasAnyResources(a) || declaresStream(a);
+/** Addons that are never asked for streams, whatever they offer. */
+function neverAsked(a: Addon): boolean {
+  return isStatusOnlyAddon(a) || isStremioLocalAddon(a) || isRetiredTorboxAddon(a);
 }
 
 type Known = {
+  addons: Addon[] | null;
   /** Every list was read and nothing in them, switched off or not, brings streams. */
   noStreamAddon: boolean;
   /** The account gave no list, or an addon no manifest: there may be more than Harbor could ask. */
   unreadAddons: boolean;
 };
 
-const NOTHING_KNOWN: Known = { noStreamAddon: false, unreadAddons: false };
+const NOTHING_KNOWN: Known = { addons: null, noStreamAddon: false, unreadAddons: false };
 
-async function resolveManifests(addons: Addon[]): Promise<Addon[]> {
-  return Promise.all(
+/** The addons with their manifests and those among them, by address, whose manifest is known. */
+async function resolveManifests(addons: Addon[]) {
+  const read = new Map<string, Addon>();
+  const resolved = await Promise.all(
     addons.map(async (a) => {
-      if (hasAnyResources(a)) return a;
-      const manifest = await fetchManifestAt(a.transportUrl).catch(() => null);
-      return manifest ? { ...a, manifest } : a;
+      const manifest = hasAnyResources(a)
+        ? a.manifest
+        : await fetchManifestAt(a.transportUrl).catch(() => null);
+      if (!manifest) return a;
+      const known = { ...a, manifest };
+      read.set(a.transportUrl, known);
+      return known;
     }),
   );
+  return { resolved, read };
 }
 
-export function useAddons(
-  authKey: string | null,
-  settings: Settings,
-): {
-  addons: Addon[] | null;
-} & Known {
-  const [addons, setAddons] = useState<Addon[] | null>(null);
+export function useAddons(authKey: string | null, settings: Settings): Known {
   const [pluginTick, setPluginTick] = useState(0);
   const [profileTick, setProfileTick] = useState(0);
   const owner = `${authKey ?? ""}|${profileTick}`;
@@ -109,16 +110,16 @@ export function useAddons(
           merged[existingIdx] = a;
         }
       }
-      const resolved = await resolveManifests(merged);
+      const { resolved, read } = await resolveManifests(merged);
       if (cancelled) return;
-      const read = new Map(resolved.map((a) => [a.transportUrl, a]));
-      const anyMayStream = [...(answer ?? []), ...allInstalled]
-        .map((a) => (hasAnyResources(a) ? a : (read.get(a.transportUrl) ?? a)))
-        .some(mayStream);
+      const anyMayStream = [...(answer ?? []), ...allInstalled].some((a) => {
+        const known = hasAnyResources(a) ? a : read.get(a.transportUrl);
+        return !neverAsked(a) && (!known || declaresStream(known));
+      });
       const unreadAddons =
         !answer ||
         allInstalled.length < loadInstalled().length ||
-        resolved.some((a) => !hasAnyResources(a) && mayStream(a));
+        resolved.some((a) => !read.has(a.transportUrl) && !neverAsked(a));
       merged.length = 0;
       merged.push(...resolved);
       const savedOrder = loadDisplayOrder();
@@ -156,8 +157,7 @@ export function useAddons(
       );
       const noStreamAddon =
         !unreadAddons && !anyMayStream && installedStreamPluginsSync().length === 0;
-      setKnown({ owner, noStreamAddon, unreadAddons });
-      setAddons(list);
+      setKnown({ owner, addons: list, noStreamAddon, unreadAddons });
     })();
     return () => {
       cancelled = true;
@@ -177,7 +177,7 @@ export function useAddons(
     pluginTick,
   ]);
 
-  // What is known of one account or profile is not said of the next.
-  const { noStreamAddon, unreadAddons } = known.owner === owner ? known : NOTHING_KNOWN;
+  // What is known of one account or profile is not said of the next, nor are their addons asked.
+  const { addons, noStreamAddon, unreadAddons } = known.owner === owner ? known : NOTHING_KNOWN;
   return { addons, noStreamAddon, unreadAddons };
 }

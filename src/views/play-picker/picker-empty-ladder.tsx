@@ -116,6 +116,7 @@ export function PickerEmptyLadder({
         streamIds &&
         streamIds.length > 0 &&
         debridCount === 0 &&
+        rawCount === 0 &&
         !unanswered &&
         !unequipped &&
         allCount === 0 && (
@@ -145,7 +146,6 @@ export function PickerEmptyLadder({
         streamIds &&
         streamIds.length > 0 &&
         allCount === 0 &&
-        debridCount > 0 &&
         rawCount > 0 &&
         isStillInTheatres && (
           <TheatresEmptyState meta={meta} onShowAll={onShowAll} showingAll={forceShowAll} />
@@ -154,7 +154,6 @@ export function PickerEmptyLadder({
         streamIds &&
         streamIds.length > 0 &&
         allCount === 0 &&
-        debridCount > 0 &&
         rawCount > 0 &&
         !isStillInTheatres && (
           <FilteredOutState

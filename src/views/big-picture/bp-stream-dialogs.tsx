@@ -235,31 +235,33 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
         { title },
       )}
     >
-      <button
-        ref={seedRef}
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus="true"
-        onClick={() => {
-          SFX.close();
-          onClose();
-        }}
-        className={BTN_LOUD}
-      >
-        {t("Back")}
-      </button>
       {browseAddons && (
         <button
+          ref={seedRef}
           type="button"
           data-bp-focusable
           data-bp-chip
+          data-bp-autofocus="true"
           onClick={browseAddons}
-          className={BTN_QUIET}
+          className={BTN_LOUD}
         >
           {t("Browse addons")}
         </button>
       )}
+      <button
+        ref={browseAddons ? undefined : seedRef}
+        type="button"
+        data-bp-focusable
+        data-bp-chip
+        data-bp-autofocus={browseAddons ? undefined : "true"}
+        onClick={() => {
+          SFX.close();
+          onClose();
+        }}
+        className={browseAddons ? BTN_QUIET : BTN_LOUD}
+      >
+        {t("Back")}
+      </button>
       <button
         type="button"
         data-bp-focusable

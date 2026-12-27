@@ -15,7 +15,7 @@ const pickerWords: Record<string, string> = {
     "Tidak ada addon aktif yang dapat menemukan sumber untuk judul ini.",
   "Often it is one of these:": "Sering kali penyebabnya salah satu dari ini:",
   "A debrid key (TorBox, Real-Debrid and others) is missing or has expired.":
-    "Kunci debrid (TorBox, Real-Debrid, dan lainnya) belum ada atau sudah kedaluwarsa.",
+    "Kunci debrid (TorBox, Real-Debrid dan lainnya) belum ada atau sudah kedaluwarsa.",
   "The title is too new and no source has it yet.":
     "Judul ini terlalu baru dan belum ada sumber yang memilikinya.",
   "Older or foreign titles often need another stream addon to find anything.":
