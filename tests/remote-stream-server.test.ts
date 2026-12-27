@@ -204,7 +204,7 @@ test("a browser asks the server itself", async (t) => {
 
 const saved: Array<Record<string, unknown>> = [];
 
-function settingsPage(file: string, name: string) {
+function settingsPage(file: string, name: string, address = SERVER) {
   const t = (key: string) => key;
   const page = treeHarness(`src/views/settings/player-panel/${file}.tsx`, {
     "../icons": named,
@@ -213,7 +213,7 @@ function settingsPage(file: string, name: string) {
     "./internals": { isTauri: true },
     "@/lib/settings": {
       useSettings: () => ({
-        settings: { remoteStreamServerUrl: SERVER, remoteStreamServerStrict: false },
+        settings: { remoteStreamServerUrl: address, remoteStreamServerStrict: false },
         update: (patch: Record<string, unknown>) => saved.push(patch),
       }),
     },
@@ -257,8 +257,10 @@ test("the settings page shows a web page at the address as unreachable", async (
 });
 
 test("the settings page finds Harbor's own server when its status cannot be read", async () => {
+  statusCalls = 0;
   assert.match(await settingsPageText("server-address-section", "ServerAddressSection"), /Running/);
   assert.equal(calls[0].url, "http://127.0.0.1:11470/settings");
+  assert.equal(statusCalls, 1);
 });
 
 test("the settings page reads the server's status once per refresh", async (t) => {
@@ -278,6 +280,19 @@ test("a server address saved in another form still matches its stream links", (t
   );
   assert.equal(server.remoteStreamServerUrl(), "http://nas.local:11470");
   assert.equal(server.isBundledEngineUrl(`http://nas.local:11470/${HASH}/0`), true);
+});
+
+test("the settings page tests the address that playback uses", async () => {
+  const page = settingsPage(
+    "remote-server-section",
+    "RemoteServerSection",
+    "HTTP://NAS.local:11470/?a=1",
+  );
+  const input = all(page.render()).find((el) => el.type === "input")!;
+  await settle();
+  page.unmount();
+  assert.equal(input.props.value, "http://nas.local:11470");
+  assert.equal(calls[0].url, "http://nas.local:11470/settings");
 });
 
 test("a typed server address is saved the way stream links are written", async () => {

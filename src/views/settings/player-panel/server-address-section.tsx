@@ -13,9 +13,8 @@ import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   bundledServerPort,
-  bundledServerUrl,
   getCastServerStatus,
-  probeStremioServer,
+  probeBundledServer,
   restartCastServer,
   type CastServerStatus,
 } from "@/lib/stremio-server";
@@ -41,7 +40,7 @@ async function readEngineState(s: CastServerStatus | null): Promise<EngineState>
   if (s?.ready) return "running";
   if (s?.running) return "starting";
   if (s) return "stopped";
-  return (await probeStremioServer(true, bundledServerUrl())) ? "running" : "stopped";
+  return (await probeBundledServer()) ? "running" : "stopped";
 }
 
 export function AddressRow({
