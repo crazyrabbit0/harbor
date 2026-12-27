@@ -651,8 +651,6 @@ const sweep: Record<string, string> = {
     "Harbor đã đăng ký cho bạn nhưng không trả về phiên. Hãy thử đăng nhập.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "Harbor dùng ngôn ngữ này ở mọi nơi. Bạn có thể đổi sau trong Cài đặt.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor đã thử {n} nguồn cho {title} nhưng không nguồn nào phát được. Thường là do khóa debrid đã hết hạn, chưa cài đặt tiện ích bổ sung nguồn phát hoặc chưa có nguồn nào lưu tiêu đề này trong bộ nhớ đệm.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harbor được xây dựng bằng tiếng Anh. Khả năng hỗ trợ đa ngôn ngữ còn hạn chế, vì vậy các tiện ích bổ sung thường tìm được nội dung mà bộ lọc riêng của Harbor bỏ sót. Nếu bạn dùng ngôn ngữ khác và muốn đóng góp, mã nguồn được công khai.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":

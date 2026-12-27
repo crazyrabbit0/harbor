@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import "./_localstorage-stub.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
+import * as addonDetect from "../src/lib/streams/addon-detect.ts";
+import * as addonPriority from "../src/lib/streams/addon-priority.ts";
 import { providesOwnRows } from "../src/lib/streams/plugins/runnable.ts";
 import {
   extensionCatalogueBase,
@@ -273,6 +275,7 @@ function pluginLayer() {
   return {
     asked,
     module: {
+      installedStreamPluginsSync: () => [plugin],
       loadStreamPlugins: async () => {},
       pluginAddons: (opts: unknown) => (asked.push(opts), [plugin]),
       pluginListKey: () => "",
@@ -287,8 +290,15 @@ const addonSources = {
     fetchInstalledAddons: async () => [],
     fetchManifestAt: async () => null,
     filterEnabled: (list: unknown[]) => list,
+    loadInstalled: () => [],
   },
-  "@/lib/addons": { userAddons: async () => [], withDebridKeys: (list: unknown[]) => [...list] },
+  "@/lib/addons": {
+    askUserAddons: async () => [],
+    userAddons: async () => [],
+    withDebridKeys: (list: unknown[]) => [...list],
+  },
+  "@/lib/streams/addon-detect": addonDetect,
+  "@/lib/streams/addon-priority": addonPriority,
   "@/lib/addons-store/reorder": {
     applyOrderToItems: (l: unknown[]) => l,
     loadDisplayOrder: () => [],
@@ -305,7 +315,7 @@ async function picker(settings: Record<string, unknown>) {
       "@/lib/streams/plugins": plugins.module,
       "@/lib/plugins/auto-check": { schedulePluginAutoCheck: () => {} },
     },
-    { console: { info() {} } },
+    { console: { info() {} }, window: new EventTarget() },
   );
   h.exports.run = (s: Record<string, unknown>) => h.exports.useAddons(null, s);
   const full = { ...DEFAULT, ...settings };

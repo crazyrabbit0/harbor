@@ -1,5 +1,6 @@
 import uiFallback from "./ui-fallback";
 import playOrders from "./de/play-orders";
+import pickerWords from "./de/picker-words";
 import gameRomLibrary from "./de/game-rom-library";
 import gameNotes from "./de/game-notes";
 import gameLibraryRefinements from "./de/game-library-refinements";
@@ -412,6 +413,7 @@ const de: Record<string, string> = {
   ...gameRomLibrary,
   ...gameNotes,
   ...playOrders,
+  ...pickerWords,
 };
 
 export default de;

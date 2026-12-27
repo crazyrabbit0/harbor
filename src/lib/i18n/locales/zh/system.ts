@@ -148,8 +148,6 @@ const system: Record<string, string> = {
   "Paste your SUBDL API key": "粘贴你的 SUBDL API 密钥",
   "Paste your Subsource API key": "粘贴你的 Subsource API 密钥",
   "No Docker, no server, nothing to configure.": "无需 Docker，无需服务器，无需配置。",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "包括 Comet、MediaFusion、AIOStreams、StremThru、Jackettio 等，还附带 TorBox 和 Usenet 账户。无需 Docker，无需服务器，无需配置。",
   "Defends privacy, free expression, and the open internet, in the courts and in the code.":
     "通过司法和代码捍卫隐私、言论自由与开放互联网。",
   "Update the clock every second.": "每秒更新时钟。",

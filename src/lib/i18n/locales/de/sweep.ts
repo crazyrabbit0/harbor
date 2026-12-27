@@ -659,8 +659,6 @@ const sweep: Record<string, string> = {
     "Harbor hat dich registriert, aber keine Sitzung zurückgegeben. Versuche stattdessen, dich anzumelden.",
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "Harbor verwendet diese Sprache überall. Du kannst sie später in den Einstellungen ändern.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor hat {n} Quellen für {title} ausprobiert, aber keine davon ließ sich abspielen. Meist ist ein Debrid-Schlüssel abgelaufen, noch kein Stream-Add-on installiert oder dieser Titel nirgends zwischengespeichert.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harbor wurde auf Englisch entwickelt. Die Unterstützung mehrerer Sprachen ist noch unvollständig, daher erfassen deine Add-ons meist, was Harbors eigene Filter übersehen. Wenn du eine andere Sprache sprichst und helfen möchtest, ist der Quellcode offen zugänglich.",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":

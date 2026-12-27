@@ -61,8 +61,6 @@ const catalog07: Record<string, string> = {
     "멘션한 사람 중 처음 {max}명에게만 알림이 전송됩니다.",
   "Only the primary profile can edit other profiles.":
     "기본 프로필만 다른 프로필을 편집할 수 있습니다.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "AIOMetadata 또는 AIOStreams 같은 메타데이터 애드온이 이미 설치된 경우에만 이 옵션을 끄세요. 애드온이 없으면 작품과 컬렉션이 완전히 빈 화면으로 열릴 수 있습니다. Cinemeta의 정보는 오래되어 공개된 에피소드도 TBA로 표시될 수 있으므로 다른 애드온으로 대체할 수 있습니다.",
   "Only when I press play": "재생을 누를 때만",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "친구, 배지, 활동 및 댓글은 본인만 볼 수 있습니다. 이름과 아바타는 계속 표시됩니다.",

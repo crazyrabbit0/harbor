@@ -1196,8 +1196,6 @@ const catalog05: Record<string, string> = {
   "Only the original sum borrowed": "Il solo capitale iniziale",
   "Only the primary profile can edit other profiles.":
     "Solo il profilo principale può modificare gli altri profili.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Disattiva questa opzione solo se hai già installato un Add-on per i metadati, come AIOMetadata o AIOStreams. Senza, titoli e raccolte potrebbero risultare completamente vuoti. Cinemeta può non aggiornarsi e mostrare come TBA episodi già pubblicati, motivo per cui conviene sostituirlo.",
   "Only when I press play": "Solo quando premo Riproduci",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "Solo tu puoi vedere amici, badge, attività e commenti. Il tuo nome e il tuo avatar restano visibili.",

@@ -1,6 +1,4 @@
 const appFill: Record<string, string> = {
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Chỉ tắt mục này nếu bạn đã cài tiện ích bổ sung siêu dữ liệu, chẳng hạn như AIOMetadata hoặc AIOStreams. Nếu không có, tiêu đề và bộ sưu tập có thể mở ra nhưng hoàn toàn trống. Dữ liệu Cinemeta có thể lỗi thời và hiển thị các tập đã phát hành là TBA, vì vậy nên thay thế.",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "Không phát hiện tiện ích bổ sung siêu dữ liệu. Harbor đang dùng Cinemeta dự phòng để tiêu đề vẫn tải được, nhưng hãy bật lại mục này trừ khi bạn đang cài một tiện ích khác.",
   "Checking sources and audio": "Đang kiểm tra nguồn và âm thanh",
@@ -714,8 +712,6 @@ const appFill: Record<string, string> = {
   "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
     "Mặc định tắt, vì vậy tay cầm chỉ điều khiển Harbor khi cửa sổ Harbor đang được chọn. Hãy để tắt nếu bạn chơi game bằng cùng tay cầm.",
   "Use Cinemeta for title metadata": "Dùng Cinemeta cho siêu dữ liệu phim",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Tắt tùy chọn này để loại bỏ hoàn toàn Cinemeta và chỉ dùng các tiện ích bổ sung siêu dữ liệu của riêng bạn, như AIOMetadata hoặc AIOStreams. Dữ liệu của Cinemeta có thể lỗi thời và hiển thị các tập đã phát hành là TBA. Hãy để bật trừ khi bạn đã cài tiện ích bổ sung siêu dữ liệu, nếu không phim sẽ không có thông tin chi tiết.",
   "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Setup. Harbor closes, the installer finishes, then Harbor reopens.":
     "Bản này cũng thay thế các trình phát và công cụ đi kèm Harbor, nên sẽ được cài đặt qua Harbor Setup. Harbor sẽ đóng, trình cài đặt hoàn tất rồi Harbor mở lại.",
   "This one installs through Harbor Setup, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":

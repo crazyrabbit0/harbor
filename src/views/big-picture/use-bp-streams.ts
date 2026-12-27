@@ -78,6 +78,8 @@ export type BpStreams = BpStreamFilters & {
   homeServerItems: MediaServerItem[];
   homeServersLoaded: boolean;
   noSources: boolean;
+  noStreamAddon: boolean;
+  unreadAddons: boolean;
   rememberedStream: ScoredStream | null;
   strictMode: boolean;
   forceShowAll: boolean;
@@ -91,7 +93,7 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
   const { settings } = useSettings();
   const { authKey } = useAuth();
   const debrids = useDebridClients();
-  const { addons } = useAddons(authKey, settings);
+  const { addons, noStreamAddon, unreadAddons } = useAddons(authKey, settings);
   const resolvedImdb = useImdbId(meta, settings.tmdbKey, addons);
   const streamIds = useStreamIds(meta, episode, resolvedImdb.id, resolvedImdb.pending);
   const animeTitles = useAnimeAltTitles(meta);
@@ -335,7 +337,9 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
     homeServerConnections: homeServersLoaded ? homeServerState.connections : EMPTY_CONNECTIONS,
     homeServerItems: homeServersLoaded ? homeServerState.items : EMPTY_ITEMS,
     homeServersLoaded,
-    noSources: addons !== null && addons.length === 0 && debrids.length === 0,
+    noSources: addons?.length === 0 && !unreadAddons && debrids.length === 0,
+    noStreamAddon,
+    unreadAddons,
     rememberedStream,
     strictMode,
     forceShowAll,

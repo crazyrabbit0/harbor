@@ -1,9 +1,21 @@
 import { useEffect, useState } from "react";
-import { fetchInstalledAddons, fetchManifestAt, filterEnabled } from "@/lib/addon-store";
-import { userAddons, withDebridKeys, type Addon } from "@/lib/addons";
+import {
+  fetchInstalledAddons,
+  fetchManifestAt,
+  filterEnabled,
+  loadInstalled,
+} from "@/lib/addon-store";
+import { askUserAddons, withDebridKeys, type Addon } from "@/lib/addons";
 import { applyOrderToItems, loadDisplayOrder } from "@/lib/addons-store/reorder";
 import type { useSettings } from "@/lib/settings";
 import {
+  isRetiredTorboxAddon,
+  isStatusOnlyAddon,
+  isStremioLocalAddon,
+} from "@/lib/streams/addon-detect";
+import { declaresStream } from "@/lib/streams/addon-priority";
+import {
+  installedStreamPluginsSync,
   loadStreamPlugins,
   pluginAddons,
   pluginListKey,
@@ -19,11 +31,20 @@ function hasAnyResources(a: Addon): boolean {
   return (a.manifest.resources ?? []).length > 0;
 }
 
-function declaresStream(a: Addon): boolean {
-  return (a.manifest.resources ?? []).some((r) =>
-    typeof r === "string" ? r === "stream" : r.name === "stream",
-  );
+/** Whether an addon is asked for streams, or may be once its manifest can be read. */
+function mayStream(a: Addon): boolean {
+  if (isStatusOnlyAddon(a) || isStremioLocalAddon(a) || isRetiredTorboxAddon(a)) return false;
+  return !hasAnyResources(a) || declaresStream(a);
 }
+
+type Known = {
+  /** Every list was read and nothing in them, switched off or not, brings streams. */
+  noStreamAddon: boolean;
+  /** The account gave no list, or an addon no manifest: there may be more than Harbor could ask. */
+  unreadAddons: boolean;
+};
+
+const NOTHING_KNOWN: Known = { noStreamAddon: false, unreadAddons: false };
 
 async function resolveManifests(addons: Addon[]): Promise<Addon[]> {
   return Promise.all(
@@ -40,11 +61,17 @@ export function useAddons(
   settings: Settings,
 ): {
   addons: Addon[] | null;
-  userHasStreamAddons: boolean;
-} {
+} & Known {
   const [addons, setAddons] = useState<Addon[] | null>(null);
-  const [userHasStreamAddons, setUserHasStreamAddons] = useState(false);
   const [pluginTick, setPluginTick] = useState(0);
+  const [profileTick, setProfileTick] = useState(0);
+  const owner = `${authKey ?? ""}|${profileTick}`;
+  const [known, setKnown] = useState({ owner: "", ...NOTHING_KNOWN });
+  useEffect(() => {
+    const onProfile = () => setProfileTick((n) => n + 1);
+    window.addEventListener("harbor:active-profile-changed", onProfile);
+    return () => window.removeEventListener("harbor:active-profile-changed", onProfile);
+  }, []);
   useEffect(() => {
     let last = pluginListKey();
     return subscribeStreamPluginList(() => {
@@ -64,8 +91,10 @@ export function useAddons(
       dlKey: settings.dlKey,
     };
     (async () => {
-      const stremioAddons = filterEnabled(authKey ? await userAddons(authKey).catch(() => []) : []);
-      const installed = filterEnabled(await fetchInstalledAddons().catch(() => []));
+      const answer = authKey ? await askUserAddons(authKey).catch(() => null) : [];
+      const stremioAddons = filterEnabled(answer ?? []);
+      const allInstalled = await fetchInstalledAddons().catch(() => []);
+      const installed = filterEnabled(allInstalled);
       if (cancelled) return;
       const merged: Addon[] = [];
       const idxByUrl = new Map<string, number>();
@@ -82,6 +111,14 @@ export function useAddons(
       }
       const resolved = await resolveManifests(merged);
       if (cancelled) return;
+      const read = new Map(resolved.map((a) => [a.transportUrl, a]));
+      const anyMayStream = [...(answer ?? []), ...allInstalled]
+        .map((a) => (hasAnyResources(a) ? a : (read.get(a.transportUrl) ?? a)))
+        .some(mayStream);
+      const unreadAddons =
+        !answer ||
+        allInstalled.length < loadInstalled().length ||
+        resolved.some((a) => !hasAnyResources(a) && mayStream(a));
       merged.length = 0;
       merged.push(...resolved);
       const savedOrder = loadDisplayOrder();
@@ -91,10 +128,9 @@ export function useAddons(
         merged.push(...ordered);
       }
       const userStreamCount = merged.filter(declaresStream).length;
-      setUserHasStreamAddons(userStreamCount > 0);
       const list = withDebridKeys(merged, debridKeys);
       console.info(
-        `[picker] authKey=${authKey ? "yes" : "no"} tbKey=${settings.tbKey ? `set(${settings.tbKey.slice(0, 8)}…)` : "EMPTY"} stremioAddons=${stremioAddons.length} installed=${installed.length} merged=${merged.length} userStreamCount=${userStreamCount}`,
+        `[picker] authKey=${authKey ? "yes" : "no"} tbKey=${settings.tbKey ? "set" : "EMPTY"} stremioAddons=${stremioAddons.length} installed=${installed.length} merged=${merged.length} userStreamCount=${userStreamCount}`,
       );
       // The store is read even while the switch keeps the extensions back: an item that names the
       // plugin that listed it is still that plugin's to answer, and answering needs the installed
@@ -118,6 +154,9 @@ export function useAddons(
       console.info(
         `[picker] final addon list (${list.length}): ${list.map((a) => a.manifest.name).join(", ")}`,
       );
+      const noStreamAddon =
+        !unreadAddons && !anyMayStream && installedStreamPluginsSync().length === 0;
+      setKnown({ owner, noStreamAddon, unreadAddons });
       setAddons(list);
     })();
     return () => {
@@ -125,6 +164,7 @@ export function useAddons(
     };
   }, [
     authKey,
+    owner,
     settings.rdKey,
     settings.tbKey,
     settings.adKey,
@@ -137,5 +177,7 @@ export function useAddons(
     pluginTick,
   ]);
 
-  return { addons, userHasStreamAddons };
+  // What is known of one account or profile is not said of the next.
+  const { noStreamAddon, unreadAddons } = known.owner === owner ? known : NOTHING_KNOWN;
+  return { addons, noStreamAddon, unreadAddons };
 }

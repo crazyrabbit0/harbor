@@ -120,8 +120,6 @@ const repairs: Record<string, string> = {
     "Harbor нужен хотя бы один источник, чтобы воспроизвести {title}. Установите дополнение с потоками или добавьте ключ debrid в настройках.",
   "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
     "Harbor не отправляет телеметрию. Также блокируются исходящие рекламные, аналитические и трекерные запросы дополнений и провайдеров метаданных ещё до выхода с вашего устройства.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor перепробовал источники для {title} (всего: {n}), и ни один не заработал. Обычно это значит, что истёк ключ debrid, ещё не установлено дополнение с потоками или это название нигде не закешировано.",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harbor создавался на английском. Поддержка других языков неполная, поэтому ваши дополнения обычно находят то, что пропускают собственные фильтры Harbor. Если вы владеете другим языком и хотите помочь, исходный код открыт.",
   "Head to Discover. Cinemeta and OpenSubtitles cover the basics; a stream addon + a debrid key cover almost everything else.":
@@ -326,8 +324,6 @@ const repairs: Record<string, string> = {
     "Частные дополнения Stremio с десятикратными лимитами запросов и встроенным проксированием потоков, от $9 в месяц.",
   "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "Harbor использует протокол дополнений Stremio, и вся экосистема дополнений выросла из их работы. Stremio финансируется сообществом, а поддержавшие проект получают ранний доступ к экспериментальным функциям. Если можете, поддержите и их.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Отключайте этот параметр, только если у вас уже установлено дополнение метаданных, например AIOMetadata или AIOStreams. Без него страницы контента и коллекции могут открываться пустыми. Данные Cinemeta могут устаревать и показывать вышедшие серии как TBA, поэтому её и заменяют.",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "Дополнение метаданных не найдено. Harbor использует Cinemeta, чтобы страницы контента продолжали загружаться. Включите этот параметр обратно, если не устанавливаете другое дополнение.",
   "Your addons": "Ваши дополнения",

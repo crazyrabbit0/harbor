@@ -241,8 +241,6 @@ const catalog04: Record<string, string> = {
   "Harbor theme": "Tema Harbor",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "Harbor sincronizza automaticamente con l'audio i Sottotitoli fuori tempo, per qualsiasi sottotitolo esterno. Funziona con il player mpv e non modifica le tracce integrate, perché sono già sincronizzate.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor ha provato {n} sorgenti per {title}, ma nessuna ha funzionato. Di solito significa che una chiave debrid è scaduta, non è ancora installato alcun Add-on di streaming oppure il titolo non è disponibile nella cache.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor usa ffmpeg per convertire gli stream in formati riproducibili dai TV. L'installazione va eseguita una sola volta e Harbor lo rileverà automaticamente.",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
@@ -558,8 +556,6 @@ const catalog04: Record<string, string> = {
   "How loud the interface sounds are.": "Il volume dei suoni dell'interfaccia.",
   "How many films?": "Quanti film?",
   "How many months the loan lasts": "La durata del prestito in mesi",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Quanta parte della descrizione di ogni fonte mostra il layout del selettore Stremio. Completa mantiene tutto ciò che invia l'Add-on, un aspetto importante per AIOStreams e altri formati personalizzati.",
   "How much the surface blurs what is behind it.":
     "Quanto la superficie sfoca ciò che si trova dietro.",
   "How much theme color the surface carries.": "Quanto colore del tema assume la superficie.",
@@ -747,8 +743,6 @@ const catalog04: Record<string, string> = {
   "In your watchlist": "Nella tua Lista",
   "In {name}": "In {name}",
   Inactive: "Non attivo",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Include Comet, MediaFusion, AIOStreams, StremThru, Jackettio e altro, oltre agli account TorBox e Usenet. Niente Docker, server o configurazione.",
   "Increase interface scale": "Aumenta la scala dell'interfaccia",
   "Increase progress": "Aumenta l'avanzamento",
   "Increase {name}": "Aumenta {name}",

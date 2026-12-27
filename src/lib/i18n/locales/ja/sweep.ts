@@ -718,8 +718,6 @@ const sweep: Record<string, string> = {
     "Harborへの登録は完了しましたが、セッションが返されませんでした。代わりにログインしてみてください。",
   "Harbor speaks this everywhere. You can change it later in Settings.":
     "Harborでは、この言語がすべての画面で使われます。後で設定から変更できます。",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harborは{title}で{n}件のソースを試しましたが、どれも再生できませんでした。通常は、debridキーの期限切れ、ストリームアドオンが未インストール、またはこの作品がどこにもキャッシュされていないことが原因です。",
   "Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help, the source is open.":
     "Harborは英語を基準に開発されています。多言語対応は一部に限られるため、通常はHarborのフィルターで見つからない作品をアドオンが補います。ほかの言語を話せて協力したい方のために、ソースコードを公開しています。",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":

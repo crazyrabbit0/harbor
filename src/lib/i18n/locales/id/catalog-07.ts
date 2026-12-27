@@ -496,8 +496,6 @@ const catalog: Record<string, string> = {
   "Harbor theme": "Tema Harbor",
   "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
     "Harbor menyelaraskan waktu subtitle yang tidak sinkron dengan audio untuk setiap subtitle eksternal. Fitur ini berfungsi di pemutar mpv dan tidak mengubah trek tersemat karena trek tersebut sudah sinkron.",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor mencoba {n} sumber untuk {title}, tetapi tidak ada yang dapat diputar. Biasanya ini berarti kunci debrid telah kedaluwarsa, addon stream belum terinstal, atau judul ini belum tersedia di cache mana pun.",
   "Harbor uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Harbor will pick it up automatically.":
     "Harbor menggunakan ffmpeg untuk mengonversi stream ke format yang dapat diputar TV. Ini hanya perlu diinstal sekali dan Harbor akan mendeteksinya secara otomatis.",
   "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
@@ -825,8 +823,6 @@ const catalog: Record<string, string> = {
   "How loud the interface sounds are.": "Seberapa keras suara antarmuka.",
   "How many films?": "Berapa banyak film?",
   "How many months the loan lasts": "Berapa bulan masa pinjaman",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Seberapa banyak deskripsi setiap sumber yang ditampilkan tata letak pemilih Stremio. Lengkap mempertahankan semua yang dikirim addon, yang penting untuk AIOStreams dan format khusus lainnya.",
   "How much the surface blurs what is behind it.":
     "Seberapa kuat permukaan memburamkan objek di belakangnya.",
   "How much theme color the surface carries.":
@@ -1035,8 +1031,6 @@ const catalog: Record<string, string> = {
   "In {providers}": "Di {providers}",
   "In-app browser": "Browser dalam aplikasi",
   Inactive: "Tidak aktif",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Mencakup Comet, MediaFusion, AIOStreams, StremThru, Jackettio, dan lainnya, serta akun TorBox dan Usenet. Tanpa Docker, tanpa server, tanpa konfigurasi.",
   "Increase interface scale": "Perbesar skala antarmuka",
   "Increase progress": "Tambah progres",
   "Increase {name}": "Tambah {name}",

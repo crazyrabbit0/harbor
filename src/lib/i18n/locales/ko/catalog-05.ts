@@ -100,8 +100,6 @@ const catalog05: Record<string, string> = {
     "방향을 길게 누른 후 반복이 시작될 때까지의 시간입니다.",
   "How loud the interface sounds are.": "인터페이스 효과음의 음량입니다.",
   "How many films?": "영화는 몇 편인가요?",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Stremio 선택 화면 레이아웃에 각 소스 설명을 얼마나 표시할지 설정합니다. 전체를 선택하면 애드온이 보내는 내용을 모두 유지하며, 이는 AIOStreams 및 기타 사용자 지정 형식에 중요합니다.",
   "How much the surface blurs what is behind it.": "표면 뒤의 배경을 흐리게 하는 정도입니다.",
   "How much theme color the surface carries.": "표면에 테마 색상을 적용하는 정도입니다.",
   "How often the profile screen appears when you have more than one profile.":
@@ -297,8 +295,6 @@ const catalog05: Record<string, string> = {
   "In {name}": "{name}에서",
   "In-app browser": "인앱 브라우저",
   Inactive: "비활성",
-  "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
-    "Comet, MediaFusion, AIOStreams, StremThru, Jackettio 등을 비롯해 TorBox 및 Usenet 계정도 포함됩니다. Docker도, 서버도, 구성도 필요 없습니다.",
   "Increase interface scale": "인터페이스 크기 확대",
   "Increase progress": "진행률 높이기",
   "Increase {name}": "{name} 늘리기",

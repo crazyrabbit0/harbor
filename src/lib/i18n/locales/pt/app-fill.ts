@@ -1,6 +1,4 @@
 const appFill: Record<string, string> = {
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "S\u00f3 desative se j\u00e1 tiver um addon de metadados instalado, como AIOMetadata ou AIOStreams. Sem um, os t\u00edtulos e cole\u00e7\u00f5es podem abrir completamente vazios. O Cinemeta pode ficar desatualizado e mostrar epis\u00f3dios j\u00e1 lan\u00e7ados como TBA, que \u00e9 a raz\u00e3o para o substituir.",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "Nenhum addon de metadados detetado. O Harbor est\u00e1 a recorrer ao Cinemeta para que os t\u00edtulos continuem a carregar, mas volte a ativar isto a menos que v\u00e1 instalar um.",
   "Checking sources and audio": "Verificando fontes e áudio",
@@ -798,8 +796,6 @@ const appFill: Record<string, string> = {
   "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
     "Desativado por padrão, para que o controle só comande o Harbor enquanto ele for a janela em foco. Deixe desativado se você joga com o mesmo controle.",
   "Use Cinemeta for title metadata": "Usar o Cinemeta para metadados de títulos",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Desative para remover o Cinemeta por completo e usar apenas seus próprios addons de metadados, como AIOMetadata ou AIOStreams. O Cinemeta pode ficar desatualizado e mostrar episódios já lançados como TBA. Deixe ativado a menos que você tenha um addon de metadados instalado, ou os títulos ficarão sem detalhes.",
   "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Setup. Harbor closes, the installer finishes, then Harbor reopens.":
     "Esta atualização também substitui os reprodutores e as ferramentas que vêm com o Harbor, por isso ela é instalada pelo Harbor Setup. O Harbor fecha, o instalador termina e o Harbor abre novamente.",
   "This one installs through Harbor Setup, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":

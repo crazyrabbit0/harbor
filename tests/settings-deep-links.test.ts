@@ -113,7 +113,7 @@ const LINKS: { from: () => unknown[][]; spot: [string, Spot]; holder: () => stri
       openSettingsCalls(
         "src/views/play-picker/no-sources-modal.tsx",
         "NoSourcesConfiguredModal",
-        {},
+        { "./use-browse-addons": { useBrowseAddons: () => null } },
         {
           meta: { name: "Dune" },
         },

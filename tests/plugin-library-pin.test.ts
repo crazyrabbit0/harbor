@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import "./_localstorage-stub.ts";
 import { pinnedPluginBase, pinnedPluginUrl } from "../src/lib/streams/addons.ts";
+import * as addonDetect from "../src/lib/streams/addon-detect.ts";
+import * as addonPriority from "../src/lib/streams/addon-priority.ts";
 import * as pluginModule from "../src/lib/streams/plugins/addon.ts";
 import * as catalogueBase from "../src/lib/streams/plugins/extension/catalogue-base.ts";
 import { persistableAddonOrigin } from "../src/lib/cinemeta.ts";
@@ -252,13 +254,20 @@ test("the picker reads the installed set even while the switch keeps plugins out
           fetchInstalledAddons: async () => [],
           fetchManifestAt: async () => null,
           filterEnabled: (list: unknown[]) => list,
+          loadInstalled: () => [],
         },
-        "@/lib/addons": { userAddons: async () => [], withDebridKeys: (l: unknown[]) => [...l] },
+        "@/lib/addons": {
+          askUserAddons: async () => [],
+          withDebridKeys: (l: unknown[]) => [...l],
+        },
+        "@/lib/streams/addon-detect": addonDetect,
+        "@/lib/streams/addon-priority": addonPriority,
         "@/lib/addons-store/reorder": {
           applyOrderToItems: (l: unknown[]) => l,
           loadDisplayOrder: () => [],
         },
         "@/lib/streams/plugins": {
+          installedStreamPluginsSync: () => [],
           loadStreamPlugins: async () => {
             loads++;
           },
@@ -269,7 +278,7 @@ test("the picker reads the installed set even while the switch keeps plugins out
         },
         "@/lib/plugins/auto-check": { schedulePluginAutoCheck() {} },
       },
-      { console: { info() {} } },
+      { console: { info() {} }, window: new EventTarget() },
     );
     h.exports.run = (s: Record<string, unknown>) => h.exports.useAddons(null, s);
     h.render({ ...DEFAULT, ...settings });

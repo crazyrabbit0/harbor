@@ -418,8 +418,6 @@ const appFill: Record<string, string> = {
   "On your disk": "En tu disco",
   "On. New episodes grab themselves.":
     "Activado. Los episodios nuevos se descargan automáticamente.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Desactiva esto únicamente si ya tienes instalado un complemento de metadatos, como AIOMetadata o AIOStreams. Sin uno, los títulos y las colecciones pueden aparecer completamente vacíos. Los datos de Cinemeta pueden quedar desactualizados y mostrar como TBA episodios ya estrenados, por lo que conviene reemplazarlo.",
   "Open {title}": "Abrir {title}",
   "Open in browser": "Abrir en el navegador",
   "Open manga": "Abrir manga",
@@ -671,8 +669,6 @@ const appFill: Record<string, string> = {
   "Tune anime": "Ajustar anime",
   "Turn on controller support to light up your inputs here.":
     "Activa la compatibilidad con controles para que tus entradas se iluminen aquí.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Desactívalo para eliminar Cinemeta por completo y usar solo tus propios complementos de metadatos, como AIOMetadata o AIOStreams. Cinemeta puede quedar desactualizado y mostrar como TBA episodios que ya se estrenaron. Déjalo activado a menos que tengas instalado un complemento de metadatos; de lo contrario, los títulos no tendrán detalles.",
   "TV uses wide rounded cards with the logo on the art, like a TV home screen. Poster is the classic grid.":
     "En TV se usan tarjetas horizontales redondeadas con el logotipo sobre la imagen, como en la pantalla de inicio de un televisor. Póster usa la cuadrícula clásica.",
   "Two columns": "Dos columnas",

@@ -1,6 +1,4 @@
 const appFill: Record<string, string> = {
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "AIOMetadataやAIOStreamsなどのメタデータアドオンをすでにインストールしている場合にのみ、これをオフにしてください。メタデータアドオンがないと、作品やコレクションを開いても何も表示されないことがあります。Cinemetaは情報が古くなり、配信済みのエピソードがTBAと表示される場合があります。これがCinemetaを置き換える理由です。",
   "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
     "メタデータアドオンが検出されません。タイトルを読み込めるようHarborはCinemetaを代わりに使用していますが、別のアドオンをインストールする場合を除き、この設定をオンに戻してください。",
   "Checking sources and audio": "ソースと音声を確認中",
@@ -778,8 +776,6 @@ const appFill: Record<string, string> = {
   "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
     "初期設定ではオフです。コントローラーでHarborを操作できるのは、Harborのウィンドウが選択されているときだけです。同じコントローラーでゲームをする場合は、オフのままにしてください。",
   "Use Cinemeta for title metadata": "タイトルのメタデータにCinemetaを使用",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "オフにするとCinemetaを完全に無効にし、AIOMetadataやAIOStreamsなど、ご自身のメタデータアドオンのみを使用します。Cinemetaの情報は古くなり、配信済みのエピソードがTBAと表示されることがあります。メタデータアドオンをインストールしていない場合はオンのままにしてください。オフにするとタイトルの詳細が表示されません。",
   "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Setup. Harbor closes, the installer finishes, then Harbor reopens.":
     "このアップデートではHarbor内蔵のプレイヤーとツールも置き換えるため、Harbor Setupからインストールします。Harborが終了し、インストール完了後に再起動します。",
   "This one installs through Harbor Setup, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":

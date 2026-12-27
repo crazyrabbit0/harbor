@@ -585,8 +585,6 @@ const appFill: Record<string, string> = {
   "On a voyage": "Auf einer Reise",
   "On your disk": "Auf deiner Festplatte",
   "On. New episodes grab themselves.": "Ein. Neue Episoden werden automatisch heruntergeladen.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Schalte dies nur aus, wenn du bereits ein Metadaten-Add-on wie AIOMetadata oder AIOStreams installiert hast. Ohne ein solches Add-on können Titel und Sammlungen beim Öffnen völlig leer sein. Die Daten von Cinemeta können veraltet sein und bereits veröffentlichte Folgen als TBA anzeigen. Das ist der Grund, es zu ersetzen.",
   "Open AniList again": "AniList erneut öffnen",
   "Open MyAnimeList again": "MyAnimeList erneut öffnen",
   "Open Voyages": "Voyages öffnen",
@@ -962,8 +960,6 @@ const appFill: Record<string, string> = {
   "Tune anime": "Anime anpassen",
   "Turn on controller support to light up your inputs here.":
     "Aktiviere die Controller-Unterstützung, damit deine Eingaben hier aufleuchten.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Schalte dies aus, um Cinemeta vollständig zu entfernen und ausschließlich eigene Metadaten-Add-ons wie AIOMetadata oder AIOStreams zu verwenden. Die Daten von Cinemeta können veraltet sein und bereits veröffentlichte Folgen als TBA anzeigen. Lass es eingeschaltet, sofern du kein Metadaten-Add-on installiert hast, da Titel sonst keine Details enthalten.",
   "Two columns": "Zwei Spalten",
   "Undo All": "Alles rückgängig machen",
   "Unknown release": "Unbekannte Veröffentlichung",

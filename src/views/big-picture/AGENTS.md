@@ -15,7 +15,7 @@ Desktop Big Picture mode and the whole Android TV app. Flat `bp-*.tsx`/`use-bp-*
 
 ## Conventions
 
-- Navigation is its own route stack, not `lib/view.tsx`. `useView()` is used only to open the picker and the player overlays.
+- Navigation is its own route stack, not `lib/view.tsx`. `useView()` only reads which picker, player or page is open there. `useViewActions()` opens the player and, together with `exitBigPicture()`, the pages outside Big Picture (settings, addons, manga and eBooks); offer such a way out only where it can be used (`useLeaveForAddons` in `bp-stream-dialogs.tsx`: not for a child, a locked tab or the TV app).
 - Focus lives in DOM attributes, not React state. The engine only sees `data-bp-*`: `focusable`, `focus`, `disabled`, `autofocus`, `row`, `row-key`, `rail-row`, `scroll-x`, `scroll-y`, `center`, `grid`, `tab`, `root`, `overlay`, `dialog`, `restore-key`, `tv`. Mark new layouts with these.
 - Playback mounts a second hidden `[data-bp-root]`, so look elements up with `bpFirstVisible` (`bp-visible.ts`), never a bare `querySelector`.
 - Lead-tile keys go through `isBpLeadKey` (`label:`, `bp-lead:` prefixes); don't add a third literal prefix.

@@ -243,8 +243,6 @@ const discovery: Record<string, string> = {
   "Game search needs an API key before it can run.": "需要先设置 API 密钥才能搜索游戏。",
   "Music search needs an API key before it can run.": "需要先设置 API 密钥才能搜索音乐。",
   "Check the spelling or try a shorter search.": "请检查拼写或尝试缩短搜索词。",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "仅当你已安装 AIOMetadata 或 AIOStreams 等元数据插件时，才关闭此项。若没有元数据插件，打开影视内容和合集时可能完全空白。Cinemeta 的数据可能会过时，将已播出的剧集显示为 TBA，这正是需要替换它的原因。",
   "Current show": "当前节目",
   "This show": "本节目",
   "Trending on {source}": "{source} 上的热门内容",
@@ -310,8 +308,6 @@ const discovery: Record<string, string> = {
   "Search a line by its words": "按台词内容搜索",
   "Search all sources again for more subtitles": "重新搜索所有来源以查找更多字幕",
   "Use Cinemeta for title metadata": "使用 Cinemeta 获取标题元数据",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "关闭此选项可彻底移除 Cinemeta，仅使用你自己的元数据插件，例如 AIOMetadata 或 AIOStreams。Cinemeta 的数据可能过时，并将已发布的剧集显示为 TBA。除非你已安装元数据插件，否则请保持开启，以免影片和节目没有详细信息。",
   "Press play on something. It'll show up here once you start watching.":
     "请播放任意内容。开始观看后，它就会显示在这里。",
   "Show cursors": "显示光标",
@@ -375,7 +371,6 @@ const discovery: Record<string, string> = {
   "Show everything anyway": "仍要显示全部",
   "Search wider": "扩大搜索范围",
   "Wide search · still empty": "扩大搜索范围 · 仍无结果",
-  "· This title is too new and no source has it cached yet.": "· 此条目太新，尚无来源缓存。",
   "Browse streams manually": "手动浏览视频流",
   "Browse addons": "浏览插件",
   "this title": "此条目",

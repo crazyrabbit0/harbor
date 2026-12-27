@@ -344,31 +344,18 @@ const misc: Record<string, string> = {
     "この作品に正しく一致するリリースはまだわずかです。再生前にファイル名とサイズを確認してください。",
   "Show everything anyway": "それでもすべて表示",
   "No source returned a stream": "どのソースからもストリームが返されませんでした",
-  "Anime sources are usually richer through a stream addon with an anime config. Make sure one is installed in Stremio.":
-    "アニメのソースは通常、アニメ設定のあるストリームアドオンを使うと充実します。そのようなアドオンが Stremio にインストールされていることを確認してください。",
   "On the web, Harbor can only reach addons that allow browser access. For unreleased titles, no source typically exists yet.":
     "Web版の Harbor からアクセスできるのは、ブラウザアクセスを許可するアドオンのみです。未公開作品には通常、まだソースがありません。",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Stremio にログインすると、Harbor でアドオンコレクションを利用できます。古い作品や海外作品を見つけるには、デブリッドアドオンが必要になることがよくあります。",
   "Strict filters dropped everything": "厳格なフィルターですべて除外されました",
   "Search wider": "検索範囲を広げる",
   "Wide search · still empty": "広範囲検索・結果なし",
   "Not out yet": "まだ公開されていません",
   "Filters off · still empty": "フィルターOFF・結果なし",
   "This source": "このソース",
-  "We could not find a working stream": "再生可能なストリームが見つかりませんでした",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "・デブリッドキー（TorBox、Real-Debrid など）がないか、期限切れです。",
-  "· No stream addon is installed yet.": "・ストリームアドオンがまだインストールされていません。",
-  "· This title is too new and no source has it cached yet.":
-    "・この作品は新しすぎるため、まだどのソースにもキャッシュされていません。",
   "Browse streams manually": "ストリームを手動で選ぶ",
   "Send a bug report": "バグを報告",
   "Debrid is down": "デブリッドが停止中です",
   "No streaming sources yet": "ストリーミングソースはまだありません",
-  "· Install a stream addon.": "・ストリームアドオンをインストールしてください。",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "・デブリッドキー（TorBox、Real-Debrid、AllDebrid、Premiumize、Debrid-Link）を追加してください。",
   "Browse addons": "アドオンを見る",
   seeders: "シーダー",
   "this title": "この作品",

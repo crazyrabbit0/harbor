@@ -1466,8 +1466,6 @@ const audit: Record<string, string> = {
   "Turn off the native window title bar above to use Harbor's hybrid bar instead.":
     "Nonaktifkan bilah judul jendela bawaan di atas untuk menggunakan bilah hibrida Harbor sebagai gantinya.",
   "Turn on network serving": "Aktifkan layanan melalui jaringan",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Nonaktifkan ini untuk menghapus Cinemeta sepenuhnya dan hanya menggunakan addon metadata Anda sendiri, seperti AIOMetadata atau AIOStreams. Data Cinemeta dapat menjadi usang dan menampilkan episode yang sudah dirilis sebagai TBA. Biarkan aktif kecuali Anda telah memasang addon metadata, atau judul tidak akan memiliki detail.",
   Turnovers: "Kehilangan bola",
   "Turns your phone into a remote for this computer: play, pause, seek, volume, and casting, all from the couch. Open the Wi-Fi address on your phone's browser.":
     "Mengubah ponsel Anda menjadi kendali jarak jauh untuk komputer ini: putar, jeda, geser posisi pemutaran, atur volume, dan casting, semuanya dari sofa. Buka alamat Wi-Fi di browser ponsel Anda.",

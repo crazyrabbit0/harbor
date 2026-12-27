@@ -359,8 +359,6 @@ const extra: Record<string, string> = {
   "How dark the gradient behind the featured title on Home is. 100% is the classic look; lower it to let more of the artwork show through.":
     "Intensité du dégradé sombre derrière le titre mis en avant sur l’accueil. 100% correspond au style classique ; réduisez-la pour mieux voir l’illustration.",
   "How keys behave during playback.": "Comportement des touches pendant la lecture.",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Part de la description de chaque source affichée par le sélecteur Stremio. Complet conserve tout ce que l’extension envoie, ce qui est important pour AIOStreams et les autres formats personnalisés.",
   "How often the profile screen appears when you have more than one profile.":
     "Fréquence d’affichage de l’écran des profils lorsque vous en avez plusieurs.",
   "How Play works": "Fonctionnement de la lecture",

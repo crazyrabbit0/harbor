@@ -94,8 +94,6 @@ const miscB: Record<string, string> = {
   "How long files stay": "Dosyaların tutulma süresi",
   "How loud the interface sounds are.": "Arayüz seslerinin yüksekliği.",
   "How many months the loan lasts": "Kredinin kaç ay süreceğini",
-  "How much of each source's description the Stremio picker layout shows. Full keeps everything the addon sends, which matters for AIOStreams and other custom formats.":
-    "Stremio kaynak seçici düzeninde her kaynak açıklamasının ne kadarının gösterileceğini belirler. Tam seçeneği, eklentinin gönderdiği her şeyi korur. Bu, AIOStreams ve diğer özel biçimler için önemlidir.",
   "How much the surface blurs what is behind it.":
     "Yüzeyin arkasındakileri ne kadar bulanıklaştıracağı.",
   "How much theme color the surface carries.": "Yüzeyde ne kadar tema rengi kullanılacağı.",

@@ -828,8 +828,6 @@ const catalog: Record<string, string> = {
   "Only the original sum borrowed": "Hanya pokok pinjaman awal",
   "Only the primary profile can edit other profiles.":
     "Hanya profil utama yang dapat mengedit profil lain.",
-  "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
-    "Nonaktifkan ini hanya jika Anda sudah memasang addon metadata, seperti AIOMetadata atau AIOStreams. Tanpanya, judul dan koleksi dapat terbuka sepenuhnya kosong. Data Cinemeta bisa kedaluwarsa dan menampilkan episode yang sudah dirilis sebagai TBA, sehingga perlu diganti.",
   "Only when I press play": "Hanya saat saya menekan putar",
   "Only you can see your friends, badges, activity, and comments. Your name and avatar stay visible.":
     "Hanya Anda yang dapat melihat teman, lencana, aktivitas, dan komentar Anda. Nama dan avatar Anda tetap terlihat.",

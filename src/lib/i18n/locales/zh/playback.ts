@@ -587,16 +587,7 @@ const playback: Record<string, string> = {
     "未找到可播放的视频流，且尚未配置 Debrid。Real-Debrid、TorBox、AllDebrid、Premiumize 或 Debrid-Link 可解锁原始种子结果。部分插件已内置 Debrid，无需你自己的密钥即可播放。",
   "Set up a debrid": "配置 Debrid",
   "No source returned a stream": "没有任何来源返回视频流",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "请尝试登录 Stremio，以便 Harbor 使用你的插件集合。较老或外语条目通常需要 Debrid 插件才能找到资源。",
-  "We could not find a working stream": "无法找到可用的视频流",
-  "· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.":
-    "· Debrid 密钥（TorBox、Real-Debrid 等）缺失或已过期。",
-  "· No stream addon is installed yet.": "· 尚未安装视频流插件。",
   "Debrid is down": "Debrid 服务不可用",
-  "· Install a stream addon.": "· 安装视频流插件。",
-  "· Add a debrid key (TorBox, Real-Debrid, AllDebrid, Premiumize, Debrid-Link).":
-    "· 添加 Debrid 密钥（TorBox、Real-Debrid、AllDebrid、Premiumize、Debrid-Link）。",
   "No debrid configured": "未配置 Debrid",
   "uncached on debrid": "未缓存在 Debrid 中",
   "Play / Pause": "播放/暂停",
@@ -814,8 +805,6 @@ const playback: Record<string, string> = {
     "Harbor 至少需要一个流媒体源才能播放 {title}。请安装流媒体插件或在设置中添加 debrid 密钥。",
   "Harbor reads the speech in the audio, then slides the subtitle track until the two line up.":
     "Harbor 会识别音频中的语音，然后调整字幕轨，直到两者同步。",
-  "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
-    "Harbor 已为 {title} 尝试 {n} 个播放源，但均无法播放。通常是因为 debrid 密钥已过期、尚未安装流媒体插件，或没有任何服务缓存该片。",
   "Harbor's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "Harbor 的内置 HDR 转 SDR 转换已开启。请在视频调校中将其关闭后再使用此功能。同时运行会让画面被处理两次。",
   "High quality": "高画质",

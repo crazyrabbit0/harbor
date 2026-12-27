@@ -205,8 +205,6 @@ const catalog09: Record<string, string> = {
   "Try deploy again": "Riprova la distribuzione",
   "Try it": "Provalo",
   "Try it for ${n}": "Provalo a ${n}",
-  "Try signing in to Stremio so Harbor can use your addon collection. Older or foreign titles often need a debrid addon to find anything.":
-    "Prova ad accedere a Stremio, così Harbor potrà usare la tua raccolta di Add-on. Per trovare risultati con titoli meno recenti o stranieri, spesso serve un Add-on debrid.",
   "Trying source {n}": "Tentativo con la fonte {n}",
   Tubi: "Tubi",
   "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
@@ -258,8 +256,6 @@ const catalog09: Record<string, string> = {
     "Attiva per mostrare la sezione dei commenti Trakt su film, serie ed episodi.",
   "Turn pages, zoom and switch modes while you read on the big screen.":
     "Volta pagina, usa lo zoom e cambia modalità mentre leggi sul grande schermo.",
-  "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
-    "Disattiva questa opzione per escludere del tutto Cinemeta e usare solo i tuoi Add-on di metadati, come AIOMetadata o AIOStreams. I dati di Cinemeta possono diventare obsoleti e indicare come TBA episodi già usciti. Lasciala attiva, a meno che tu non abbia installato un Add-on di metadati, altrimenti i titoli non avranno dettagli.",
   "Turn this on to arm the four rules below.":
     "Attiva questa opzione per abilitare le quattro regole qui sotto.",
   "Turn {name} off": "Disattiva {name}",
@@ -670,7 +666,6 @@ const catalog09: Record<string, string> = {
   "Watchlist only": "Solo Lista",
   "Watchlist shows only saved titles": "La Lista mostra solo i titoli salvati",
   "Ways to add an eBook source": "Modi per aggiungere una fonte di eBook",
-  "We could not find a working stream": "Non abbiamo trovato uno stream funzionante",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Non abbiamo trovato nessuno con l'handle @{handle}. L'handle potrebbe essere cambiato o il profilo potrebbe essere stato rimosso.",
   "We couldn't load your saved favourites": "Impossibile caricare i preferiti salvati",
