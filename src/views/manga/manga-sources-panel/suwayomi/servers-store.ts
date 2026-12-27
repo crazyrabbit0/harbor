@@ -6,12 +6,13 @@ import {
   setActiveMangaSource,
 } from "@/lib/manga/sources";
 import { clearSuwayomiAuth } from "@/lib/manga/sources/suwayomi/auth-registry";
-import { normalizeSuwayomiBase } from "@/lib/manga/sources/suwayomi/base-url";
+import { credentialFreeBase, normalizeSuwayomiBase } from "@/lib/manga/sources/suwayomi/base-url";
 import {
   SUWAYOMI_SERVERS_KEY,
   linkServerSource,
   sourceMatchesServer,
 } from "@/lib/manga/sources/suwayomi/server-link";
+import { configServer } from "@/lib/manga/sources/suwayomi/transport";
 import type { SuwayomiAuth, SuwayomiServer } from "./types";
 
 const SERVERS_KEY = SUWAYOMI_SERVERS_KEY;
@@ -80,6 +81,15 @@ function write(list: SuwayomiServer[]): boolean {
   }
 }
 
+/** Leaves these addresses only the logins of the servers saved there. */
+function syncLogins(...baseUrls: string[]): void {
+  const servers = listServers();
+  for (const address of new Set(baseUrls.map(credentialFreeBase))) {
+    clearSuwayomiAuth(address);
+    for (const s of servers) if (credentialFreeBase(s.baseUrl) === address) configServer(s);
+  }
+}
+
 export function getServer(id: string): SuwayomiServer | undefined {
   return listServers().find((s) => s.id === id);
 }
@@ -100,7 +110,7 @@ export function addServer(
   };
   const rest = listServers().filter((s) => s.id !== id);
   if (!write([...rest, server])) return null;
-  if (!server.auth) clearSuwayomiAuth(clean);
+  syncLogins(clean);
   setActiveServer(id);
   const src = linkServerSource(server);
   if (src) setActiveMangaSource(src.id);
@@ -124,7 +134,6 @@ export function updateServer(
     auth: patch.auth === null ? undefined : normalizeAuth(patch.auth ?? current.auth),
   };
   if (!write(list.map((s) => (s.id === id ? next : s)))) return null;
-  if (!next.auth) clearSuwayomiAuth(next.baseUrl);
   const activeSrc = activeMangaSourceId();
   const stale = listMangaSources().filter(
     (s) => s.kind === "suwayomi" && sourceMatchesServer(s.baseUrl, current.baseUrl),
@@ -133,6 +142,7 @@ export function updateServer(
   for (const s of stale) {
     if (!src || s.id !== src.id) removeMangaSource(s.id);
   }
+  syncLogins(current.baseUrl, next.baseUrl);
   if (src && stale.some((s) => s.id === activeSrc)) setActiveMangaSource(src.id);
   notify();
   return next;
@@ -156,6 +166,7 @@ export function removeServer(id: string): void {
       if (remaining.some((o) => sourceMatchesServer(s.baseUrl, o.baseUrl))) continue;
       removeMangaSource(s.id);
     }
+    syncLogins(target.baseUrl);
   }
   notify();
 }

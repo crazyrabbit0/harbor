@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import { LANGUAGES } from "../src/lib/i18n/languages.ts";
 import * as api from "../src/lib/manga/sources/suwayomi/api.ts";
+import { suwayomiAuthFor } from "../src/lib/manga/sources/suwayomi/auth-registry.ts";
+import { configServer } from "../src/lib/manga/sources/suwayomi/transport.ts";
 import * as store from "../src/views/manga/manga-sources-panel/suwayomi/servers-store.ts";
 import { all, named, ofType, treeHarness } from "./helpers/tree-render.ts";
 
@@ -274,4 +276,28 @@ test("a login removed from a server is not sent to it any more", async (t) => {
   assert.deepEqual(await asks(), login);
   store.addServer("a", "http://login.test");
   assert.deepEqual(await asks(), new Set([null]));
+});
+
+test("the login kept for an address is that of a server saved there", () => {
+  localStorage.clear();
+  const login = (host: string) => suwayomiAuthFor(`http://${host}/cover.jpg`);
+  const old = `Basic ${btoa("me:old")}`;
+  const first = store.addServer("first", "http://x.test", { username: "me", password: "old" });
+  const second = store.addServer("second", "http://y.test");
+  store.updateServer(second.id, { baseUrl: "http://x.test" });
+  assert.equal(login("x.test"), old, "another server there without one takes nothing away");
+  store.updateServer(first.id, { baseUrl: "http://z.test" });
+  assert.deepEqual([login("x.test"), login("z.test")], [undefined, old], "it moves along");
+  store.removeServer(first.id);
+  assert.equal(login("z.test"), undefined);
+
+  const inAddress = store.addServer("third", "http://me:old@w.test");
+  assert.equal(login("w.test"), old);
+  store.updateServer(inAddress.id, { baseUrl: "http://v.test" });
+  assert.equal(login("w.test"), undefined);
+
+  configServer({ baseUrl: "http://u.test", auth: { username: "me", password: "old" } });
+  assert.equal(login("u.test"), old);
+  store.updateServer(inAddress.id, { baseUrl: "http://u.test" });
+  assert.equal(login("u.test"), undefined, "a login that was only tried out is not kept");
 });
