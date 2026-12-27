@@ -739,8 +739,6 @@ const catalog10: Record<string, string> = {
     "Mangayomi 저장소이지만 소스가 Dart를 사용하거나 만화용이 아니므로 Harbor에서 가져올 수 없습니다.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Mangayomi 저장소입니다. Harbor는 이 저장소의 JavaScript 소스를 네이티브로 실행합니다. 이 소스를 만화 라이브러리에 추가하려면 가져오세요.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Mangayomi 저장소입니다. 아직 네이티브 가져오기를 지원하지 않습니다. 현재 가장 방대한 카탈로그를 이용하려면 Suwayomi 서버를 실행한 후 서버 섹션에서 Harbor에 연결하세요.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Paperback(iOS) 저장소이므로 Harbor에서 사용할 수 없습니다. 데스크톱 소스를 이용하려면 서버 섹션에서 Suwayomi 서버를 연결하세요.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

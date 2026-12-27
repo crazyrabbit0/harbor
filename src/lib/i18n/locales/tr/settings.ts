@@ -1036,6 +1036,8 @@ const settings: Record<string, string> = {
   "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
     "Tüm Harbor kurulumunuzu tek bir dosyaya aktarın, ardından yeni bir bilgisayarda geri yükleyin veya yedek olarak saklayın. Stremio oturumunuz dışında her şey dâhildir.",
   "Extension repositories": "Eklenti depoları",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Bir deponun dizin dosyasının veya GitHub sayfasının adresini yapıştırın. Yalnızca güvendiğiniz depoları ekleyin.",
   "Extra large": "Çok büyük",
   Failed: "Başarısız",
   "Failed to fetch JSON": "JSON alınamadı",

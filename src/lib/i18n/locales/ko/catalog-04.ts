@@ -40,6 +40,8 @@ const catalog04: Record<string, string> = {
   "Exporting {done}/{total}…": "내보내는 중 {done}/{total}…",
   "Extension dock": "확장 프로그램 도크",
   "Extension repositories": "확장 프로그램 저장소",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "저장소의 인덱스 파일 또는 GitHub 페이지 주소를 붙여 넣으세요. 신뢰할 수 있는 저장소만 추가하세요.",
   Extensions: "확장 프로그램",
   External: "외부",
   "External site: {hostname}": "외부 사이트: {hostname}",

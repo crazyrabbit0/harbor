@@ -508,6 +508,8 @@ const appFill: Record<string, string> = {
     "このサーバーは古すぎるため、Harborからリポジトリを追加できません",
   "The server could not load that repository": "サーバーでこのリポジトリを読み込めませんでした",
   "Extension repositories": "拡張機能リポジトリ",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "リポジトリのインデックスファイルまたはGitHubページのアドレスを貼り付けてください。信頼できるリポジトリだけを追加してください。",
   "Action failed": "操作に失敗しました",
   "update available": "アップデートあり",
   obsolete: "廃止済み",
@@ -674,8 +676,6 @@ const appFill: Record<string, string> = {
   "Import JavaScript sources": "JavaScriptソースをインポート",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
     "これはTachiyomi / Mihonリポジトリです。Android（APK）用の拡張機能のため、Harborでは直接実行できません。これらのソースをデスクトップで使用するには、Suwayomiサーバーを起動し、「サーバー」セクションからHarborに接続してください。",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "これはMangayomiリポジトリです。ネイティブインポートにはまだ対応していません。現時点で最大規模のカタログを利用するには、Suwayomiサーバーを起動し、「サーバー」セクションからHarborに接続してください。",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "これはPaperback（iOS）リポジトリのため、Harborでは使用できません。デスクトップ用ソースを利用するには、「サーバー」セクションからSuwayomiサーバーに接続してください。",
   "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":

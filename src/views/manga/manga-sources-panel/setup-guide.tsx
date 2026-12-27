@@ -25,14 +25,13 @@ ${t(
 )}
 
 ## 1. ${t("Everything else, through your own server (Suwayomi)")}
-${t("This is how you get hundreds of community sources.")}
 
   1. ${t("Download and run Suwayomi Server:")}
      ${SUWAYOMI_RELEASES}
      ${t("It serves a web UI at {url}", { url: "http://localhost:4567" })}
 
   2. ${t(
-    "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.",
+    "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.",
     { url: "http://localhost:4567" },
   )}
 
@@ -74,9 +73,7 @@ function StepList() {
           >
             Suwayomi <ExternalLink size={13} />
           </button>{" "}
-          {t(
-            "on your machine, install the sources you want inside it (hundreds are available), then add its address (like",
-          )}{" "}
+          {t("on your machine, install the sources you want inside it, then add its address (like")}{" "}
           <code className="rounded bg-canvas/60 px-1">http://localhost:4567</code>){" "}
           {t("under Your server above. Everything you enable there shows up here.")}
         </>

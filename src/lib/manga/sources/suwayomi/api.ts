@@ -35,7 +35,7 @@ import {
   gqlUpdateExtension,
   type ExtensionRepo,
 } from "./graphql";
-import { normalizeExtensionRepoUrl } from "./base-url";
+import { extensionRepoUrls } from "./base-url";
 import { notifySuwayomiSourcesChanged, subscribeSuwayomiSourcesChanged } from "./source-events";
 
 export type { ExtensionRepo } from "./graphql";
@@ -209,11 +209,16 @@ export async function listExtensionRepos(config: ServerConfig): Promise<Extensio
 }
 
 export async function addExtensionRepo(config: ServerConfig, url: string): Promise<void> {
-  const indexUrl = normalizeExtensionRepoUrl(url);
-  if (!indexUrl) throw new Error("invalid_url");
+  const indexUrls = extensionRepoUrls(url);
+  if (indexUrls.length === 0) throw new Error("invalid_url");
   const client = configClient(config);
   if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
-  if (!(await gqlAddExtensionRepo(client, indexUrl))) throw new Error("repo_rejected");
+  let added = false;
+  for (const indexUrl of indexUrls) {
+    added = await gqlAddExtensionRepo(client, indexUrl);
+    if (added) break;
+  }
+  if (!added) throw new Error("repo_rejected");
   await gqlFetchExtensions(client);
 }
 

@@ -1240,8 +1240,6 @@ const personalization: Record<string, string> = {
     "Bu bir Mangayomi deposu, ancak kaynakları Dart kullanıyor ya da manga içeriği sunmuyor. Bu nedenle Harbor bunları içe aktaramaz.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Bu bir Mangayomi deposu. Harbor, JavaScript kaynaklarını doğrudan çalıştırır. Bu kaynakları manga kütüphanenize eklemek için içe aktarın.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Bu bir Mangayomi deposu. Doğrudan içe aktarma henüz desteklenmiyor. Şu anda en geniş kataloğa erişmek için bir Suwayomi sunucusu çalıştırın ve Sunucular bölümünden Harbor'ı bu sunucuya bağlayın.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Bu, Harbor'ın kullanamadığı bir Paperback (iOS) deposu. Masaüstü kaynaklarını kullanmak için Sunucular bölümünden Harbor'ı bir Suwayomi sunucusuna bağlayın.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

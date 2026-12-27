@@ -25,8 +25,8 @@ const catalog: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Manga > Siapkan sumber > Folder lokal, lalu pilih folder manga yang sudah Anda miliki (file CBZ atau folder berisi gambar).",
   "Native Title": "Judul Asli",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Buka {url} di browser. Buka area Ekstensi / Jelajahi, tambahkan repositori sumber komunitas, lalu instal sumber yang Anda inginkan (tersedia ratusan). Suwayomi menggunakan repositori ekstensi yang sama dengan ekosistem Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Buka {url} di browser. Buka area Ekstensi / Jelajahi, tambahkan repositori sumber komunitas, lalu instal sumber yang Anda inginkan. Suwayomi menggunakan repositori ekstensi yang sama dengan ekosistem Mihon / Tachiyomi.",
   "Press T to chat...": "Tekan T untuk mengobrol...",
   "Relay deployment requires the Cloudflare API, which is unavailable to browser clients. Use the desktop build to deploy a Worker, then enter the resulting URL below.":
     "Penerapan relai memerlukan Cloudflare API, yang tidak tersedia bagi klien browser. Gunakan versi desktop untuk menerapkan Worker, lalu masukkan URL yang dihasilkan di bawah ini.",

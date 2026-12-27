@@ -14,8 +14,8 @@ import { CARD, INPUT } from "../shared";
 function repoHost(indexUrl: string): string {
   try {
     const u = new URL(indexUrl);
-    const parts = u.pathname.split("/").filter(Boolean);
-    return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : u.host;
+    if (!/^(?:raw\.githubusercontent|(?:www\.)?github)\.com$/.test(u.host)) return u.host;
+    return u.pathname.split("/").slice(1, 3).join("/");
   } catch {
     return indexUrl;
   }
@@ -89,7 +89,9 @@ export function ExtensionRepos({
             ? t("That does not look like a repository URL")
             : msg === "repos_unsupported"
               ? t("This server is too old to add repos from Harbor")
-              : t("The server could not load that repository"),
+              : msg === "suwayomi_graphql_unreachable"
+                ? t("Could not reach this server")
+                : t("The server could not load that repository"),
         );
       })
       .finally(() => {
@@ -117,6 +119,11 @@ export function ExtensionRepos({
         <Library size={16} />
         <span className="text-[13.5px] font-semibold text-ink">{t("Extension repositories")}</span>
       </div>
+      <p id="extension-repo-hint" className="text-[13px] leading-relaxed text-ink-muted">
+        {t(
+          "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.",
+        )}
+      </p>
 
       {repos.length > 0 && (
         <div className="flex flex-col gap-1.5">
@@ -151,6 +158,8 @@ export function ExtensionRepos({
             if (e.key === "Enter") void add(url);
           }}
           placeholder="https://example.com/index.min.json"
+          aria-label={t("Add a repository")}
+          aria-describedby="extension-repo-hint"
           inputMode="url"
           autoCapitalize="off"
           spellCheck={false}

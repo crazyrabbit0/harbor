@@ -32,18 +32,48 @@ export function normalizeSuwayomiBase(raw: string): string | null {
   return `${u.protocol}//${creds}${u.host}${path}`;
 }
 
-export function normalizeExtensionRepoUrl(raw: string): string | null {
-  const t = raw.trim();
-  if (!/^https?:\/\/.+/i.test(t)) return null;
-  if (/\/index(\.min)?\.json(\?.*)?$/i.test(t)) return t;
-  const gh = t.match(
-    /^https?:\/\/github\.com\/([^/]+)\/([^/?#]+?)(?:\.git)?(?:\/tree\/([^/?#]+))?\/?$/i,
-  );
-  if (gh) {
-    const branch = gh[3] || "repo";
-    return `https://raw.githubusercontent.com/${gh[1]}/${gh[2]}/${branch}/index.min.json`;
+const INDEX_FILE = /\.(?:json|pb)$/i;
+
+function githubRepoUrls({ pathname, search }: URL): string[] {
+  const [owner, name, view, ...rest] = pathname.split("/").filter(Boolean);
+  if (!owner || !name) return [];
+  const repo = `${owner}/${name.replace(/\.git$/i, "")}`;
+  const raw = `https://github.com/${repo}/raw`;
+  const inside = rest.join("/");
+  if (INDEX_FILE.test(inside)) {
+    if (view === "releases") return [`https://github.com/${repo}/releases/${inside}${search}`];
+    return [`${raw}/${inside}${view === "raw" ? search : ""}`];
   }
-  return t.replace(/\/+$/, "") + "/index.min.json";
+  const branch = (view === "tree" && inside) || "repo";
+  return [
+    `${raw}/${branch}/index.pb`,
+    `https://raw.githubusercontent.com/${repo}/${branch}/index.min.json`,
+  ];
+}
+
+/** The index files an address typed by the user can mean, best guess first; none if it is no address. */
+export function extensionRepoUrls(raw: string): string[] {
+  const typed = raw.trim();
+  // A host copied without its scheme. A bare IP address is left out, since those rarely have https.
+  const bare = /^(?:[\w-]+\.)+[a-z][\w-]*(?::\d+)?\/./i.test(typed);
+  let u: URL;
+  try {
+    u = new URL(bare ? `https://${typed}` : typed);
+  } catch {
+    return [];
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:") return [];
+  // "https://https://..." reads as a host named https.
+  if (/^https?$/.test(u.hostname)) return [];
+  if (/^(?:www\.)?github\.com$/.test(u.hostname)) return githubRepoUrls(u);
+  u.hash = "";
+  let path = u.pathname;
+  while (path.endsWith("/")) path = path.slice(0, -1);
+  const files = INDEX_FILE.test(path) ? [path] : [`${path}/index.pb`, `${path}/index.min.json`];
+  return files.map((file) => {
+    u.pathname = file;
+    return u.href;
+  });
 }
 
 export function credentialFreeBase(base: string): string {

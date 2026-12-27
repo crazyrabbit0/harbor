@@ -1127,8 +1127,6 @@ const catalog08: Record<string, string> = {
     "Questo è un repository Mangayomi, ma le sue fonti usano Dart o non sono fonti manga, quindi Harbor non può importarle.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Questo è un repository Mangayomi. Harbor esegue nativamente le sue fonti JavaScript. Importale per aggiungerle alla tua libreria manga.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Questo è un repository Mangayomi. L'importazione nativa non è ancora supportata. Per accedere subito al catalogo più ampio, avvia un server Suwayomi e collegalo a Harbor dalla sezione Server.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Questo è un repository Paperback (iOS), che Harbor non può usare. Per le fonti desktop, collega un server Suwayomi dalla sezione Server.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

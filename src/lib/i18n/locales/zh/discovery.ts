@@ -298,8 +298,6 @@ const discovery: Record<string, string> = {
   "Trending on {site}": "{site} 热门内容",
   "Browse sources": "浏览内容源",
   "No lists to show": "没有可显示的列表",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "这是 Mangayomi 仓库。目前尚不支持原生导入。要使用目前最丰富的内容目录，请运行 Suwayomi 服务器，然后在“服务器”部分将 Harbor 连接到该服务器。",
   "Search {name}": "搜索 {name}",
   "Show filters": "显示筛选条件",
   "Pin the catalogs you want up top, hide the ones you never open, and reorder your pinned rails. Your browse view updates instantly.":

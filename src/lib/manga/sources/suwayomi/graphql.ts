@@ -332,6 +332,7 @@ export async function gqlListExtensionRepos(client: SuwayomiClient): Promise<Ext
     }));
 }
 
+/** False when the server refuses the address; throws when it does not answer, since it may have added it. */
 export async function gqlAddExtensionRepo(
   client: SuwayomiClient,
   indexUrl: string,
@@ -339,7 +340,10 @@ export async function gqlAddExtensionRepo(
   const q = `mutation($url: String!) {
     addExtensionStore(input: { indexUrl: $url }) { extensionStore { indexUrl } }
   }`;
-  const data = await gql(client, q, { url: indexUrl });
+  const data = await gqlMutation(client, q, { url: indexUrl }).catch((err: Error) => {
+    if (err.message === "suwayomi_graphql_unreachable") throw err;
+    return null;
+  });
   return !!data?.addExtensionStore?.extensionStore;
 }
 

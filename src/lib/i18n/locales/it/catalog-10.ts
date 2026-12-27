@@ -296,8 +296,8 @@ const catalog10: Record<string, string> = {
   "on disk": "sul disco",
   "on the left, then": "a sinistra, poi",
   "on the {themeName} theme.": "nel tema {themeName}.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "sul tuo dispositivo, installa al suo interno le fonti che desideri (ce ne sono centinaia), quindi aggiungi il suo indirizzo (come",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "sul tuo dispositivo, installa al suo interno le fonti che desideri, quindi aggiungi il suo indirizzo (come",
   "once every 14 days": "una volta ogni 14 giorni",
   optional: "facoltativo",
   "optional cover": "copertina facoltativa",

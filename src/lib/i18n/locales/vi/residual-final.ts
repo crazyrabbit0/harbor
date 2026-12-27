@@ -283,14 +283,12 @@ const residualFinal: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Manga > Thiết lập nguồn > Thư mục cục bộ, rồi chọn một thư mục manga mà bạn đã sở hữu (tệp CBZ hoặc các thư mục chứa ảnh).",
   "Native Title": "Tên gốc",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Mở {url} trong trình duyệt. Đi đến mục Extensions / Browse, thêm một kho nguồn cộng đồng, rồi cài đặt các nguồn bạn muốn (có hàng trăm nguồn). Suwayomi sử dụng cùng các kho tiện ích mở rộng với hệ sinh thái Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Mở {url} trong trình duyệt. Đi đến mục Extensions / Browse, thêm một kho nguồn cộng đồng, rồi cài đặt các nguồn bạn muốn. Suwayomi sử dụng cùng các kho tiện ích mở rộng với hệ sinh thái Mihon / Tachiyomi.",
   "Press T to chat...": "Nhấn T để trò chuyện...",
   "SIMKL rating picker": "Bộ chọn điểm SIMKL",
   "Sharing diagnostics": "Đang chia sẻ dữ liệu chẩn đoán",
   "That font is {size} MB. Max is 4 MB.": "Phông chữ đó có dung lượng {size} MB. Tối đa là 4 MB.",
-  "This is how you get hundreds of community sources.":
-    "Đây là cách bạn có thể truy cập hàng trăm nguồn cộng đồng.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     'Không hỗ trợ loại phông chữ ".{extension}". Hãy dùng TTF, OTF, WOFF hoặc WOFF2.',
   "#1 this week": "Số 1 tuần này",

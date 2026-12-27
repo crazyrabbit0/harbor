@@ -158,8 +158,8 @@ const manga: Record<string, string> = {
   "Not sure which? Load page 2 of the site in a browser and watch what changes in the address bar.":
     "Vous ne savez pas lequel choisir ? Ouvrez la page 2 du site dans un navigateur et observez ce qui change dans la barre d’adresse.",
   "Oldest first": "Les plus anciens d’abord",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "sur votre machine, installez-y les sources souhaitées (des centaines sont disponibles), puis ajoutez son adresse (comme",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "sur votre machine, installez-y les sources souhaitées, puis ajoutez son adresse (comme",
   "One Piece, Naruto and more worlds": "One Piece, Naruto et bien d’autres univers",
   "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
     "N’ajoutez que des dépôts auxquels vous faites confiance. Harbor ne peut garantir la fiabilité des plugins tiers.",

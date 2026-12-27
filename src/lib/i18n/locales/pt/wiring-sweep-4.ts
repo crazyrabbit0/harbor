@@ -284,13 +284,11 @@ const wiringSweep4: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Mangá > Configurar uma fonte > Pasta local e escolha uma pasta de mangás que você já possui (arquivos CBZ ou pastas de imagens).",
   "Native Title": "Título original",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Abra {url} em um navegador. Acesse a área Extensões / Explorar, adicione um repositório comunitário de fontes e instale as fontes desejadas (há centenas disponíveis). O Suwayomi usa os mesmos repositórios de extensões do ecossistema Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Abra {url} em um navegador. Acesse a área Extensões / Explorar, adicione um repositório comunitário de fontes e instale as fontes desejadas. O Suwayomi usa os mesmos repositórios de extensões do ecossistema Mihon / Tachiyomi.",
   "SIMKL rating picker": "Seletor de avaliação do SIMKL",
   "Sharing diagnostics": "Compartilhamento de diagnósticos",
   "That font is {size} MB. Max is 4 MB.": "Essa fonte tem {size} MB. O máximo é 4 MB.",
-  "This is how you get hundreds of community sources.":
-    "É assim que você obtém centenas de fontes da comunidade.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     'O tipo de fonte ".{extension}" não é compatível. Use TTF, OTF, WOFF ou WOFF2.',
   "Press T to chat...": "Pressione T para conversar...",

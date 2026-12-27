@@ -1374,8 +1374,8 @@ const catalogMO: Record<string, string> = {
   "on disk": "डिस्क पर",
   "on the left, then": "बाईं ओर, फिर",
   "on the {themeName} theme.": "{themeName} थीम पर।",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "अपनी मशीन पर, इसमें अपने मनचाहे स्रोत इंस्टॉल करें (सैकड़ों उपलब्ध हैं), फिर इसका पता जोड़ें (जैसे",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "अपनी मशीन पर, इसमें अपने मनचाहे स्रोत इंस्टॉल करें, फिर इसका पता जोड़ें (जैसे",
   "once every 14 days": "हर 14 दिन में एक बार",
   optional: "वैकल्पिक",
   "optional cover": "वैकल्पिक कवर",

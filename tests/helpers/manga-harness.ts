@@ -136,7 +136,7 @@ export function suwayomiStack(client: FakeClient) {
     "./transport": transport,
     "./rest": rest,
     "./graphql": graphql,
-    "./base-url": { normalizeExtensionRepoUrl: (url: string) => url },
+    "./base-url": { extensionRepoUrls: (url: string) => [url] },
     "./source-events": events,
   });
   const provider = load("provider", {

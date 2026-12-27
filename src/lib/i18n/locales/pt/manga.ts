@@ -313,8 +313,8 @@ const manga: Record<string, string> = {
   like: "como",
   "list view": "visualização em lista",
   "matches every page image in order.": "corresponde a cada imagem de página, em ordem.",
-  "on your machine, install the sources you want inside it (hundreds are available), then add its address (like":
-    "na sua máquina, instale as fontes que você quiser nele (centenas estão disponíveis), depois adicione o endereço dele (como",
+  "on your machine, install the sources you want inside it, then add its address (like":
+    "na sua máquina, instale as fontes que você quiser nele, depois adicione o endereço dele (como",
   "optional cover": "capa opcional",
   or: "ou",
   "page {n}": "página {n}",

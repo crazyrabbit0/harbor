@@ -892,14 +892,12 @@ const coverage: Record<string, string> = {
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
     "Ouvrez Manga > Configurer une source > Dossier local, puis choisissez un dossier contenant des mangas que vous possédez déjà (fichiers CBZ ou dossiers d’images).",
   "Native Title": "Titre original",
-  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want (hundreds are available). Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
-    "Ouvrez {url} dans un navigateur. Accédez à la section Extensions / Parcourir, ajoutez un dépôt communautaire de sources, puis installez les sources souhaitées (des centaines sont disponibles). Suwayomi utilise les mêmes dépôts d’extensions que l’écosystème Mihon / Tachiyomi.",
+  "Open {url} in a browser. Go to the Extensions / Browse area, add a community source repository, then install the sources you want. Suwayomi uses the same extension repos the Mihon / Tachiyomi ecosystem does.":
+    "Ouvrez {url} dans un navigateur. Accédez à la section Extensions / Parcourir, ajoutez un dépôt communautaire de sources, puis installez les sources souhaitées. Suwayomi utilise les mêmes dépôts d’extensions que l’écosystème Mihon / Tachiyomi.",
   "SIMKL rating picker": "Sélecteur de note SIMKL",
   "Sharing diagnostics": "Partage des diagnostics",
   "That font is {size} MB. Max is 4 MB.":
     "Cette police occupe {size} Mo. La taille maximale est de 4 Mo.",
-  "This is how you get hundreds of community sources.":
-    "C’est ainsi que vous accédez à des centaines de sources communautaires.",
   'Unsupported font type ".{extension}". Use TTF, OTF, WOFF, or WOFF2.':
     "Le type de police « .{extension} » n’est pas pris en charge. Utilisez TTF, OTF, WOFF ou WOFF2.",
   "#1 this week": "N° 1 cette semaine",

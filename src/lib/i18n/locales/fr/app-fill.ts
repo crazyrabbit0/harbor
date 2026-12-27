@@ -181,6 +181,8 @@ const appFill: Record<string, string> = {
   "Exit AI mode": "Quitter le mode IA",
   "Exit this video?": "Quitter cette vidéo ?",
   "Extension repositories": "Dépôts d’extensions",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "Collez l’adresse du fichier d’index d’un dépôt ou de sa page GitHub. N’ajoutez que des dépôts auxquels vous faites confiance.",
   "Favorite Anime": "Anime préférés",
   "Favorite Characters": "Personnages préférés",
   "Favorite Manga": "Mangas préférés",
@@ -606,8 +608,6 @@ const appFill: Record<string, string> = {
     "Ceci est un dépôt Mangayomi, mais ses sources utilisent Dart ou ne sont pas des sources de mangas. Harbor ne peut donc pas les importer.",
   "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
     "Ceci est un dépôt Mangayomi. Harbor exécute nativement ses sources JavaScript. Importez-les pour ajouter ces sources à votre bibliothèque de mangas.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Il s’agit d’un dépôt Mangayomi. L’importation native n’est pas encore prise en charge. Pour accéder dès aujourd’hui au catalogue le plus vaste, lancez un serveur Suwayomi et connectez-y Harbor depuis la section Serveurs.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "Il s’agit d’un dépôt Paperback (iOS), que Harbor ne peut pas utiliser. Pour les sources sur ordinateur, connectez un serveur Suwayomi depuis la section Serveurs.",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":

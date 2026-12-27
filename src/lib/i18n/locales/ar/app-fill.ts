@@ -854,6 +854,8 @@ const appFill: Record<string, string> = {
     "هذا الخادم قديم جدًا لإضافة المستودعات عبر Harbor",
   "The server could not load that repository": "تعذّر على الخادم تحميل ذلك المستودع",
   "Extension repositories": "مستودعات الإضافات",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "الصق عنوان ملف فهرس المستودع أو صفحته على GitHub. لا تضف إلا المستودعات التي تثق بها.",
   "Action failed": "فشل الإجراء",
   "update available": "تحديث متاح",
   obsolete: "متقادم",
@@ -1119,8 +1121,6 @@ const appFill: Record<string, string> = {
   "Import JavaScript sources": "استيراد مصادر JavaScript",
   "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
     "هذا مستودع Tachiyomi / Mihon. هذه إضافات Android (APK)، لذا لا يستطيع Harbor تشغيلها مباشرةً. لاستخدام هذه المصادر على سطح المكتب، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "هذا مستودع Mangayomi. الاستيراد الأصلي غير مدعوم بعد. للحصول على أكبر كتالوج متاح اليوم، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
   "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
     "هذا مستودع Paperback (iOS)، وهو ما لا يستطيع Harbor استخدامه. للحصول على مصادر لسطح المكتب، اربط خادم Suwayomi من قسم الخوادم.",
   "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":

@@ -753,6 +753,8 @@ const catalogDF: Record<string, string> = {
   "Exporting {done}/{total}…": "एक्सपोर्ट हो रहा है {done}/{total}…",
   "Extension dock": "एक्सटेंशन डॉक",
   "Extension repositories": "एक्सटेंशन रिपॉज़िटरी",
+  "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":
+    "किसी रिपॉज़िटरी की इंडेक्स फ़ाइल या उसके GitHub पेज का पता पेस्ट करें। केवल भरोसेमंद रिपॉज़िटरी ही जोड़ें।",
   Extensions: "एक्सटेंशन",
   External: "बाहरी",
   "External site: {hostname}": "बाहरी साइट: {hostname}",
