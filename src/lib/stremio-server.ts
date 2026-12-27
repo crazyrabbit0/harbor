@@ -131,7 +131,7 @@ export async function awaitCastServerReady(timeoutMs = 5000): Promise<boolean> {
     await new Promise((r) => window.setTimeout(r, READY_WAIT_POLL_MS));
     const s = await getCastServerStatus();
     if (s?.ready) return true;
-    if (await httpProbe(true, bundledServerUrl())) return true;
+    if (await probeBundledServer()) return true;
     if (s && !s.running && s.restart_count >= 3) return false;
   }
   return false;
@@ -148,6 +148,11 @@ export async function probeStremioServer(force = false, base?: string): Promise<
     }
   }
   return httpProbe(force, bundledServerUrl());
+}
+
+/** Asks Harbor's own server itself, for when its status is already known or cannot be read. */
+export function probeBundledServer(): Promise<boolean> {
+  return httpProbe(true, bundledServerUrl());
 }
 
 async function httpProbe(force: boolean, base: string): Promise<boolean> {

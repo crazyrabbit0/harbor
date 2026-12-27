@@ -56,7 +56,7 @@ async function probeServer(url: string): Promise<TestResult> {
 export function RemoteServerSection() {
   const { settings, update } = useSettings();
   const t = useT();
-  const saved = settings.remoteStreamServerUrl;
+  const saved = normalizeServerUrl(settings.remoteStreamServerUrl);
   const [draft, setDraft] = useState(saved);
   const [reach, setReach] = useState<boolean | null>(null);
   const [testing, setTesting] = useState(false);
