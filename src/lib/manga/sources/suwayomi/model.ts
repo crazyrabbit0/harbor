@@ -1,6 +1,6 @@
 import { safeFetchLocal } from "@/lib/safe-fetch";
 import { mangaThrottle, type MangaSummary } from "@/lib/manga/types";
-import { normalizeSuwayomiBase } from "./base-url";
+import { addressLogin, credentialFreeBase } from "./base-url";
 import { registerSuwayomiAuth, suwayomiAuthFor } from "./auth-registry";
 
 export type SuwayomiServer = {
@@ -42,7 +42,8 @@ export type SuwayomiClient = {
   getOk(path: string): Promise<boolean>;
   deleteOk(path: string): Promise<boolean>;
   postJson(path: string, body: unknown): Promise<any | null>;
-  probeStatus(path: string): Promise<number | null>;
+  /** The status of an answer, null without one. With a body the question is posted. */
+  probeStatus(path: string, body?: unknown): Promise<number | null>;
 };
 
 const DELIM = "~";
@@ -55,31 +56,30 @@ export function trimBase(raw: string): string {
   return raw.replace(/\/+$/, "");
 }
 
-export function makeServer(baseUrl: string, basicAuth?: string): SuwayomiServer {
-  const normalized = normalizeSuwayomiBase(baseUrl) ?? baseUrl;
-  let base = trimBase(normalized);
-  let user: string | undefined;
-  let pass: string | undefined;
-  try {
-    const u = new URL(normalized);
-    if (u.username) {
-      user = decodeURIComponent(u.username);
-      pass = decodeURIComponent(u.password);
-      u.username = "";
-      u.password = "";
-      base = trimBase(u.origin + u.pathname);
-    }
-  } catch {
-    /* keep base */
-  }
+function basicHeader(user: string, pass: string): string {
+  const bytes = new TextEncoder().encode(`${user}:${pass}`);
+  return `Basic ${btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""))}`;
+}
+
+/** A server with the login it is given and no other. Nothing about it is remembered. */
+export function describeServer(baseUrl: string, basicAuth?: string): SuwayomiServer {
+  const base = trimBase(credentialFreeBase(baseUrl));
+  const written = addressLogin(baseUrl);
+  let user = written?.username;
+  let pass = written?.password;
   if (basicAuth && basicAuth.includes(":")) {
     const at = basicAuth.indexOf(":");
     user = basicAuth.slice(0, at);
     pass = basicAuth.slice(at + 1);
   }
-  const authHeader = user ? `Basic ${btoa(`${user}:${pass ?? ""}`)}` : suwayomiAuthFor(base);
-  registerSuwayomiAuth(base, authHeader);
+  const authHeader = user || pass ? basicHeader(user ?? "", pass ?? "") : undefined;
   return { base, user, pass, authHeader };
+}
+
+export function makeServer(baseUrl: string, basicAuth?: string): SuwayomiServer {
+  const server = describeServer(baseUrl, basicAuth);
+  registerSuwayomiAuth(server.base, server.authHeader);
+  return { ...server, authHeader: server.authHeader ?? suwayomiAuthFor(server.base) };
 }
 
 export function imageUrl(server: SuwayomiServer, path: string): string {
@@ -140,10 +140,15 @@ export function makeClient(server: SuwayomiServer, gapMs = 150): SuwayomiClient 
         }
       });
     },
-    probeStatus(path) {
+    probeStatus(path, body) {
+      const init = body && {
+        method: "POST",
+        headers: { ...headers, "content-type": "application/json" },
+        body: JSON.stringify(body),
+      };
       return throttle(async () => {
         try {
-          const res = await safeFetchLocal(server.base + path, headers ? { headers } : undefined);
+          const res = await safeFetchLocal(server.base + path, init || (headers && { headers }));
           return res.status;
         } catch {
           return null;

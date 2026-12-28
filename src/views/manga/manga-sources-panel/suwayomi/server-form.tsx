@@ -1,6 +1,8 @@
 import { CheckCircle2, Loader2, Lock, Plus, Save, XCircle } from "lucide-react";
 import { useState } from "react";
+import { normalizeSuwayomiBase } from "@/lib/manga/sources/suwayomi/base-url";
 import { testConnection } from "@/lib/manga/sources/suwayomi/provider";
+import { trimLogin } from "@/lib/manga/sources/suwayomi/server-link";
 import { useT } from "@/lib/i18n";
 import { INPUT, PRIMARY_BTN } from "../shared";
 import { addServer, updateServer } from "./servers-store";
@@ -33,8 +35,8 @@ export function ServerForm({ edit, onDone }: { edit?: SuwayomiServer; onDone: ()
     }
   };
 
-  const authInput = showAuth && (username.trim() || password) ? { username, password } : undefined;
-  const valid = /^https?:\/\/.+/i.test(baseUrl.trim().replace(/\/+$/, ""));
+  const authInput = showAuth ? trimLogin({ username, password }) : undefined;
+  const valid = normalizeSuwayomiBase(baseUrl) !== null;
 
   const test = async () => {
     if (!valid) {

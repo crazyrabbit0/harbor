@@ -40,6 +40,11 @@ export class SuwayomiServerError extends Error {
   }
 }
 
+/** Whether the server refused because it is older than what it was asked for. */
+export function isUnknownField(err: unknown): boolean {
+  return err instanceof SuwayomiServerError && err.message.includes("FieldUndefined");
+}
+
 /**
  * GraphQL for mutations: unlike `gql`, a server error is thrown (with its message)
  * rather than collapsing to null, because read paths can fall back but a mutation
@@ -62,9 +67,15 @@ async function gqlMutation(
   return res.data;
 }
 
+const ABOUT = "query { aboutServer { version } }";
+
 export async function gqlAvailable(client: SuwayomiClient): Promise<boolean> {
-  const data = await gql(client, "query { aboutServer { version } }");
-  return !!data;
+  return !!(await gql(client, ABOUT));
+}
+
+/** The HTTP status that GraphQL answers with, null when the server is away. */
+export function gqlStatus(client: SuwayomiClient): Promise<number | null> {
+  return client.probeStatus(GQL, { query: ABOUT, variables: {} });
 }
 
 export async function gqlAbout(
@@ -320,7 +331,10 @@ export function gqlUpdateExtension(client: SuwayomiClient, pkgName: string): Pro
 export type ExtensionRepo = { name: string; indexUrl: string; isLegacy: boolean };
 
 export async function gqlListExtensionRepos(client: SuwayomiClient): Promise<ExtensionRepo[]> {
-  const data = await gql(client, `query { extensionStores { nodes { name indexUrl isLegacy } } }`);
+  const data = await gqlMutation(
+    client,
+    `query { extensionStores { nodes { name indexUrl isLegacy } } }`,
+  );
   const nodes = data?.extensionStores?.nodes;
   if (!Array.isArray(nodes)) throw new Error("suwayomi_repos_unavailable");
   return nodes
@@ -332,7 +346,7 @@ export async function gqlListExtensionRepos(client: SuwayomiClient): Promise<Ext
     }));
 }
 
-/** The address the repository is kept under, null when refused; throws when the server does not answer. */
+/** The address the repository is kept under, null when refused; throws when the server did not try. */
 export async function gqlAddExtensionRepo(
   client: SuwayomiClient,
   indexUrl: string,
@@ -341,11 +355,11 @@ export async function gqlAddExtensionRepo(
     addExtensionStore(input: { indexUrl: $url }) { extensionStore { indexUrl } }
   }`;
   const data = await gqlMutation(client, q, { url: indexUrl }).catch((err: Error) => {
-    if (err.message === "suwayomi_graphql_unreachable") throw err;
+    if (err.message === "suwayomi_graphql_unreachable" || isUnknownField(err)) throw err;
     return null;
   });
-  const stored = data?.addExtensionStore?.extensionStore;
-  return stored ? String(stored.indexUrl) : null;
+  const stored = data?.addExtensionStore?.extensionStore?.indexUrl;
+  return typeof stored === "string" && stored ? stored : null;
 }
 
 export async function gqlRemoveExtensionRepo(
@@ -355,22 +369,17 @@ export async function gqlRemoveExtensionRepo(
   const q = `mutation($url: String!) {
     removeExtensionStore(input: { indexUrl: $url }) { clientMutationId }
   }`;
-  const data = await gql(client, q, { url: indexUrl });
+  const data = await gqlMutation(client, q, { url: indexUrl });
   return data?.removeExtensionStore != null;
 }
 
 /** Reads every repository again and returns the addresses of those with extensions, null when that failed. */
 export async function gqlFetchExtensions(client: SuwayomiClient): Promise<Set<string> | null> {
-  const data = await gql(
+  const data = await gqlMutation(
     client,
     `mutation { fetchExtensions(input: {}) { extensions { storeIndexUrl } } }`,
-  );
+  ).catch(() => null);
   const extensions = data?.fetchExtensions?.extensions;
   if (!Array.isArray(extensions)) return null;
-  return new Set(extensions.map((e: any) => String(e?.storeIndexUrl)));
-}
-
-export async function gqlReposSupported(client: SuwayomiClient): Promise<boolean> {
-  const data = await gql(client, `query { extensionStores { totalCount } }`);
-  return data != null;
+  return new Set(extensions.map((e: any) => e?.storeIndexUrl));
 }

@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import type { MangaSummary } from "@/lib/manga/types";
 import { BrowseSources } from "./browse-sources";
 import { ExtensionsManager } from "./extensions-manager";
@@ -10,6 +10,10 @@ import { activateServerSource } from "./open-bridge";
 export function SuwayomiWorkspace({ onOpen }: { onOpen?: (id: string) => void }) {
   const { active } = useServers();
   const config = active ? serverConfig(active) : null;
+  const inUse = JSON.stringify(config);
+  // React shows keys in its warnings, so the key is a count and not the login itself.
+  const [shown, setShown] = useState({ inUse, count: 0 });
+  if (shown.inUse !== inUse) setShown({ inUse, count: shown.count + 1 });
 
   const open = (item: MangaSummary) => {
     if (!active) return;
@@ -22,7 +26,7 @@ export function SuwayomiWorkspace({ onOpen }: { onOpen?: (id: string) => void })
       <ServersSection />
       {/* What is listed belongs to one server, so another server or login starts afresh. */}
       {config && (
-        <Fragment key={JSON.stringify(config)}>
+        <Fragment key={shown.count}>
           <ExtensionsManager config={config} />
           <BrowseSources config={config} onOpen={open} />
         </Fragment>

@@ -522,6 +522,8 @@ const catalog: Record<string, string> = {
   "Could not load this list.": "Gagal memuat daftar ini.",
   "The repository was added, but it brings no new extensions.":
     "Repositori telah ditambahkan, tetapi tidak membawa ekstensi baru.",
+  "The repository was added, but its extensions could not be read.":
+    "Repositori telah ditambahkan, tetapi ekstensinya tidak dapat dibaca.",
   "The server could not load that repository": "Server tidak dapat memuat repositori tersebut",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "Server dapat dijangkau, tetapi tidak mengirimkan data apa pun. Periksa URL atau hubungi penyedia Anda.",

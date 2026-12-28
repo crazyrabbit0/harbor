@@ -1,10 +1,9 @@
 import { Library, Loader2, Plus, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   addExtensionRepo,
   listExtensionRepos,
   removeExtensionRepo,
-  reposSupported,
   type ExtensionRepo,
   type ServerConfig,
 } from "@/lib/manga/sources/suwayomi/provider";
@@ -15,11 +14,13 @@ function repoHost(indexUrl: string): string {
   try {
     const u = new URL(indexUrl);
     if (!/^(?:raw\.githubusercontent|(?:www\.)?github)\.com$/.test(u.host)) return u.host;
-    return u.pathname.split("/").slice(1, 3).join("/");
+    return u.pathname.split("/").filter(Boolean).slice(0, 2).join("/");
   } catch {
     return indexUrl;
   }
 }
+
+const said = (e: unknown) => (e instanceof Error ? e.message : "");
 
 export function ExtensionRepos({
   config,
@@ -29,122 +30,92 @@ export function ExtensionRepos({
   onChanged: () => void;
 }) {
   const t = useT();
-  const key = `${config.baseUrl}\0${config.auth?.username ?? ""}\0${config.auth?.password ?? ""}`;
-  const [supportState, setSupportState] = useState<{ key: string; supported: boolean } | null>(
-    null,
-  );
-  const supported = supportState?.key === key ? supportState.supported : null;
+  const [supported, setSupported] = useState(true);
   const [repos, setRepos] = useState<ExtensionRepo[]>([]);
-  const [listFailed, setListFailed] = useState(false);
+  const [listError, setListError] = useState<string | null>(null);
+  const [reload, setReload] = useState(0);
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const requestRef = useRef(0);
   const busyRef = useRef(false);
-  const aliveRef = useRef(true);
 
-  useEffect(() => {
-    aliveRef.current = true;
-    return () => {
-      aliveRef.current = false;
-    };
-  }, []);
+  /** What is wrong with the server itself, whatever it was asked. */
+  const serverTrouble = (message: string): string | null => {
+    if (message === "suwayomi_auth") return t("Wrong username or password");
+    if (message === "suwayomi_graphql_unreachable") return t("Could not reach this server");
+    return null;
+  };
 
-  const load = useCallback((from: ServerConfig) => {
-    const requestId = ++requestRef.current;
-    listExtensionRepos(from)
-      .then((list) => {
-        if (requestRef.current !== requestId) return;
-        setRepos(list);
-        setListFailed(false);
-      })
-      .catch(() => {
-        if (requestRef.current === requestId) setListFailed(true);
-      });
-  }, []);
-  const refresh = () => load(config);
-  // The probe is keyed by server identity; a new config object for the same server is not a change.
-  const configRef = useRef(config);
-  useLayoutEffect(() => {
-    configRef.current = config;
-  }, [config]);
+  const refresh = () => setReload((n) => n + 1);
 
   useEffect(() => {
     let cancelled = false;
-    const config = configRef.current;
-    reposSupported(config)
-      .then((ok) => {
+    listExtensionRepos(config)
+      .then((list) => {
         if (cancelled) return;
-        setSupportState({ key, supported: ok });
-        if (ok) load(config);
+        setRepos(list);
+        setListError(null);
       })
-      .catch(() => {
-        if (!cancelled) setSupportState({ key, supported: false });
+      .catch((e) => {
+        if (cancelled) return;
+        if (said(e) === "repos_unsupported") setSupported(false);
+        else setListError(serverTrouble(said(e)) ?? t("Could not load this list."));
       });
     return () => {
       cancelled = true;
-      requestRef.current++;
     };
-  }, [key, load]);
+  }, [config.baseUrl, config.auth?.username, config.auth?.password, reload]);
 
-  const add = async (value: string) => {
-    const v = value.trim();
-    if (!v || busyRef.current) return;
-    busyRef.current = true;
-    setBusy(true);
-    setError(null);
-    const work = async () => {
-      const brought = await addExtensionRepo(config, v);
-      if (!aliveRef.current) return;
-      setUrl("");
-      if (brought === null)
-        setError(
-          t("Could not reach the extension list. Check your server connection and try again."),
-        );
-      else if (!brought) setError(t("The repository was added, but it brings no new extensions."));
-      refresh();
-      onChanged();
-    };
-    await work()
-      .catch((e) => {
-        const msg = e instanceof Error ? e.message : "";
-        setError(
-          msg === "invalid_url"
-            ? t("That does not look like a repository URL")
-            : msg === "repos_unsupported"
-              ? t("This server is too old to add repos from Harbor")
-              : msg === "suwayomi_graphql_unreachable"
-                ? t("Could not reach this server")
-                : t("The server could not load that repository"),
-        );
-      })
-      .finally(() => {
-        busyRef.current = false;
-        setBusy(false);
-      });
-  };
-
-  const remove = async (indexUrl: string) => {
+  const change = async (run: () => Promise<void>, failed: (message: string) => string) => {
     if (busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
     setError(null);
-    const work = async () => {
-      await removeExtensionRepo(config, indexUrl);
-      if (!aliveRef.current) return;
-      refresh();
-      onChanged();
-    };
-    await work()
-      .catch(() => setError(t("Couldn't remove. Try again.")))
+    const unchanged = await run()
+      .then(() => false)
+      .catch((e) => {
+        const message = said(e);
+        setError(serverTrouble(message) ?? failed(message));
+        return message === "invalid_url" || message === "repos_unsupported";
+      })
       .finally(() => {
         busyRef.current = false;
         setBusy(false);
       });
+    if (unchanged) return;
+    // Only the answer may have got lost, so a failure is followed by a look at the server as well.
+    refresh();
+    onChanged();
   };
 
-  if (supported === false) return null;
+  const add = async (value: string) => {
+    if (!value.trim()) return;
+    await change(
+      async () => {
+        const brought = await addExtensionRepo(config, value.trim());
+        // Another address may have been typed meanwhile.
+        setUrl((now) => (now === value ? "" : now));
+        if (brought === null)
+          setError(t("The repository was added, but its extensions could not be read."));
+        else if (!brought)
+          setError(t("The repository was added, but it brings no new extensions."));
+      },
+      (message) =>
+        message === "invalid_url"
+          ? t("That does not look like a repository URL")
+          : message === "repos_unsupported"
+            ? t("This server is too old to add repos from Harbor")
+            : t("The server could not load that repository"),
+    );
+  };
+
+  const remove = (indexUrl: string) =>
+    change(
+      () => removeExtensionRepo(config, indexUrl),
+      () => t("Couldn't remove. Try again."),
+    );
+
+  if (!supported) return null;
 
   return (
     <div className={`flex flex-col gap-3 px-5 py-4 ${CARD}`}>
@@ -158,12 +129,15 @@ export function ExtensionRepos({
         )}
       </p>
 
-      {listFailed && (
+      {listError && (
         <div role="alert" className="flex items-center gap-3 text-[13px] font-medium text-danger">
-          <span>{t("Could not load this list.")}</span>
+          <span>{listError}</span>
           <button
             type="button"
-            onClick={refresh}
+            onClick={() => {
+              setError(null);
+              refresh();
+            }}
             className="h-9 shrink-0 rounded-lg bg-raised px-3 text-ink ring-1 ring-edge-soft transition-all hover:bg-elevated active:scale-95 motion-reduce:active:scale-100"
           >
             {t("Try again")}
@@ -226,7 +200,8 @@ export function ExtensionRepos({
         </button>
       </div>
 
-      {error && (
+      {/* One message is enough when the change and the list fail for the same reason. */}
+      {error && error !== listError && (
         <p role="alert" className="text-[13px] font-medium text-danger">
           {error}
         </p>

@@ -855,6 +855,8 @@ const appFill: Record<string, string> = {
   "Could not load this list.": "تعذّر تحميل هذه القائمة.",
   "The repository was added, but it brings no new extensions.":
     "أُضيف المستودع، لكنه لا يوفر أي إضافات جديدة.",
+  "The repository was added, but its extensions could not be read.":
+    "أُضيف المستودع، لكن تعذّرت قراءة إضافاته.",
   "The server could not load that repository": "تعذّر على الخادم تحميل ذلك المستودع",
   "Extension repositories": "مستودعات الإضافات",
   "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":

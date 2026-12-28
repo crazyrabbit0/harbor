@@ -251,7 +251,6 @@ test("extension repositories come only from the user", async () => {
     "ExtensionRepos",
     pickerMocks(makeT().t, {
       "@/lib/manga/sources/suwayomi/provider": {
-        reposSupported: async () => true,
         listExtensionRepos: async () => [],
         addExtensionRepo: async (_config: unknown, url: string) => added.push(url),
       },

@@ -520,6 +520,8 @@ const appFill: Record<string, string> = {
   "Could not load this list.": "Не удалось загрузить список.",
   "The repository was added, but it brings no new extensions.":
     "Репозиторий добавлен, но новых расширений в нём нет.",
+  "The repository was added, but its extensions could not be read.":
+    "Репозиторий добавлен, но прочитать его расширения не удалось.",
   "The server could not load that repository": "Серверу не удалось загрузить этот репозиторий",
   "Extension repositories": "Репозитории расширений",
   "Paste the address of a repository's index file or its GitHub page. Only add repositories you trust.":

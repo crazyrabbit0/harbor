@@ -527,6 +527,8 @@ const catalog13: Record<string, string> = {
   "Could not load this list.": "Nie udało się wczytać listy.",
   "The repository was added, but it brings no new extensions.":
     "Repozytorium zostało dodane, ale nie wnosi żadnych nowych rozszerzeń.",
+  "The repository was added, but its extensions could not be read.":
+    "Repozytorium zostało dodane, ale nie udało się odczytać jego rozszerzeń.",
   "The server could not load that repository": "Serwer nie mógł wczytać tego repozytorium",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "Serwer jest dostępny, ale nie przesyła żadnych danych. Sprawdź adres URL lub skontaktuj się z dostawcą.",

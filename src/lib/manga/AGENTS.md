@@ -19,10 +19,12 @@ Framework-free manga logic. UI is `src/views/manga/`: `manga-reader/` (reader, p
 - Empty results are never written to the disk cache (`api.ts` `diskWrite`).
 - A stored source ID is trusted only while its detail still matches the saved title, and a match is never guessed from the first search result (`open-resolve.ts`).
 - Suwayomi browse cursors reset whenever a server's source list changes (`sources/suwayomi/provider.ts`). Its feed (`api.ts` `FEED_TTL`) and popular list (`POPULAR_CACHE_TTL`) are two separate 5-minute caches.
+- A Suwayomi login belongs to a saved server and never to an address alone: `servers-store.ts` (`views/manga/manga-sources-panel/suwayomi/`) registers it, forgets it when the last server there goes and keeps a login typed into the address as `auth`. A connection test uses `trialClient`, which neither reads nor changes a saved login. Key what is stored per server by `credentialFreeBase` (`sources/suwayomi/base-url.ts`).
+- Extension repositories exist only over GraphQL, so ask there directly instead of through `pickTransport`: a current server answers REST as well. Suwayomi 2.4 answers a wrong login with 404 everywhere and 401 only on `/` (`hidesFromLogin` in `sources/suwayomi/api.ts`).
 - Plugins run in a worker with `indexedDB`, `caches`, `Worker` and similar globals blocked; the contract shown to authors is `views/manga/manga-sources-panel/plugin-guide.tsx` (absolute http(s) image URLs, no `chapter.downloaded`, no volumes derived from titles). Change the guide and `sandbox.ts` together.
 - The custom-source legal copy ("bypasses no password, paywall, or access control…") is translated in every locale; edit its wording only through `lib/i18n`.
 - The reader fetches images through `invoke("harbor_fetch")` (`manga-reader/reader-utils.ts`) and the phone remote uses `lan_ip`.
 
 ## Tests
 
-`tests/manga-*` (8), `suwayomi-*` (3), `addon-suwayomi-recovery.test.mjs`. Mangayomi sources have no tests.
+`tests/manga-*` (9), `suwayomi-*` (3), `addon-suwayomi-recovery.test.mjs`. Mangayomi sources have no tests.

@@ -1,8 +1,8 @@
 import { setActiveMangaSource } from "@/lib/manga/sources";
-import { linkServerSource } from "@/lib/manga/sources/suwayomi/server-link";
+import { settleAddress } from "./servers-store";
 import type { SuwayomiServer } from "./types";
 
 export function activateServerSource(server: SuwayomiServer): void {
-  const src = linkServerSource(server);
+  const src = settleAddress(server.baseUrl);
   if (src) setActiveMangaSource(src.id);
 }

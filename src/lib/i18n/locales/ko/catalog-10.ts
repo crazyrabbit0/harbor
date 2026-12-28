@@ -590,6 +590,8 @@ const catalog10: Record<string, string> = {
   "Could not load this list.": "목록을 불러오지 못했습니다.",
   "The repository was added, but it brings no new extensions.":
     "저장소를 추가했지만 새로운 확장 프로그램이 없습니다.",
+  "The repository was added, but its extensions could not be read.":
+    "저장소를 추가했지만 확장 프로그램을 읽을 수 없었습니다.",
   "The server could not load that repository": "서버에서 해당 저장소를 불러오지 못했습니다",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":
     "서버에 연결할 수 있지만 아무 데이터도 전송하지 않습니다. URL을 확인하거나 제공업체에 문의하세요.",
