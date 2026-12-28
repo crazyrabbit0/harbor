@@ -143,6 +143,7 @@ export function useTrackAutoload(params: {
     metaId: "",
     lang: null,
   });
+  const knownImdbId = src.imdbIdVerified === false ? null : src.imdbId;
   useEffect(() => {
     if (!settings.preferOriginalAudio) return;
     let cancelled = false;
@@ -151,7 +152,7 @@ export function useTrackAutoload(params: {
       type: src.meta.type,
       originalLanguage: src.meta.originalLanguage,
     };
-    resolveOriginalLanguage(meta, src.imdbId, settings.tmdbKey)
+    resolveOriginalLanguage(meta, knownImdbId, settings.tmdbKey)
       .catch(() => null)
       .then((lang) => {
         if (!cancelled) setOriginalAudio({ metaId: meta.id, lang });
@@ -165,7 +166,7 @@ export function useTrackAutoload(params: {
     src.meta.id,
     src.meta.type,
     src.meta.originalLanguage,
-    src.imdbId,
+    knownImdbId,
   ]);
   const originalAudioLang =
     settings.preferOriginalAudio && originalAudio.metaId === src.meta.id

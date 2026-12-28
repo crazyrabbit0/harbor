@@ -1,7 +1,9 @@
 /** The id prefixes a manifest declares; some addons write a single one as text instead of a list. */
 export function idPrefixList(declared: unknown): string[] {
   const list: unknown[] = Array.isArray(declared) ? declared : [declared];
-  return list.filter((prefix): prefix is string => typeof prefix === "string" && !!prefix.trim());
+  return list
+    .map((prefix) => (typeof prefix === "string" ? prefix.trim() : ""))
+    .filter((prefix) => prefix !== "");
 }
 
 /** Whether an id fits the declared prefixes; without any, every id does. */

@@ -55,7 +55,8 @@ function parseMinutes(v: string | number | undefined): number | undefined {
 function buildMeta(src: PlayerSrc): MediaMeta {
   const mins = src.episode?.runtime ?? parseMinutes(src.meta.runtime);
   return {
-    imdbId: src.imdbId,
+    // A guessed id would check the timing against another title.
+    imdbId: src.imdbIdVerified === false ? undefined : src.imdbId,
     season: src.episode?.season,
     episode: src.episode?.episode,
     isAnime: src.isAnime === true || src.meta.type === "anime",

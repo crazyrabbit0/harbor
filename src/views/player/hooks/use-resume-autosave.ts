@@ -366,7 +366,7 @@ export function useResumeAutosave(params: ResumeAutosaveParams) {
     if (track && !useIdentity) {
       fireTrackers(track.id, track.episode);
     } else if (useIdentity) {
-      void resolveAnimeIdentity(id, rid, {
+      void resolveAnimeIdentity(id, rv ? rid : null, {
         season: cs,
         episode: ep,
         imdbSeason: syncEpisode?.imdbSeason,

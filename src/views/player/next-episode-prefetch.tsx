@@ -50,7 +50,7 @@ export function NextEpisodePrefetch({
   const { authKey } = useAuth();
   const debrids = useDebridClients();
   const { addons: allAddons } = useAddons(authKey, settings);
-  const imdb = useImdbId(meta, settings.tmdbKey, allAddons);
+  const imdb = useImdbId(meta, settings.tmdbKey, allAddons, episode);
   const streamIds = useStreamIds(meta, episode, imdb.id, imdb.pending);
   const addons = useMemo(
     () =>
@@ -76,7 +76,7 @@ export function NextEpisodePrefetch({
     [allAddons, debrids, filterDisabled, strictMode],
   );
 
-  const foundImdbId = imdbIdFoundByTitle(meta, allAddons, imdb.id);
+  const foundImdbId = imdbIdFoundByTitle(meta, allAddons, imdb.id, episode);
   const readyKey = `${meta.id}|${episode.season}:${episode.episode}|${pickerConfigHash}`;
   const peeked =
     streamIds && addons !== null && allAddons !== null ? peekPickerCache(meta, episode) : null;

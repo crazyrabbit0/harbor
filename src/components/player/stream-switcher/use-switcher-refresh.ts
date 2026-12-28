@@ -74,7 +74,7 @@ export function useSwitcherRefresh(params: {
         strictMode,
         filterDisabled,
       });
-      const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId);
+      const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId, episode);
       return (
         runRefreshPipeline(meta, episode, input, configHash, foundImdbId, ac.signal)
           // keep the existing cache on failure

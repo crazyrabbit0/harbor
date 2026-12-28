@@ -69,10 +69,14 @@ test("a dubbed release lands on the original-language track", () => {
   assert.equal(pickBestTrack(noOriginal, audioLanguageOrder(["English"], null, "es"))?.id, "1");
 });
 
-function trackAutoloadHarness(originalLanguage: Promise<string | null>) {
+function trackAutoloadHarness(
+  originalLanguage: Promise<string | null>,
+  playing: { imdbId?: string; imdbIdVerified?: boolean } = {},
+) {
   const noop = () => {};
   const pending = () => new Promise<never>(noop);
   const audioPicks: string[] = [];
+  const askedUnder: unknown[] = [];
   const h = hookHarness(
     "src/views/player/hooks/use-track-autoload.ts",
     "useTrackAutoload",
@@ -89,7 +93,10 @@ function trackAutoloadHarness(originalLanguage: Promise<string | null>) {
       "@/lib/player-prefs": { readPlayerPrefs: () => null },
       "@/lib/player/original-audio": {
         audioLanguageOrder,
-        resolveOriginalLanguage: () => originalLanguage,
+        resolveOriginalLanguage: (_meta: unknown, imdbId: unknown) => {
+          askedUnder.push(imdbId);
+          return originalLanguage;
+        },
       },
       "@/lib/providers/tmdb": { tmdbImdbId: async () => null },
       "@/lib/subtitles/addon-source": { gatherSubtitleAddons: async () => [] },
@@ -126,13 +133,13 @@ function trackAutoloadHarness(originalLanguage: Promise<string | null>) {
   const settings = { preferredLanguages: ["English"], preferOriginalAudio: true };
   const props = {
     bridgeRef: { current: bridge },
-    src: { url: "https://media.test/a.mkv", meta: { id: "tt1", type: "movie" } },
+    src: { url: "https://media.test/a.mkv", meta: { id: "tt1", type: "movie" }, ...playing },
     snap: { ...emptySnapshot, durationSec: 1200, audioTracks, subtitleTracks: [] },
     engine: "mpv",
     settings,
     authKey: null,
   };
-  return { audioPicks, render: () => h.render(props) };
+  return { audioPicks, askedUnder, render: () => h.render(props) };
 }
 
 test("autoload re-runs track selection once the original language resolves", async () => {
@@ -146,4 +153,14 @@ test("autoload re-runs track selection once the original language resolves", asy
   await flushPromises();
   h.render();
   assert.deepEqual(h.audioPicks, ["2"]);
+});
+
+test("the original language is not looked up under a guessed IMDb id", () => {
+  const askedUnder = (imdbIdVerified: boolean | undefined) => {
+    const h = trackAutoloadHarness(Promise.resolve(null), { imdbId: "tt9", imdbIdVerified });
+    h.render();
+    return h.askedUnder;
+  };
+  assert.deepEqual(askedUnder(false), [null]);
+  for (const known of [true, undefined]) assert.deepEqual(askedUnder(known), ["tt9"]);
 });
