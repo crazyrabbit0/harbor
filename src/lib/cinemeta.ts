@@ -14,6 +14,8 @@ export type AddonOrigin = { id: string; name: string; logo?: string; base?: stri
 
 export type Meta = {
   id: string;
+  /** The IMDb id that an addon names for its title. */
+  imdb_id?: string;
   type: MetaType;
   name: string;
   poster?: string;
@@ -26,6 +28,8 @@ export type Meta = {
   animeFormat?: string;
   releaseInfo?: string;
   releaseDate?: string;
+  /** The date as addons send it. */
+  released?: string;
   inTheaters?: boolean;
   imdbRating?: string;
   adult?: boolean;
@@ -113,6 +117,23 @@ export function persistableAddonOrigin(origin: unknown): AddonOrigin | undefined
 
 export function hasEmbeddedStreams(videos: Meta["videos"]): boolean {
   return videos?.some((v) => Array.isArray(v.streams) && v.streams.length > 0) === true;
+}
+
+/** The entry of a title's own video list that an episode, or the title itself, plays from. */
+export function ownVideo(
+  meta: Meta,
+  episode?: { season: number; episode: number; videoId?: string },
+): NonNullable<Meta["videos"]>[number] | undefined {
+  const videos = meta.videos ?? [];
+  if (episode?.videoId) return videos.find((v) => v.id === episode.videoId);
+  if (episode) {
+    return videos.find(
+      (v) =>
+        (v.season ?? null) === episode.season &&
+        (v.episode ?? v.number ?? null) === episode.episode,
+    );
+  }
+  return videos.find((v) => v.id === meta.id) ?? (videos.length === 1 ? videos[0] : undefined);
 }
 
 export function persistableVideos(videos: unknown): Meta["videos"] {

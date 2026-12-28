@@ -19,7 +19,7 @@ const streams: Stream[] = [19, 69, 70].map((ep, index) => ({
   behaviorHints: { videoSize: 1024 ** 3 },
 }));
 
-function fixture(native = false, supplied = streams) {
+function fixture(native = false, supplied = streams, library: Stream[] = []) {
   const partials: PipelineResult[] = [];
   const coreCalls: any[] = [];
   const mocks: Record<string, any> = {
@@ -38,7 +38,7 @@ function fixture(native = false, supplied = streams) {
     "./priority-partition": { applyStreamPriority },
     "./anitomy": { enhanceAnimeStreams: async () => {} },
     "./anime-identity-core": { partitionByExactAnimeEpisode },
-    "./library": { fetchLibraryStreams: async () => [] },
+    "./library": { fetchLibraryStreams: async () => library },
     "./parser": { parseStream },
     "./trust": { applyTrust },
     "./scoring": scoring,
@@ -170,3 +170,70 @@ test("non-anime results do not acquire the anime episode restriction", async () 
   assert.equal(result.picker.all.length, 3);
   assert.deepEqual(result.rejected, []);
 });
+
+for (const native of [false, true]) {
+  test(`only streams found through a stand-in IMDb id are judged (${native ? "native" : "browser"})`, async () => {
+    const other = (addonId: string, more: Partial<Stream> = {}): Stream => ({
+      ...streams[0],
+      addonId,
+      title: "Another.Show.S01E05.1080p.WEB-DL.mkv",
+      url: `https://fixture.invalid/${addonId}.mkv`,
+      ...more,
+    });
+    const right = { title: "Rings.of.Power.S01E03.1080p.WEB-DL.mkv", imdbByTitle: true };
+    const supplied = [
+      other("own"),
+      other("found-wrong", { imdbByTitle: true }),
+      other("found-right", right),
+    ];
+    const h = fixture(native, supplied, [other("rd-library")]);
+    const trust = {
+      kind: "series" as const,
+      strict: true,
+      expectedTitle: "Rings of Power",
+      expectedSeason: 1,
+      expectedEpisode: 3,
+    };
+    const request = { type: "series", ids: ["mx:1:1:3", "tt1:1:3"], imdbByTitle: true };
+    const input = { isAnime: false, request, trust };
+    const result = await h.run(input);
+    assert.ok(h.partials.length > 0);
+    for (const output of [h.partials.at(-1)!, result]) {
+      assert.deepEqual(output.picker.all.map((s) => s.addonId).sort(), [
+        "found-right",
+        "own",
+        "rd-library",
+      ]);
+      assert.deepEqual(
+        output.rejected.map((r) => r.stream.addonId),
+        ["found-wrong"],
+      );
+    }
+    const off = await fixture(native, supplied).run({ ...input, trust: { disabled: true } });
+    assert.equal(off.picker.all.length, 3, "filters off keep everything");
+    const usual = await fixture(native, supplied).run({
+      ...input,
+      request: { ...request, imdbByTitle: false },
+    });
+    assert.deepEqual(
+      usual.picker.all.map((s) => s.addonId),
+      ["found-right"],
+      "any other title has all its streams judged",
+    );
+  });
+
+  test(`a stream that the title's own id gives as well is not judged (${native ? "native" : "browser"})`, async () => {
+    const wrong = { ...streams[0], title: "Another.Show.S01E05.1080p.WEB-DL.mkv" };
+    const found = { ...wrong, imdbByTitle: true };
+    const trust = { kind: "series" as const, strict: true, expectedTitle: "Rings of Power" };
+    const request = { type: "series", ids: ["mx:1:1:3", "tt1:1:3"], imdbByTitle: true };
+    for (const supplied of [
+      [wrong, found],
+      [found, wrong],
+    ]) {
+      const h = fixture(native, supplied);
+      const result = await h.run({ isAnime: false, request, trust });
+      for (const output of [...h.partials, result]) assert.equal(output.picker.all.length, 1);
+    }
+  });
+}

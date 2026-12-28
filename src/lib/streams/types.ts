@@ -61,6 +61,8 @@ type StreamExtras = {
   liveStreamCheck?: boolean;
   addonUrl?: string;
   addonRanked?: boolean;
+  /** Only the IMDb id that stands in for the title's own id brought this one. */
+  imdbByTitle?: boolean;
 };
 
 export type Stream = Omit<CoreStream, "behaviorHints"> & StreamExtras;

@@ -115,7 +115,7 @@ function pipelineInput(installed: Addon[], covers: Record<string, string[]> = {}
         addonBasesForOrigin: (_a: Addon[], origin?: { base?: string }) =>
           origin?.base ? [origin.base] : [],
       },
-      "@/lib/cinemeta": { isAddonNativeMeta: () => false },
+      "@/lib/cinemeta": { isAddonNativeMeta: () => false, ownVideo: () => undefined },
       "@/lib/playback-history": { readPlayback: () => null },
       "./addon-priority": {
         resolveAddonRanks: (list: Addon[]) => (rankedFrom.push(list), {}),
@@ -127,7 +127,7 @@ function pipelineInput(installed: Addon[], covers: Record<string, string[]> = {}
         pluginsForAddon: (a: Addon) => (covers[a.transportUrl] ?? []).map((id) => ({ id })),
       },
       "./stream-ids": { catalogEpisodeStreamId, unverifiedAnimeSeasonId: () => null },
-      "./title-imdb-lookup": { titleLookupNeeded: () => false },
+      "./title-imdb-lookup": { needsImdbId: () => false },
     },
     { window: {} },
   );

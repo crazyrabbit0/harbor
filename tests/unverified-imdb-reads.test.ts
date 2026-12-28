@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import "./_localstorage-stub.ts";
 import * as episodeProgress from "../src/lib/episode-progress.ts";
+import { emptySnapshot } from "../src/lib/player/bridge.ts";
+import { buildContext } from "../src/views/player/hooks/use-auto-sync.helpers.ts";
 import { flushPromises, hookHarness, loadModule } from "./helpers/hook-harness.ts";
 import { treeHarness } from "./helpers/tree-render.ts";
 
@@ -117,4 +119,17 @@ test("a local file with a guessed IMDb id is followed by its show's name", () =>
   assert.deepEqual(keyOf(false), { imdbId: null, title: "Show" });
   for (const known of [true, undefined])
     assert.deepEqual(keyOf(known), { imdbId: "tt9", title: "Show" });
+});
+
+test("subtitle timing is not checked against the title of a guessed IMDb id", () => {
+  const under = (imdbIdVerified: boolean | undefined) =>
+    buildContext(
+      { meta, url: "https://cdn.example/1", title: "Show", imdbId: "tt9", imdbIdVerified },
+      emptySnapshot,
+      "http",
+      [],
+      { preferredLanguages: ["en"], format: "srt" },
+    ).meta?.imdbId;
+  assert.equal(under(false), undefined);
+  for (const known of [true, undefined]) assert.equal(under(known), "tt9");
 });

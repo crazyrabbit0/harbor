@@ -257,3 +257,15 @@ test("outgoing anime tracker sync uses its own resolved ID and reaches both trac
     ],
   );
 });
+
+test("no anime is looked up for the trackers under a guessed IMDb id", () => {
+  const h = resumeAutosaveHarness();
+  h.enableAnimeSync();
+  const p = playbackParams(1, 1, { resolvedImdbVerified: false });
+  p.src.meta.id = "tmdb:tv:100";
+  h.render(p);
+  h.render({ ...p, snap: { ...p.snap, status: "playing", positionSec: 3300, durationSec: 3600 } });
+  h.clock(3300);
+  h.unmount();
+  assert.deepEqual(h.identityRequests[0]?.slice(0, 2), ["tmdb:tv:100", null]);
+});

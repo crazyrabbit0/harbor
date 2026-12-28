@@ -20,8 +20,6 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
   const { authKey } = useAuth();
   const debrids = useDebridClients();
   const { addons: allAddons } = useAddons(authKey, settings);
-  const imdb = useImdbId(meta, settings.tmdbKey, allAddons);
-  const streamIds = useStreamIds(meta, undefined, imdb.id, imdb.pending);
   const addons = useMemo(
     () =>
       allAddons
@@ -29,6 +27,8 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
         : allAddons,
     [allAddons, settings.pluginsBackground],
   );
+  const imdb = useImdbId(meta, settings.tmdbKey, addons);
+  const streamIds = useStreamIds(meta, undefined, imdb.id, imdb.pending);
   const animeTitles = useAnimeAltTitles(meta);
   const startedRef = useRef<string | null>(null);
 
@@ -51,7 +51,7 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
     if (!streamIds || addons === null) return;
     const stamp = `${meta.id}|${configHash}`;
     if (startedRef.current === stamp) return;
-    const foundImdbId = imdbIdFoundByTitle(meta, allAddons, imdb.id);
+    const foundImdbId = imdbIdFoundByTitle(meta, addons, imdb.id);
     if (getPickerCache(meta, undefined, configHash, foundImdbId)?.complete) return;
     startedRef.current = stamp;
     const forever = new AbortController();
@@ -91,7 +91,6 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
   }, [
     meta,
     streamIds,
-    allAddons,
     addons,
     debrids,
     settings,

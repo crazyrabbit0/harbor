@@ -100,7 +100,7 @@ export function usePipelineResult({
       ].join("::")
     : null;
 
-  const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId);
+  const foundImdbId = imdbIdFoundByTitle(meta, addons, imdbId, episode);
   const rawCached = ready ? peekPickerCache(meta, episode) : null;
   const cached =
     rawCached && pickerEntryFits(rawCached, configHash, foundImdbId) ? rawCached : null;

@@ -1,5 +1,5 @@
 import { addonBasesForOrigin, type Addon } from "@/lib/addons";
-import { isAddonNativeMeta, type Meta } from "@/lib/cinemeta";
+import { isAddonNativeMeta, ownVideo, type Meta } from "@/lib/cinemeta";
 import type { DebridStore } from "@/lib/debrid/types";
 import { readPlayback } from "@/lib/playback-history";
 import type { Settings } from "@/lib/settings";
@@ -15,7 +15,7 @@ import {
   pluginsForAddon,
 } from "./plugins/addon";
 import { catalogEpisodeStreamId, unverifiedAnimeSeasonId } from "./stream-ids";
-import { titleLookupNeeded } from "./title-imdb-lookup";
+import { needsImdbId } from "./title-imdb-lookup";
 import type { Stream } from "./types";
 
 function runtimeMinutes(runtime: string | number | undefined): number | undefined {
@@ -32,18 +32,7 @@ function embeddedStreams(
   episode: PlayEpisode | undefined,
   addonBase: string | undefined,
 ): Stream[] {
-  const vids = meta.videos ?? [];
-  if (vids.length === 0) return [];
-  const pick = episode?.videoId
-    ? vids.find((v) => v.id === episode.videoId)
-    : episode
-      ? vids.find(
-          (v) =>
-            (v.season ?? null) === episode.season &&
-            (v.episode ?? v.number ?? null) === episode.episode,
-        )
-      : (vids.find((v) => v.id === meta.id) ?? (vids.length === 1 ? vids[0] : undefined));
-  const raw = pick?.streams ?? [];
+  const raw = ownVideo(meta, episode)?.streams ?? [];
   return raw.map(
     (s) =>
       ({
@@ -120,8 +109,8 @@ export function buildEpisodePipelineInput(params: {
   }
   const embedded = embeddedStreams(meta, episode, originBases[0]);
   const addonNative = isAddonNativeMeta(meta);
-  // Streams found through a looked-up IMDb id come from other addons, so they get the usual title checks.
-  const foundByTitle = imdbId != null && titleLookupNeeded(meta, addons);
+  // Streams found through the title's IMDb id come from other addons, so they get the usual title checks.
+  const foundByTitle = imdbId != null && needsImdbId(meta, addons, episode);
   const requestType = addonNative
     ? meta.type
     : episode

@@ -4,8 +4,14 @@ import { narrowMediaType, isAddonNativeMeta, type Meta } from "@/lib/cinemeta";
 import { animeKitsuMeta } from "@/lib/providers/anime-kitsu-addon";
 import { externalToKitsu, kitsuToImdb } from "@/lib/providers/anime-mapping";
 import { tmdbImdbId } from "@/lib/providers/tmdb";
-import { findImdbByTitle, titleLookupNeeded } from "@/lib/streams/title-imdb-lookup";
-import { cinemetaImdbFallback } from "./picker-utils";
+import {
+  findImdbByTitle,
+  namedImdbId,
+  needsImdbId,
+  releaseOf,
+  titleLookupNeeded,
+} from "@/lib/streams/title-imdb-lookup";
+import type { PlayEpisode } from "@/lib/view";
 
 /** `pending` is true while a title no addon can stream by its own id is being looked up by name. */
 export type ResolvedImdb = { id: string | null; verified: boolean; pending: boolean };
@@ -17,17 +23,17 @@ export function useImdbId(
   meta: Meta,
   tmdbKey: string | undefined,
   addons: Addon[] | null,
+  episode?: PlayEpisode,
 ): ResolvedImdb {
   const [resolved, setResolved] = useState<ResolvedImdb>(UNRESOLVED);
   const [titleMatch, setTitleMatch] = useState<{ key: string; id: string | null } | null>(null);
-  const titleKey =
-    addons !== null && titleLookupNeeded(meta, addons)
-      ? JSON.stringify([meta.id, meta.type, meta.name, meta.releaseInfo])
-      : null;
+  const byTitle = addons !== null && titleLookupNeeded(meta, addons, episode);
+  const release = byTitle ? releaseOf(meta) : undefined;
+  const titleKey = byTitle ? JSON.stringify([meta.id, meta.type, meta.name, release]) : null;
   useEffect(() => {
     if (titleKey === null) return;
     let cancelled = false;
-    void findImdbByTitle(narrowMediaType(meta.type), meta.name, meta.releaseInfo).then((id) => {
+    void findImdbByTitle(narrowMediaType(meta.type), meta.name, release).then((id) => {
       if (!cancelled) setTitleMatch({ key: titleKey, id });
     });
     return () => {
@@ -81,17 +87,18 @@ export function useImdbId(
           return;
         }
       }
-      const fallback = await cinemetaImdbFallback(
-        meta.name,
-        narrowMediaType(meta.type),
-        meta.releaseInfo,
-      ).catch(() => null);
-      set(fallback ? { id: fallback, verified: false } : UNRESOLVED);
+      const type = narrowMediaType(meta.type);
+      const id = await findImdbByTitle(type, meta.name, meta.releaseInfo);
+      set(id ? { id, verified: false } : UNRESOLVED);
     })();
     return () => {
       cancelled = true;
     };
   }, [meta.id, meta.type, meta.addonOrigin?.id, tmdbKey]);
+  if (addons !== null && needsImdbId(meta, addons, episode)) {
+    const id = namedImdbId(meta);
+    if (id) return { id, verified: true, pending: false };
+  }
   if (titleKey === null) return resolved;
   if (titleMatch?.key !== titleKey) return SEARCHING;
   return { id: titleMatch.id, verified: false, pending: false };
