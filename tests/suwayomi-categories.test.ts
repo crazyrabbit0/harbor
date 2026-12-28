@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are outside the browser tsconfig.
 import test from "node:test";
+import * as baseUrl from "../src/lib/manga/sources/suwayomi/base-url.ts";
 import { loadModule } from "./helpers/hook-harness.ts";
 
 const load = (path: string, mocks: Record<string, unknown>) =>
@@ -69,7 +70,7 @@ function setup(
   const model = load("sources/suwayomi/model", {
     "@/lib/safe-fetch": {},
     "@/lib/manga/types": { mangaThrottle: () => (fn: () => unknown) => fn() },
-    "./base-url": { normalizeSuwayomiBase: (base: string) => base },
+    "./base-url": baseUrl,
     "./auth-registry": { registerSuwayomiAuth: () => {}, suwayomiAuthFor: () => undefined },
   });
   model.makeClient = () => client;

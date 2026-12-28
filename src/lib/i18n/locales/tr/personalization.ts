@@ -1197,6 +1197,8 @@ const personalization: Record<string, string> = {
   "Could not load this list.": "Liste yüklenemedi.",
   "The repository was added, but it brings no new extensions.":
     "Depo eklendi, ancak yeni bir eklenti getirmiyor.",
+  "The repository was added, but its extensions could not be read.":
+    "Depo eklendi, ancak eklentileri okunamadı.",
   "The server could not load that repository": "Sunucu bu depoyu yükleyemedi",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
     "Gemi limandan ayrılıyor. Harbor ile izlediğiniz için teşekkürler, artık büyüklerinizi dinleme zamanı.",

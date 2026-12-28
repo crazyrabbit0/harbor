@@ -8,6 +8,8 @@
  * reorders (mirrors the lang-filter module's shape).
  */
 
+import { credentialFreeBase } from "./base-url";
+
 const STORAGE_KEY = "harbor.manga.suwayomi-source-order.v1";
 
 let revision = 0;
@@ -17,14 +19,29 @@ export function suwayomiSourceOrderRevision(): number {
   return revision;
 }
 
+/** The orders by address. One kept under another spelling, which can have a login in it, is moved. */
+function readOrders(): Map<string, unknown[]> {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const parsed: unknown = raw ? JSON.parse(raw) : null;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return new Map();
+  const kept = Object.entries(parsed).filter((e): e is [string, unknown[]] => Array.isArray(e[1]));
+  const other = kept.filter(([key]) => credentialFreeBase(key) !== key);
+  const orders = new Map(kept.filter((entry) => !other.includes(entry)));
+  for (const [key, order] of other) {
+    const address = credentialFreeBase(key);
+    if (!orders.has(address)) orders.set(address, order);
+  }
+  if (other.length > 0) writeOrders(orders);
+  return orders;
+}
+
+function writeOrders(orders: Map<string, unknown[]>): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(orders)));
+}
+
 export function loadSuwayomiSourceOrder(baseUrl: string): string[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
-    const list = (parsed as Record<string, unknown>)[baseUrl];
-    if (!Array.isArray(list)) return [];
+    const list = readOrders().get(credentialFreeBase(baseUrl)) ?? [];
     return list.filter((v): v is string => typeof v === "string" && v.trim() !== "");
   } catch {
     return [];
@@ -32,22 +49,15 @@ export function loadSuwayomiSourceOrder(baseUrl: string): string[] {
 }
 
 export function saveSuwayomiSourceOrder(baseUrl: string, order: string[]): void {
-  const sanitized = order.filter((v): v is string => typeof v === "string" && v.trim() !== "");
-  let next: Record<string, string[]>;
+  baseUrl = credentialFreeBase(baseUrl);
+  const sanitized = [
+    ...new Set(order.filter((v): v is string => typeof v === "string" && v.trim() !== "")),
+  ];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : null;
-    next =
-      parsed && typeof parsed === "object" && !Array.isArray(parsed)
-        ? Object.fromEntries(
-            Object.entries(parsed as Record<string, unknown>).filter((e): e is [string, string[]] =>
-              Array.isArray(e[1]),
-            ),
-          )
-        : {};
-    if (sanitized.length > 0) next[baseUrl] = sanitized;
-    else delete next[baseUrl];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    const orders = readOrders();
+    if (sanitized.length > 0) orders.set(baseUrl, sanitized);
+    else orders.delete(baseUrl);
+    writeOrders(orders);
   } catch {
     return;
   }

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 // @ts-expect-error Node test types are outside the browser tsconfig.
 import test from "node:test";
 import ts from "typescript";
+import * as baseUrl from "../src/lib/manga/sources/suwayomi/base-url.ts";
 
 function load() {
   const source = readFileSync(
@@ -15,8 +16,9 @@ function load() {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
   const exports: Record<string, any> = {};
-  new Function("require", "exports", js)(() => {
-    throw new Error("source-order.ts should have no runtime dependencies");
+  new Function("require", "exports", js)((id: string) => {
+    if (id === "./base-url") return baseUrl;
+    throw new Error(`source-order.ts should not depend on ${id}`);
   }, exports);
   return exports;
 }

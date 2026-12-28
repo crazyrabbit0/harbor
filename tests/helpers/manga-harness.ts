@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import ts from "typescript";
+import * as baseUrl from "../../src/lib/manga/sources/suwayomi/base-url.ts";
 import { loadModule } from "./hook-harness.ts";
 
 type Vars = Record<string, unknown> | undefined;
@@ -112,7 +113,7 @@ export function suwayomiStack(client: FakeClient) {
   const model = load("model", {
     "@/lib/safe-fetch": {},
     "@/lib/manga/types": { mangaThrottle: () => (fn: () => unknown) => fn() },
-    "./base-url": { normalizeSuwayomiBase: (base: string) => base },
+    "./base-url": baseUrl,
     "./auth-registry": { registerSuwayomiAuth: () => {}, suwayomiAuthFor: () => undefined },
   });
   model.makeClient = (_server: unknown, gapMs?: number) => {

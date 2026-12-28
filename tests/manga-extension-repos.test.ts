@@ -36,7 +36,6 @@ async function openPanel(repo = saved, failure?: string) {
     "@/lib/i18n": { useT: () => (key: string) => `t:${key}` },
     "../shared": { CARD: "card", INPUT: "input" },
     "@/lib/manga/sources/suwayomi/provider": {
-      reposSupported: async () => true,
       listExtensionRepos: async () => [repo],
       addExtensionRepo: async (_config: unknown, url: string) => {
         if (failure) throw new Error(failure);
@@ -87,6 +86,7 @@ test("a saved repository shows its owner on GitHub and its host elsewhere", asyn
   for (const [indexUrl, shown] of [
     ["https://raw.githubusercontent.com/owner/repo/repo/index.min.json", "owner/repo"],
     ["https://github.com/owner/repo/raw/repo/index.pb", "owner/repo"],
+    ["https://github.com//owner/repo/raw/repo/index.pb", "owner/repo"],
     ["https://www.github.com/owner/repo/raw/repo/index.pb", "owner/repo"],
     ["https://mine.test:8443/manga/index.pb", "mine.test:8443"],
     ["https://mine.test/index.pb", "mine.test"],
@@ -121,6 +121,8 @@ test("a repository address is understood the way a browser shows it", () => {
     ["  https://mine.test/index.pb#top ", ["https://mine.test/index.pb"]],
     ["mine.test:8443/manga/", both("https://mine.test:8443/manga")],
     ["https://mine.test", both("https://mine.test")],
+    ["mine.test/", both("https://mine.test")],
+    ["https://github.com:8443/owner/repo", both("https://github.com:8443/owner/repo")],
     ["http://192.168.1.10:8080/index.json", ["http://192.168.1.10:8080/index.json"]],
   ] as [string, string[]][]) {
     assert.deepEqual(extensionRepoUrls(typed), expected, typed);
@@ -139,6 +141,7 @@ test("a repository address is understood the way a browser shows it", () => {
     "https://github.com/owner",
     "https://mi ne.test/index.json",
     "https://https://mine.test/index.json",
+    "https://ftp://mine.test/index.json",
     "192.168.1.10:8080/index.json",
   ]) {
     assert.deepEqual(extensionRepoUrls(typed), [], typed);

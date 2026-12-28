@@ -6,6 +6,7 @@ import {
   clearLoadedSources,
   loadSources,
   pickTransport,
+  trialClient,
   withTransportFallback,
   type ServerConfig,
   type SuwayomiPage,
@@ -30,9 +31,10 @@ import {
   gqlInstallExtension,
   gqlListExtensionRepos,
   gqlRemoveExtensionRepo,
-  gqlReposSupported,
+  gqlStatus,
   gqlUninstallExtension,
   gqlUpdateExtension,
+  isUnknownField,
   type ExtensionRepo,
 } from "./graphql";
 import { extensionRepoUrls } from "./base-url";
@@ -45,8 +47,15 @@ export type { ServerConfig, SuwayomiPage } from "./transport";
 export type ProbeReason = "auth" | "not_found" | "unreachable" | "unsupported";
 export type ProbeResult = { ok: boolean; name?: string; version?: string; reason?: ProbeReason };
 
+const refusesLogin = (status: number | null) => status === 401 || status === 403;
+
+/** Suwayomi 2.4 hides its interface from a wrong login and refuses only its own page. */
+async function hidesFromLogin(client: ReturnType<typeof configClient>): Promise<boolean> {
+  return (await client.probeStatus("/")) === 401;
+}
+
 export async function testConnection(config: ServerConfig): Promise<ProbeResult> {
-  const client = configClient(config);
+  const client = trialClient(config);
   try {
     const t = await pickTransport(client);
     if (t === "rest") {
@@ -66,11 +75,11 @@ export async function testConnection(config: ServerConfig): Promise<ProbeResult>
 async function classifyFailure(client: ReturnType<typeof configClient>): Promise<ProbeResult> {
   const status = await client.probeStatus("/api/v1/settings/about");
   if (status == null) return { ok: false, reason: "unreachable" };
-  if (status === 401 || status === 403) return { ok: false, reason: "auth" };
+  if (refusesLogin(status)) return { ok: false, reason: "auth" };
   if (status === 404) {
     const info = await gqlAbout(client).catch(() => null);
     if (info) return { ok: true, name: info.name, version: info.version };
-    return { ok: false, reason: "not_found" };
+    return { ok: false, reason: (await hidesFromLogin(client)) ? "auth" : "not_found" };
   }
   return { ok: false, reason: "unsupported" };
 }
@@ -196,37 +205,54 @@ export function extensionIconUrl(config: ServerConfig, apkName?: string): string
   return imageUrl(configServer(config), `/api/v1/extension/icon/${apkName}`);
 }
 
-export async function reposSupported(config: ServerConfig): Promise<boolean> {
-  const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") return false;
-  return gqlReposSupported(client);
+/** Why GraphQL gave no answer: the login, a server too old for it, or neither of them. */
+async function whySilent(client: ReturnType<typeof configClient>): Promise<string | null> {
+  const status = await gqlStatus(client);
+  if (refusesLogin(status)) return "suwayomi_auth";
+  if (status !== 404 && status !== 405) return null;
+  if (await restSourceListOk(client)) return "repos_unsupported";
+  return (await hidesFromLogin(client)) ? "suwayomi_auth" : null;
 }
 
-export async function listExtensionRepos(config: ServerConfig): Promise<ExtensionRepo[]> {
+/** Asks about repositories. A server answers over REST as well, so only GraphQL shows if it has them. */
+async function askAboutRepos<T>(
+  config: ServerConfig,
+  ask: (client: ReturnType<typeof configClient>) => Promise<T>,
+): Promise<T> {
   const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
-  return gqlListExtensionRepos(client);
+  try {
+    return await ask(client);
+  } catch (err) {
+    if (isUnknownField(err)) throw new Error("repos_unsupported");
+    const silent = err instanceof Error && err.message === "suwayomi_graphql_unreachable";
+    const reason = silent ? await whySilent(client) : null;
+    throw reason ? new Error(reason) : err;
+  }
+}
+
+export function listExtensionRepos(config: ServerConfig): Promise<ExtensionRepo[]> {
+  return askAboutRepos(config, gqlListExtensionRepos);
 }
 
 /** Adds a repository and says whether the server lists any extension from it, null when it could not say. */
 export async function addExtensionRepo(config: ServerConfig, url: string): Promise<boolean | null> {
   const indexUrls = extensionRepoUrls(url);
   if (indexUrls.length === 0) throw new Error("invalid_url");
-  const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
-  let stored: string | null = null;
-  for (const indexUrl of indexUrls) {
-    stored = await gqlAddExtensionRepo(client, indexUrl);
-    if (stored) break;
-  }
-  if (!stored) throw new Error("repo_rejected");
-  const listed = await gqlFetchExtensions(client);
-  return listed && listed.has(stored);
+  return askAboutRepos(config, async (client) => {
+    let stored: string | null = null;
+    for (const indexUrl of indexUrls) {
+      stored = await gqlAddExtensionRepo(client, indexUrl);
+      if (stored) break;
+    }
+    if (!stored) throw new Error("repo_rejected");
+    const listed = await gqlFetchExtensions(client);
+    return listed && listed.has(stored);
+  });
 }
 
-export async function removeExtensionRepo(config: ServerConfig, indexUrl: string): Promise<void> {
-  const client = configClient(config);
-  if ((await pickTransport(client)) !== "graphql") throw new Error("repos_unsupported");
-  if (!(await gqlRemoveExtensionRepo(client, indexUrl))) throw new Error("repo_not_removed");
-  await gqlFetchExtensions(client);
+export function removeExtensionRepo(config: ServerConfig, indexUrl: string): Promise<void> {
+  return askAboutRepos(config, async (client) => {
+    if (!(await gqlRemoveExtensionRepo(client, indexUrl))) throw new Error("repo_not_removed");
+    await gqlFetchExtensions(client);
+  });
 }

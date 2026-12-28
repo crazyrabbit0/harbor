@@ -586,6 +586,8 @@ const appFill: Record<string, string> = {
   "Could not load this list.": "Impossible de charger cette liste.",
   "The repository was added, but it brings no new extensions.":
     "Le dépôt a été ajouté, mais il n’apporte aucune nouvelle extension.",
+  "The repository was added, but its extensions could not be read.":
+    "Le dépôt a été ajouté, mais ses extensions n’ont pas pu être lues.",
   "The server could not load that repository": "Le serveur n’a pas pu charger ce dépôt",
   "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
     "Le navire prend le large. Merci d’avoir regardé avec Harbor, il est temps d’écouter les grands.",

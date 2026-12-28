@@ -980,6 +980,8 @@ const catalog08: Record<string, string> = {
   "Could not load this list.": "Impossibile caricare la lista.",
   "The repository was added, but it brings no new extensions.":
     "Il repository è stato aggiunto, ma non porta nuove estensioni.",
+  "The repository was added, but its extensions could not be read.":
+    "Il repository è stato aggiunto, ma non è stato possibile leggere le sue estensioni.",
   "The server could not load that repository":
     "Il server non è riuscito a caricare quel repository",
   "The server is reachable but is not sending any data. Check the URL or contact your provider.":

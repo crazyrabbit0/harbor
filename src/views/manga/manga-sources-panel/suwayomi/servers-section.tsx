@@ -22,7 +22,9 @@ function ServerRow({ server, active }: { server: SuwayomiServer; active: boolean
 
   const remove = () => {
     setRemoving(true);
-    window.setTimeout(() => removeServer(server.id), 240);
+    window.setTimeout(() => {
+      if (!removeServer(server.id)) setRemoving(false);
+    }, 240);
   };
 
   return (

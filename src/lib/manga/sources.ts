@@ -363,6 +363,10 @@ export function removeCommunitySource(id: string): void {
   else notify();
 }
 
+export function customMangaId(kind: MangaSourceKind, base: string): string {
+  return `custom-${kind}-${base.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 72);
+}
+
 export function addMangaSource(
   name: string,
   baseUrl: string,
@@ -385,7 +389,7 @@ export function addMangaSource(
     clean = raw.replace(/\/+$/, "");
   }
   const idBase = kind === "suwayomi" ? credentialFreeBase(clean) : clean;
-  const id = `custom-${kind}-${idBase.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 72);
+  const id = customMangaId(kind, idBase);
   const list = readCustom().filter((s) => s.id !== id);
   const fallbackName =
     kind === "local" ? clean.split(/[\\/]/).filter(Boolean).pop() || clean : clean;
@@ -404,7 +408,7 @@ export function addMangaSource(
 export function addHtmlSource(config: HtmlSourceConfig): MangaSource | null {
   const clean = config.baseUrl.replace(/\/+$/, "");
   if (!/^https?:\/\/.+/i.test(clean)) return null;
-  const id = `custom-html-${clean.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`.slice(0, 72);
+  const id = customMangaId("html", clean);
   const src: MangaSource = {
     id,
     name: config.name.trim() || clean,
