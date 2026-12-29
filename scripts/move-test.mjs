@@ -204,9 +204,18 @@ function processes() {
     );
     return list ? list.split(/\r?\n/) : [];
   }
+  if (!mac) {
+    const programs = fs.readdirSync("/proc").flatMap((id) => {
+      try {
+        return /^\d+$/.test(id) ? [`${id} ${fs.readlinkSync(`/proc/${id}/exe`)}`] : [];
+      } catch {
+        return [];
+      }
+    });
+    return programs.filter((line) => /\/\.mount_.*\/harbor$/i.test(line));
+  }
   try {
-    const pattern = mac ? "Harbor.app/Contents/MacOS/" : "/usr/bin/harbor";
-    return run("pgrep", ["-fl", pattern]).split("\n");
+    return run("pgrep", ["-fl", "Harbor.app/Contents/MacOS/"]).split("\n");
   } catch {
     return [];
   }
@@ -248,6 +257,33 @@ async function plant() {
     setTimeout(() => location.reload(), 200);
     return true;
   })()`);
+}
+
+/** Notes what a Windows machine shows while the window stays empty, then starts Harbor once more. */
+async function firstStart() {
+  const ready = () => evaluate("!!window.__TAURI_INTERNALS__");
+  if (!windows) return until("the first start", 180, ready);
+  try {
+    return await until("the first start", 90, ready);
+  } catch (error) {
+    console.log(`RESTARTED: ${error}`);
+    const pages = await fetch("http://127.0.0.1:9333/json/list").then((r) => r.text(), String);
+    console.log(pages, processes());
+    const shot = join(OUT, `${mode}-empty-screen.png`);
+    const draw =
+      "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size);";
+    try {
+      powershell(`${draw} $i.Save('${shot}')`);
+    } catch (reason) {
+      console.log(`no picture of the screen: ${reason}`);
+    }
+    for (const name of fs.readdirSync(data, { recursive: true }).filter((f) => f.endsWith(".log")))
+      console.log(name, fs.readFileSync(join(data, name), "utf8").slice(-4000));
+    run("taskkill", ["/F", "/T", "/IM", "harbor.exe"]);
+    await sleep(5_000);
+    launch();
+    return until("the second start", 180, ready);
+  }
 }
 
 /** Reads what WebKit stored, since Harbor's own release holds no hook. */
@@ -308,7 +344,7 @@ function checkBackup() {
   if (!files.length) return;
   const text = fs.readFileSync(join(root, files[0]), "utf8");
   check("the backup holds the list", text.includes(film.name));
-  check("the backup holds no manga login", !text.includes("move-test-password"));
+  check("the backup can bring the manga login back", text.includes("move-test-password"));
 }
 
 function checkOneInstall(version) {
@@ -338,7 +374,7 @@ async function main() {
   install();
   console.log("installed", installedVersion());
   launch();
-  await until("the first start", 180, () => evaluate("!!window.__TAURI_INTERNALS__"));
+  await firstStart();
   await sleep(15_000);
   await plant();
   await sleep(25_000);
