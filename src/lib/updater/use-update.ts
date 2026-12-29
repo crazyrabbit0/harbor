@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { check } from "@tauri-apps/plugin-updater";
-import { HARBOR_API_BASE, HARBOR_RELEASES_URL } from "@/lib/config/endpoints";
+import { HARBOR_API_BASE, HARBOR_UPSTREAM_RELEASES_URL } from "@/lib/config/endpoints";
 import { t } from "@/lib/i18n";
 import {
   normalUpdateChannel,
@@ -352,14 +352,27 @@ export async function checkForUpdate(manual = false): Promise<void> {
       set({ status: "uptodate", version: null, notes: null, handoff: null });
       return;
     }
-    handle = update;
-    candidate = null;
+    const probe = await probeHandoff();
+    const plan = probe?.supported ? await readHandoffPlan() : null;
+    if (!currentRequest(request, selected)) return;
+    // Windows moves only through Harbor's own installer, never through the one Tauri would run.
+    if (!probe || (probe.supported && plan?.version !== update.version)) {
+      set({
+        status: "error",
+        error: t("Harbor's installer couldn't be verified. Try again later."),
+      });
+      return;
+    }
+    if (!plan) {
+      handle = update;
+      candidate = null;
+    }
     const dismissed = readDismissed();
     set({
       status: "available",
       version: update.version,
       notes: update.body ?? null,
-      handoff: null,
+      handoff: plan,
       dismissed,
       panelOpen: manual || dismissed !== update.version,
     });
@@ -466,6 +479,26 @@ async function saveTransitionBackup(): Promise<void> {
   await invoke("handoff_save_backup", { content: JSON.stringify(backup) });
 }
 
+async function backupBeforeInstall(): Promise<boolean> {
+  try {
+    await saveTransitionBackup();
+    return true;
+  } catch {
+    set({
+      status: "error",
+      error: t("Couldn't save the recovery backup. Free some storage and try again."),
+      panelOpen: true,
+    });
+    return false;
+  }
+}
+
+function stopStaleInstall(): void {
+  clearPending();
+  set({ status: "idle" });
+  clearStagedUpdate();
+}
+
 export async function downloadUpdate(): Promise<void> {
   if (import.meta.env.DEV) return;
   if (state.status !== "available") return;
@@ -563,8 +596,16 @@ export async function installUpdate(): Promise<void> {
   const plan = state.handoff;
   if (plan) {
     set({ status: "installing", error: null, installFailed: false });
+    const normal = state.intent !== "return-beta" && state.channel !== "experimental";
+    if (normal) {
+      if (!(await backupBeforeInstall())) return;
+      if (!currentRequest(request, selected)) {
+        stopStaleInstall();
+        return;
+      }
+    }
     try {
-      if (state.intent === "return-beta" || state.channel === "experimental") {
+      if (!normal) {
         if (plan.recoveryProtocol !== 1) throw new Error("A recoverable installer is required.");
         await saveTransitionBackup();
         if (!currentRequest(request, selected)) throw new Error("The update channel changed.");
@@ -597,7 +638,7 @@ export async function installUpdate(): Promise<void> {
       );
     } catch {
       clearPending();
-      if (state.intent === "return-beta" || state.channel === "experimental") {
+      if (!normal) {
         set({
           status: "error",
           error: t("Couldn't save the recovery backup. Free some storage and try again."),
@@ -616,6 +657,7 @@ export async function installUpdate(): Promise<void> {
   }
   if (!handle) return;
   set({ status: "installing", error: null, installFailed: false });
+  if (!(await backupBeforeInstall())) return;
   try {
     try {
       localStorage.setItem(
@@ -639,9 +681,7 @@ export async function installUpdate(): Promise<void> {
       /* best-effort: the NSIS preinstall hook also kills the sidecar */
     }
     if (!currentRequest(request, selected)) {
-      clearPending();
-      set({ status: "idle" });
-      clearStagedUpdate();
+      stopStaleInstall();
       return;
     }
     await handle.install();
@@ -669,11 +709,11 @@ export async function openManualDownload(): Promise<void> {
     return;
   }
   const { openUrl } = await import("@/lib/window");
-  let target = HARBOR_RELEASES_URL;
+  let target = HARBOR_UPSTREAM_RELEASES_URL;
   try {
     const { safeFetch } = await import("@/lib/safe-fetch");
     const [res, probe] = await Promise.all([
-      safeFetch(`${HARBOR_RELEASES_URL}/latest/download/latest.json`),
+      safeFetch(`${HARBOR_UPSTREAM_RELEASES_URL}/latest/download/latest.json`),
       probeHandoff(),
     ]);
     if (res.ok && probe) {
@@ -698,7 +738,7 @@ export async function openHandoffDownload(): Promise<void> {
   }
   const url = state.handoff?.url;
   const { openUrl } = await import("@/lib/window");
-  openUrl(url || HARBOR_RELEASES_URL);
+  openUrl(url || HARBOR_UPSTREAM_RELEASES_URL);
 }
 
 function clearPending(): void {

@@ -1,112 +1,20 @@
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
-import { readFileSync } from "node:fs";
-// @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import ts from "typescript";
 import { componentHarness, elements } from "./helpers/component-harness.ts";
 import { settingsNavHarness } from "./helpers/settings-nav-harness.ts";
+import { load, manifest, updaterHarness } from "./helpers/updater-harness.ts";
 import * as experimental from "../src/lib/updater/experimental.ts";
 import ar from "../src/lib/i18n/locales/ar/experimental-updates.ts";
 import pt from "../src/lib/i18n/locales/pt/experimental-updates.ts";
 import ru from "../src/lib/i18n/locales/ru/experimental-updates.ts";
 
-type Updater = typeof import("../src/lib/updater/use-update");
-type Channels = typeof import("../src/lib/updater/channel");
 type BackupModule = typeof import("../src/lib/backup");
-type BetaReturn = typeof import("../src/lib/updater/beta-return");
 type ExperimentalAccess = typeof import("../src/lib/updater/experimental-access");
 
-// Execute the real store with mocked native boundaries. No network requests,
-// installer launches, real storage writes, or existing subtitle-test helpers.
-function load<T>(
-  path: string,
-  mocks: Record<string, unknown>,
-  globals: Record<string, unknown>,
-): T {
-  const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replaceAll(
-    "import.meta.env.DEV",
-    String(globals.__DEV__ === true),
-  );
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
-  });
-  const module = { exports: {} };
-  const require = (name: string) => {
-    assert.ok(Object.hasOwn(mocks, name), `Unexpected native boundary: ${name}`);
-    return mocks[name];
-  };
-  new Function("require", "module", "exports", ...Object.keys(globals), outputText)(
-    require,
-    module,
-    module.exports,
-    ...Object.values(globals),
-  );
-  return module.exports as T;
-}
-
-function storage() {
-  const data = new Map<string, string>();
-  return {
-    get length() {
-      return data.size;
-    },
-    key: (i: number) => [...data.keys()][i] ?? null,
-    getItem: (k: string) => data.get(k) ?? null,
-    setItem: (k: string, v: string) => {
-      data.set(k, v);
-    },
-    removeItem: (k: string) => {
-      data.delete(k);
-    },
-  };
-}
-
-function manifest() {
-  return {
-    channel: "experimental",
-    version: "0.9.123",
-    experimentalVersion: "0.0.1",
-    buildId: "abc1234",
-    notes: "Test fixes",
-    platforms: {
-      "windows-x86_64": {
-        url: "https://example.test/0.9.123/Harbor.exe",
-        signature: "signed-test-artifact",
-      },
-      "darwin-aarch64": {
-        url: "https://example.test/0.9.123/Harbor.app.tar.gz",
-        signature: "signed-mac-artifact",
-      },
-    },
-    installer: {
-      "windows-x86_64": {
-        url: "https://example.test/0.9.123/Harbor-installer.exe",
-        signature: "signed-test-installer",
-        payloadVersion: 9123,
-        size: 2048,
-        recoveryProtocol: 1,
-      },
-    },
-    returnToBeta: [
-      {
-        channel: "beta",
-        version: "0.9.122",
-        platformKey: "windows-x86_64",
-        dataCompatible: true,
-        recoveryProtocol: 1,
-        payloadVersion: 9122,
-        size: 1024,
-        url: "https://example.test/updates/Harbor_0.9.122_x64-installer.exe",
-        signature: "beta-signature",
-      },
-    ],
-  };
-}
-
 test("standalone recovery discovers exact installed approval without account access", async () => {
-  const h = harness({ version: "0.9.123" });
+  const h = updaterHarness({ version: "0.9.123" });
   h.config.access = "unavailable";
   const paths: (string | undefined)[] = [];
   const context = await h.betaReturn.discoverBetaReturnContext(
@@ -130,7 +38,7 @@ test("standalone recovery rejects unrelated, missing and unapproved releases", a
     { ...manifest(), returnToBeta: [] },
     { ...manifest(), withdrawn: true },
   ]) {
-    const h = harness();
+    const h = updaterHarness();
     assert.equal(
       await h.betaReturn.discoverBetaReturnContext("0.9.123", "windows-x86_64", async () => raw),
       null,
@@ -140,7 +48,7 @@ test("standalone recovery rejects unrelated, missing and unapproved releases", a
 });
 
 test("standalone recovery requires matching immutable approval", async () => {
-  const h = harness();
+  const h = updaterHarness();
   assert.equal(
     await h.betaReturn.discoverBetaReturnContext("0.9.123", "windows-x86_64", async (path) =>
       path ? null : manifest(),
@@ -160,221 +68,9 @@ function deferred<T>() {
   return { promise, resolve, reject };
 }
 
-function harness(
-  options: {
-    beta?: boolean;
-    managed?: boolean;
-    platform?: string;
-    version?: string;
-    dev?: boolean;
-  } = {},
-) {
-  const localStorage = storage();
-  localStorage.setItem("harbor.settings", JSON.stringify({ betaUpdates: !!options.beta }));
-  const calls = {
-    headers: [] as unknown[],
-    fetchHeaders: [] as unknown[],
-    fetchUrls: [] as string[],
-    nativeFetchUrls: [] as string[],
-    download: 0,
-    install: 0,
-    close: 0,
-    stage: 0,
-    launch: 0,
-    relaunch: 0,
-    manual: 0,
-    manualUrls: [] as string[],
-    backup: 0,
-  };
-  const config = {
-    access: "allowed" as "allowed" | "denied" | "unavailable",
-    writable: true,
-    raw: manifest() as unknown,
-    status: 200,
-    nativeRaw: null as unknown,
-    nativeMissing: false,
-    nativeError: null as Error | null,
-    nativeWait: null as Promise<void> | null,
-    downloadWait: null as Promise<void> | null,
-    installPreparation: null as (() => void) | null,
-    signatureFailure: false,
-    backupFailure: false,
-    launchFailure: false,
-    probeMissing: false,
-  };
-  const recovery = {
-    setItemWithRecovery: (key: string, value: string) => {
-      if (!config.writable) return false;
-      localStorage.setItem(key, value);
-      return true;
-    },
-  };
-  const channel = load<Channels>(
-    "src/lib/updater/channel.ts",
-    { "@/lib/storage-recovery": recovery },
-    { localStorage },
-  );
-  const betaReturn = load<BetaReturn>(
-    "src/lib/updater/beta-return.ts",
-    {
-      "./experimental": experimental,
-      "./channel": channel,
-    },
-    { localStorage },
-  );
-  const handle = {
-    version: "0.9.123",
-    body: "Test fixes",
-    get rawJson() {
-      return config.nativeRaw ?? config.raw;
-    },
-    async close() {
-      calls.close++;
-    },
-    async download() {
-      calls.download++;
-      if (config.downloadWait) await config.downloadWait;
-      if (config.signatureFailure) throw new Error("Signature verification failed");
-    },
-    async install() {
-      calls.install++;
-    },
-  };
-  const handoff = {
-    async probeHandoff() {
-      if (config.probeMissing) return null;
-      return {
-        supported: !options.platform || options.platform.startsWith("windows"),
-        managed: options.managed !== false,
-        payloadVersion: 9121,
-        installDir: "test",
-        platformKey: options.platform ?? "windows-x86_64",
-      };
-    },
-    async readHandoffPlan() {
-      return null;
-    },
-    async stageHandoff() {
-      calls.stage++;
-      if (config.downloadWait) await config.downloadWait;
-      if (config.signatureFailure) throw new Error("Signature verification failed");
-    },
-    async launchHandoff() {
-      calls.launch++;
-      if (config.launchFailure) throw new Error("Launch failed");
-    },
-  };
-  const updater = load<Updater>(
-    "src/lib/updater/use-update.ts",
-    {
-      react: { useSyncExternalStore: (_subscribe: unknown, snapshot: () => unknown) => snapshot() },
-      "@tauri-apps/plugin-updater": {
-        async check(init: unknown) {
-          calls.headers.push(init);
-          if (config.nativeWait) await config.nativeWait;
-          if (config.nativeError) throw config.nativeError;
-          return config.nativeMissing ? null : handle;
-        },
-      },
-      "@tauri-apps/plugin-http": {
-        async fetch(url: string) {
-          calls.nativeFetchUrls.push(url);
-          if (config.nativeWait) await config.nativeWait;
-          return {
-            ok: config.status >= 200 && config.status < 300,
-            status: config.status,
-            async json() {
-              return config.raw;
-            },
-          };
-        },
-      },
-      "@/lib/safe-fetch": {
-        async safeFetch(url: string, init: { headers?: unknown } = {}) {
-          calls.fetchUrls.push(url);
-          calls.fetchHeaders.push(init.headers);
-          if (config.nativeWait) await config.nativeWait;
-          return {
-            ok: config.status >= 200 && config.status < 300,
-            status: config.status,
-            async json() {
-              return config.raw;
-            },
-          };
-        },
-      },
-      "@/lib/config/endpoints": {
-        HARBOR_API_BASE: "https://example.test",
-        HARBOR_RELEASES_URL: "https://github.com/crazyrabbit0/harbor/releases",
-      },
-      "@/lib/i18n": { t: (s: string) => s },
-      "./channel": channel,
-      "./experimental": experimental,
-      "./experimental-access": {
-        currentExperimentalAccess: () => config.access === "allowed",
-        subscribeExperimentalAccess: () => () => {},
-        verifyExperimentalAccess: async () => config.access,
-      },
-      "./beta-return": betaReturn,
-      "./handoff": handoff,
-      "@/lib/backup": { buildBackup: async () => ({ format: "harbor-backup", data: {} }) },
-      "@tauri-apps/api/app": {
-        async getVersion() {
-          return options.version ?? "0.9.121";
-        },
-      },
-      "@tauri-apps/api/core": {
-        async invoke(command: string) {
-          if (command === "handoff_save_backup") {
-            calls.backup++;
-            if (config.backupFailure) throw new Error("Backup failed");
-          }
-          config.installPreparation?.();
-        },
-      },
-      "@tauri-apps/plugin-process": {
-        async relaunch() {
-          calls.relaunch++;
-        },
-      },
-      "@/lib/window": {
-        openUrl(url: string) {
-          calls.manual++;
-          calls.manualUrls.push(url);
-        },
-      },
-    },
-    {
-      __DEV__: options.dev,
-      localStorage,
-      window: { __TAURI_INTERNALS__: {}, addEventListener() {}, setInterval() {} },
-      navigator: { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" },
-      fetch: async (url: string, init: { headers?: unknown }) => {
-        calls.fetchUrls.push(url);
-        calls.fetchHeaders.push(init.headers);
-        if (url.includes("/experimental/")) throw new TypeError("CORS blocked immutable history");
-        if (config.nativeWait) await config.nativeWait;
-        return {
-          ok: config.status >= 200 && config.status < 300,
-          status: config.status,
-          async json() {
-            return config.raw;
-          },
-        };
-      },
-      AbortSignal: {}, // Older supported WebViews have no AbortSignal.timeout.
-      setTimeout: (fn: () => void, ms: number) => {
-        if (ms === 600) fn();
-        return 0;
-      },
-    },
-  );
-  return { updater, channel, betaReturn, localStorage, recovery, config, calls };
-}
-
 test("development builds leave installed-release update and recovery state untouched", async () => {
   for (const channel of ["stable", "beta", "experimental"] as const) {
-    const h = harness({ dev: true, beta: channel === "beta" });
+    const h = updaterHarness({ dev: true, beta: channel === "beta" });
     if (channel === "experimental") h.updater.setExperimentalUpdates(true);
     const pending = JSON.stringify({ version: "999.0.0", channel });
     h.localStorage.setItem("harbor.update.pending", pending);
@@ -502,7 +198,7 @@ test("experimental access recognizes only the approved Harbor account badges", (
 });
 
 test("experimental enrollment, checks, and installation fail closed without badge access", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.config.access = "denied";
   assert.equal(h.updater.setExperimentalUpdates(true), false);
   assert.equal(h.channel.selectedUpdateChannel(), "stable");
@@ -529,7 +225,7 @@ test("experimental enrollment, checks, and installation fail closed without badg
 
 test("stable and beta preferences both check the single release feed without channel headers", async () => {
   for (const beta of [false, true]) {
-    const h = harness({ beta });
+    const h = updaterHarness({ beta });
     await h.updater.checkForUpdate();
     assert.deepEqual(h.calls.headers, [undefined]);
     assert.equal(h.updater.useUpdate().channel, beta ? "beta" : "stable");
@@ -537,7 +233,7 @@ test("stable and beta preferences both check the single release feed without cha
 });
 
 test("consent is durable, restores the previous normal channel, and fails closed on storage failure", () => {
-  const h = harness({ beta: true });
+  const h = updaterHarness({ beta: true });
   assert.equal(h.channel.selectedUpdateChannel(), "beta");
   assert.ok(h.updater.setExperimentalUpdates(true));
   h.localStorage.setItem("harbor.settings", '{"betaUpdates":false}');
@@ -558,7 +254,7 @@ test("consent is durable, restores the previous normal channel, and fails closed
 });
 
 test("explicit stable exit never invokes the legacy inferred-beta fallback", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   h.updater.setExperimentalUpdates(false);
   h.config.nativeMissing = true;
@@ -568,21 +264,21 @@ test("explicit stable exit never invokes the legacy inferred-beta fallback", asy
 });
 
 test("a release that ships without this platform reads as up to date, any other check error still shows", async () => {
-  const intel = harness({ platform: "darwin-x86_64" });
+  const intel = updaterHarness({ platform: "darwin-x86_64" });
   intel.config.nativeError = new Error(
     'None of the fallback platforms `["darwin-x86_64-app", "darwin-x86_64"]` were found in the response `platforms` object',
   );
   await intel.updater.checkForUpdate();
   assert.equal(intel.updater.useUpdate().status, "uptodate");
   assert.equal(intel.updater.useUpdate().panelOpen, false);
-  const offline = harness();
+  const offline = updaterHarness();
   offline.config.nativeError = new Error("error sending request for url");
   await offline.updater.checkForUpdate();
   assert.equal(offline.updater.useUpdate().status, "error");
 });
 
 test("a prerelease install without a channel preference checks the release feed once", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.config.nativeMissing = true;
   h.config.raw = { version: "0.9.20" };
   await h.updater.checkForUpdate();
@@ -590,7 +286,7 @@ test("a prerelease install without a channel preference checks the release feed 
 });
 
 test("background checks keep a verified download ready until install or channel change", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   await h.updater.checkForUpdate();
   await h.updater.downloadUpdate();
@@ -615,7 +311,7 @@ test("experimental rejects stable fallback, empty feed, missing platforms and ma
     { ...manifest(), url: "https://example.test/other.exe" },
   ];
   for (const raw of invalid) {
-    const h = harness();
+    const h = updaterHarness();
     h.updater.setExperimentalUpdates(true);
     h.config.raw = raw;
     await h.updater.checkForUpdate(true);
@@ -626,7 +322,7 @@ test("experimental rejects stable fallback, empty feed, missing platforms and ma
     assert.equal(h.calls.install + h.calls.launch + h.calls.download + h.calls.stage, 0);
   }
   for (const status of [204, 404, 503]) {
-    const h = harness();
+    const h = updaterHarness();
     h.updater.setExperimentalUpdates(true);
     h.config.status = status;
     await h.updater.checkForUpdate();
@@ -669,7 +365,7 @@ test("manifest validation uses exact architecture, HTTPS, signatures and unchang
 });
 
 test("legacy NSIS Windows bootstraps through only the verified recoverable installer", async () => {
-  const h = harness({ managed: false });
+  const h = updaterHarness({ managed: false });
   h.updater.setExperimentalUpdates(true);
   await h.updater.checkForUpdate(true);
   assert.ok(h.updater.useUpdate().handoff?.verifiable);
@@ -685,7 +381,7 @@ test("legacy NSIS Windows bootstraps through only the verified recoverable insta
 });
 
 test("unsupported platforms and missing return approval cannot install experimental", async () => {
-  const mac = harness({ platform: "darwin-aarch64", managed: false });
+  const mac = updaterHarness({ platform: "darwin-aarch64", managed: false });
   mac.updater.setExperimentalUpdates(true);
   await mac.updater.checkForUpdate(true);
   assert.equal(mac.updater.useUpdate().status, "unavailable");
@@ -693,7 +389,7 @@ test("unsupported platforms and missing return approval cannot install experimen
   await mac.updater.installUpdate();
   assert.equal(mac.calls.install + mac.calls.launch, 0);
 
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   h.config.raw = { ...manifest(), returnToBeta: [] };
   await h.updater.checkForUpdate();
@@ -702,7 +398,7 @@ test("unsupported platforms and missing return approval cannot install experimen
 });
 
 test("managed Windows uses only its verified installer, never the legacy NSIS fallback", async () => {
-  const h = harness({ managed: true });
+  const h = updaterHarness({ managed: true });
   h.updater.setExperimentalUpdates(true);
   await h.updater.checkForUpdate();
   assert.ok(h.updater.useUpdate().handoff?.verifiable);
@@ -712,7 +408,7 @@ test("managed Windows uses only its verified installer, never the legacy NSIS fa
   assert.equal(h.calls.stage, 1);
   assert.equal(h.calls.launch, 1);
   assert.equal(h.calls.install, 0);
-  const missing = harness({ managed: true });
+  const missing = updaterHarness({ managed: true });
   missing.updater.setExperimentalUpdates(true);
   missing.config.raw = { ...manifest(), installer: {} };
   await missing.updater.checkForUpdate();
@@ -722,7 +418,7 @@ test("managed Windows uses only its verified installer, never the legacy NSIS fa
 
 test("signature rejection and unsupported paths never permit an experimental install bypass", async () => {
   for (const managed of [false, true]) {
-    const h = harness({ managed });
+    const h = updaterHarness({ managed });
     h.updater.setExperimentalUpdates(true);
     await h.updater.checkForUpdate();
     h.config.signatureFailure = true;
@@ -737,7 +433,7 @@ test("signature rejection and unsupported paths never permit an experimental ins
 
 test("same or older experimental builds are not offered as downgrades", async () => {
   for (const version of ["0.9.123", "0.9.124"]) {
-    const h = harness({ version });
+    const h = updaterHarness({ version });
     h.updater.setExperimentalUpdates(true);
     await h.updater.checkForUpdate();
     assert.equal(h.updater.useUpdate().status, "uptodate");
@@ -746,7 +442,7 @@ test("same or older experimental builds are not offered as downgrades", async ()
 });
 
 test("manual Mac download selects the native architecture regardless of manifest order", async () => {
-  const h = harness({ beta: true, platform: "darwin-x86_64" });
+  const h = updaterHarness({ beta: true, platform: "darwin-x86_64" });
   const raw = manifest();
   h.config.raw = {
     ...raw,
@@ -762,44 +458,44 @@ test("manual Mac download selects the native architecture regardless of manifest
 
 test("missing native platform opens the download site instead of another architecture or OS", async () => {
   for (const platform of ["darwin-x86_64", "windows-aarch64", "linux-x86_64"]) {
-    const h = harness({ beta: true, platform });
+    const h = updaterHarness({ beta: true, platform });
     await h.updater.openManualDownload();
     assert.deepEqual(
       h.calls.manualUrls,
-      ["https://github.com/crazyrabbit0/harbor/releases"],
+      ["https://github.com/HarborCommunity/Harbor/releases"],
       platform,
     );
   }
 });
 
 test("manual download uses the native platform rather than the WebView user agent", async () => {
-  const h = harness({ beta: true, platform: "windows-x86_64" });
+  const h = updaterHarness({ beta: true, platform: "windows-x86_64" });
   await h.updater.openManualDownload();
   assert.deepEqual(h.calls.manualUrls, [manifest().platforms["windows-x86_64"].url]);
 });
 
 test("manual Apple Silicon download keeps the matching DMG conversion", async () => {
-  const h = harness({ beta: true, platform: "darwin-aarch64" });
+  const h = updaterHarness({ beta: true, platform: "darwin-aarch64" });
   await h.updater.openManualDownload();
   assert.deepEqual(h.calls.manualUrls, ["https://example.test/0.9.123/Harbor.dmg"]);
 });
 
 test("unknown device and failed manifest do not choose an installer", async () => {
   for (const failure of ["device", "response"] as const) {
-    const h = harness({ beta: true, platform: "darwin-aarch64" });
+    const h = updaterHarness({ beta: true, platform: "darwin-aarch64" });
     if (failure === "device") h.config.probeMissing = true;
     else h.config.status = 503;
     await h.updater.openManualDownload();
     assert.deepEqual(
       h.calls.manualUrls,
-      ["https://github.com/crazyrabbit0/harbor/releases"],
+      ["https://github.com/HarborCommunity/Harbor/releases"],
       failure,
     );
   }
 });
 
 test("switching channels invalidates a late experimental manifest check", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   const wait = deferred<void>();
   h.config.nativeWait = wait.promise;
@@ -815,7 +511,7 @@ test("switching channels invalidates a late experimental manifest check", async 
 
 test("channel changes are blocked during verification; external changes invalidate download completion", async () => {
   for (const managed of [false, true]) {
-    const h = harness({ managed });
+    const h = updaterHarness({ managed, platform: managed ? "windows-x86_64" : "darwin-aarch64" });
     if (managed) h.updater.setExperimentalUpdates(true);
     await h.updater.checkForUpdate();
     const wait = deferred<void>();
@@ -834,7 +530,7 @@ test("channel changes are blocked during verification; external changes invalida
 });
 
 test("switching after download or during native preparation prevents stale installation", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   await h.updater.checkForUpdate();
   await h.updater.downloadUpdate();
@@ -854,7 +550,7 @@ test("switching after download or during native preparation prevents stale insta
 });
 
 test("explicit return verifies the exact approved target, backs up, and does not change channels before restart", async () => {
-  const h = harness({ version: "0.9.123" });
+  const h = updaterHarness({ version: "0.9.123" });
   h.updater.setExperimentalUpdates(true);
   h.betaReturn.saveBetaReturnContext(
     "0.9.123",
@@ -881,7 +577,7 @@ test("explicit return verifies the exact approved target, backs up, and does not
 
 test("failed approval, signature, backup or launch never silently switches to beta", async () => {
   for (const failure of ["approval", "signature", "backup", "launch"]) {
-    const h = harness({ version: "0.9.123" });
+    const h = updaterHarness({ version: "0.9.123" });
     h.updater.setExperimentalUpdates(true);
     h.betaReturn.saveBetaReturnContext(
       "0.9.123",
@@ -904,7 +600,7 @@ test("failed approval, signature, backup or launch never silently switches to be
 });
 
 test("return preferences update all profile mirrors only at the exact beta version and can undo a failed launch", () => {
-  const h = harness({ version: "0.9.123" });
+  const h = updaterHarness({ version: "0.9.123" });
   h.updater.setExperimentalUpdates(true);
   h.localStorage.setItem("harbor.settings.shared", '{"betaUpdates":false,"volume":73}');
   h.localStorage.setItem("harbor.settings.profile1", '{"betaUpdates":false,"volume":55}');
@@ -931,7 +627,7 @@ test("return preferences update all profile mirrors only at the exact beta versi
 });
 
 test("return parsing rejects untested, wrong-channel, duplicate, unsigned and newer targets", () => {
-  const h = harness();
+  const h = updaterHarness();
   const target = manifest().returnToBeta[0];
   for (const patch of [
     { channel: "stable" },
@@ -954,7 +650,7 @@ test("return parsing rejects untested, wrong-channel, duplicate, unsigned and ne
 });
 
 test("startup never reports a failed downgrade as success just because experimental is newer", async () => {
-  const h = harness({ version: "0.9.123" });
+  const h = updaterHarness({ version: "0.9.123" });
   h.updater.setExperimentalUpdates(true);
   h.localStorage.setItem(
     "harbor.update.pending",
@@ -975,7 +671,7 @@ test("startup never reports a failed downgrade as success just because experimen
 });
 
 test("backups neither enroll another device nor erase this device's channel or staged state", async () => {
-  const h = harness();
+  const h = updaterHarness();
   h.updater.setExperimentalUpdates(true);
   h.localStorage.setItem("harbor.update.pending", "local-pending");
   const empty = {};
