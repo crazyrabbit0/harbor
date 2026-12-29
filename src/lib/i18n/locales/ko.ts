@@ -1,6 +1,7 @@
 import uiFallback from "./ui-fallback";
 import playOrders from "./ko/play-orders";
 import pickerWords from "./ko/picker-words";
+import moveToHarbor from "./ko/move-to-harbor";
 import gameRomLibrary from "./ko/game-rom-library";
 import gameNotes from "./ko/game-notes";
 import gameLibraryRefinements from "./ko/game-library-refinements";
@@ -368,6 +369,7 @@ const ko: Record<string, string> = {
   ...gameNotes,
   ...playOrders,
   ...pickerWords,
+  ...moveToHarbor,
 };
 
 export default ko;

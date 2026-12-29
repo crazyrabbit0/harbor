@@ -1,5 +1,6 @@
 import playOrders from "./ru/play-orders";
 import pickerWords from "./ru/picker-words";
+import moveToHarbor from "./ru/move-to-harbor";
 import gameRomLibrary from "./ru/game-rom-library";
 import gameNotes from "./ru/game-notes";
 import gameLibraryRefinements from "./ru/game-library-refinements";
@@ -421,6 +422,7 @@ const ru: Record<string, string> = {
   ...gameNotes,
   ...playOrders,
   ...pickerWords,
+  ...moveToHarbor,
 };
 
 export default ru;

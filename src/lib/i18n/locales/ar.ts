@@ -1,5 +1,6 @@
 import playOrders from "./ar/play-orders";
 import pickerWords from "./ar/picker-words";
+import moveToHarbor from "./ar/move-to-harbor";
 import gameRomLibrary from "./ar/game-rom-library";
 import gameNotes from "./ar/game-notes";
 import gameLibraryRefinements from "./ar/game-library-refinements";
@@ -408,6 +409,7 @@ const ar: Record<string, string> = {
   ...gameNotes,
   ...playOrders,
   ...pickerWords,
+  ...moveToHarbor,
 };
 
 export default ar;

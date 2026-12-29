@@ -1,6 +1,7 @@
 import uiFallback from "./ui-fallback";
 import playOrders from "./es/play-orders";
 import pickerWords from "./es/picker-words";
+import moveToHarbor from "./es/move-to-harbor";
 import gameRomLibrary from "./es/game-rom-library";
 import gameNotes from "./es/game-notes";
 import gameLibraryRefinements from "./es/game-library-refinements";
@@ -403,6 +404,7 @@ const es: Record<string, string> = {
   ...gameNotes,
   ...playOrders,
   ...pickerWords,
+  ...moveToHarbor,
 };
 
 export default es;

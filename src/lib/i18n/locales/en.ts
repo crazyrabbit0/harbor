@@ -1,5 +1,6 @@
 import playOrders from "./en/play-orders";
 import pickerWords from "./en/picker-words";
+import moveToHarbor from "./en/move-to-harbor";
 import gameRomLibrary from "./en/game-rom-library";
 import gameNotes from "./en/game-notes";
 import gameLibraryRefinements from "./en/game-library-refinements";
@@ -489,6 +490,7 @@ const en: Record<string, string> = {
   ...gameNotes,
   ...playOrders,
   ...pickerWords,
+  ...moveToHarbor,
 };
 
 export default en;

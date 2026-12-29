@@ -17,6 +17,7 @@ import {
   checkForUpdate,
   openManualDownload,
   openHandoffDownload,
+  updateAvailable,
   useUpdate,
 } from "@/lib/updater/use-update";
 import { noteFromMarkdown, releaseNote, type ReleaseNote } from "@/lib/updater/release-notes";
@@ -129,6 +130,14 @@ export function UpdateCard() {
               : t(
                   "This one installs through Harbor Setup, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.",
                 )}
+          </p>
+        )}
+
+        {updateAvailable(u) && u.channel !== "experimental" && u.intent !== "return-beta" && (
+          <p className="mx-5 mb-2 text-[12.5px] leading-relaxed text-ink">
+            {t(
+              "This version of Harbor is moving to the official Harbor. Your settings, logins and lists stay and a backup is saved first. The official Harbor uses its own servers for accounts, sync and reports.",
+            )}
           </p>
         )}
 
