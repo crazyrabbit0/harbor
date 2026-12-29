@@ -141,6 +141,7 @@ function updateCard() {
       "lucide-react": stubModule(),
       "@/lib/updater/use-update": {
         ...stubModule(),
+        updateAvailable: () => true,
         useUpdate: () => ({ status: "available", progress: 0, totalBytes: 0 }),
       },
       "@/lib/updater/release-notes": stubModule(),

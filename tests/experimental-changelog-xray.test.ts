@@ -119,7 +119,7 @@ test("experimental update notes remain visible during and after download", () =>
     totalBytes: 0,
   };
   const app = component("src/components/update/update-card.tsx", {
-    "@/lib/updater/use-update": { useUpdate: () => update },
+    "@/lib/updater/use-update": { useUpdate: () => update, updateAvailable: () => true },
   });
   for (const status of ["available", "downloading", "downloaded"]) {
     update.status = status;
