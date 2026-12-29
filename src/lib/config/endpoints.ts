@@ -10,6 +10,8 @@ export const HARBOR_API_BASE = resolveBase(
 
 export const HARBOR_REPO_URL = "https://github.com/crazyrabbit0/harbor";
 export const HARBOR_RELEASES_URL = `${HARBOR_REPO_URL}/releases`;
+// Updates come from the official Harbor.
+export const HARBOR_UPSTREAM_RELEASES_URL = "https://github.com/HarborCommunity/Harbor/releases";
 export const HARBOR_ISSUES_URL = `${HARBOR_REPO_URL}/issues`;
 export const HARBOR_BUG_FORM_URL = `${HARBOR_ISSUES_URL}/new?template=bug_report.yml`;
 

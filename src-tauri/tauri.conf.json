@@ -144,8 +144,8 @@
       }
     },
     "updater": {
-      "endpoints": ["https://github.com/crazyrabbit0/harbor/releases/latest/download/latest.json"],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENGQjBCRjA2QTY2QTY4MTIKUldRU2FHcW1Ccit3ejNyaDBkRFhQOXNpUXBNcUcycWJ0aGRhRjIyTWVvVWJxUzNtNm5hZUdiRXIK",
+      "endpoints": ["https://github.com/HarborCommunity/Harbor/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU2N0VDNzA1NUM2OERFRTYKUldUbTNtaGNCY2QrVnNmU1VwU1dXcEN5L0xZY0ZpeFBlSzM4MDBoL1B5QWJydFdQNEE4QzNQWFYK",
       "windows": {
         "installMode": "passive"
       }

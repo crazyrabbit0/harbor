@@ -1,5 +1,5 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
-import { HARBOR_RELEASES_URL } from "@/lib/config/endpoints";
+import { HARBOR_UPSTREAM_RELEASES_URL } from "@/lib/config/endpoints";
 import { safeFetch } from "@/lib/safe-fetch";
 import type { HandoffProbe } from "@/lib/generated/installer-handoff-ipc";
 
@@ -49,17 +49,25 @@ export async function probeHandoff(): Promise<HandoffProbe | null> {
   }
 }
 
+function isHarborDownload(url: string): boolean {
+  try {
+    return new URL(url).href.startsWith(`${HARBOR_UPSTREAM_RELEASES_URL}/download/`);
+  } catch {
+    return false;
+  }
+}
+
 export async function readHandoffPlan(init?: RequestInit): Promise<HandoffPlan | null> {
   const probe = await probeHandoff();
-  if (!probe?.supported || !probe.managed) return null;
-  const res = await safeFetch(`${HARBOR_RELEASES_URL}/latest/download/latest.json`, {
+  if (!probe?.supported) return null;
+  const res = await safeFetch(`${HARBOR_UPSTREAM_RELEASES_URL}/latest/download/latest.json`, {
     cache: "no-store",
     ...init,
   });
   if (!res.ok) return null;
   const manifest = (await res.json()) as Manifest;
   const entry = manifest.installer?.[probe.platformKey];
-  if (!entry?.url) return null;
+  if (!entry?.url || !isHarborDownload(entry.url)) return null;
   const payloadVersion = Number(entry.payloadVersion ?? 0);
   const { getVersion } = await import("@tauri-apps/api/app");
   const running = await getVersion().catch(() => "");
@@ -70,6 +78,7 @@ export async function readHandoffPlan(init?: RequestInit): Promise<HandoffPlan |
   const floor = Math.max(probe.payloadVersion, runningPayload);
   if (!Number.isFinite(payloadVersion) || payloadVersion <= floor) return null;
   const signature = typeof entry.signature === "string" ? entry.signature.trim() : "";
+  if (!signature) return null;
   return {
     version: manifest.version ?? "",
     notes: manifest.notes ?? null,
@@ -77,7 +86,8 @@ export async function readHandoffPlan(init?: RequestInit): Promise<HandoffPlan |
     signature,
     size: typeof entry.size === "number" && entry.size > 0 ? entry.size : null,
     payloadVersion,
-    verifiable: signature.length > 0,
+    verifiable: true,
+    recoveryProtocol: 1,
   };
 }
 
