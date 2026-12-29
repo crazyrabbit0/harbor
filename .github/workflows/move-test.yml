@@ -1,0 +1,202 @@
+name: Move test
+
+on:
+  push:
+    branches: [feat/move-to-harbor]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: move-test
+  cancel-in-progress: false
+
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+  HARBOR_CAPSTAN_OPTIONAL: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.read.outputs.run }}
+    steps:
+      - uses: actions/checkout@v6
+      # The file names an earlier run whose packages are used again; without it they are built.
+      - id: read
+        shell: bash
+        run: echo "run=$(cat .github/move-test-run 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.platform.name }}
+    needs: plan
+    if: needs.plan.outputs.run == ''
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - name: Windows
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+          - name: macOS
+            runner: macos-15
+            target: aarch64-apple-darwin
+          - name: Linux
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Linux deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo sed -i -E 's#azure\.(archive|ports)\.ubuntu\.com#\1.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev libudev-dev libmpv-dev libgtk-3-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav patchelf xdg-utils
+
+      - name: Install Mac deps
+        if: runner.os == 'macOS'
+        timeout-minutes: 30
+        run: |
+          brew install mpv ffmpeg pkg-config
+          echo "PKG_CONFIG_PATH=$(brew --prefix mpv)/lib/pkgconfig:$(brew --prefix ffmpeg)/lib/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            harbor-core
+            src-tauri
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.401"
+
+      - name: Build Pokémon engine
+        run: node tools/pokemon-engine/build.mjs --fetch-source "${{ runner.temp }}/harbor-pokemon-source" --output src-tauri/resources/pokemon-engine --artifacts "${{ runner.temp }}/harbor-pokemon-build"
+      - name: Drop the optional .NET tracing provider
+        if: runner.os == 'Linux'
+        run: rm -f src-tauri/resources/pokemon-engine/libcoreclrtraceptprovider.so
+
+      - run: pnpm install --frozen-lockfile
+      - name: Fetch the Windows players
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm run setup:libmpv
+          pnpm run setup:vcruntime
+          pnpm run setup:mpv
+      - run: pnpm run setup:binaries
+
+      - name: Give the build the version of the last release
+        run: node scripts/bump-version.mjs 0.9.252
+
+      # WebView2 has a debugging port; WebKit has none, so these two builds ask the test script what to run.
+      - name: Add the test hook
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp scripts/move-test-hook.js src/move-test-hook.js
+          { echo 'import "./move-test-hook.js";'; cat src/main.tsx; } > main.tmp
+          mv main.tmp src/main.tsx
+
+      - name: Build for Windows
+        if: runner.os == 'Windows'
+        run: pnpm tauri build --target ${{ matrix.platform.target }} --bundles nsis
+
+      - name: Build for macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HARBOR_MACOS_FRAMEWORKS_DIR="$RUNNER_TEMP/harbor-macos-frameworks"
+          config="$RUNNER_TEMP/tauri-macos-libmpv.json"
+          python3 scripts/macos-bundle-libmpv.py prepare --frameworks "$HARBOR_MACOS_FRAMEWORKS_DIR" --config "$config" --target ${{ matrix.platform.target }}
+          pnpm tauri build --target ${{ matrix.platform.target }} --bundles app --config "$config"
+          app="$(find src-tauri/target/${{ matrix.platform.target }}/release/bundle -type d -name Harbor.app -print -quit)"
+          tar -czf "$(dirname "$app")/Harbor.app.tar.gz" -C "$(dirname "$app")" Harbor.app
+
+      - name: Build for Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/src-tauri/resources/capstan/runtime/lib/server
+        run: |
+          set -euo pipefail
+          dir="$HOME/.cache/tauri"
+          mkdir -p "$dir"
+          curl -fsSL --retry 5 -o "$dir/linuxdeploy-x86_64.AppImage" https://github.com/tauri-apps/binary-releases/releases/download/linuxdeploy-07333c6/linuxdeploy-x86_64.AppImage
+          echo "36a2d7e274d12e1050d0e9ecfe11d339ed54720b2bec464c286d53f8b07f5c62  $dir/linuxdeploy-x86_64.AppImage" | sha256sum -c -
+          chmod +x "$dir/linuxdeploy-x86_64.AppImage"
+          pnpm tauri:build:linux-system --target ${{ matrix.platform.target }} --bundles appimage --verbose
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: move-${{ runner.os }}
+          path: |
+            src-tauri/target/${{ matrix.platform.target }}/release/bundle/**/*-setup.exe
+            src-tauri/target/${{ matrix.platform.target }}/release/bundle/**/*.app.tar.gz
+            src-tauri/target/${{ matrix.platform.target }}/release/bundle/**/*.AppImage
+          if-no-files-found: error
+          retention-days: 7
+
+  try:
+    name: ${{ matrix.case.mode }} on ${{ matrix.case.os }}
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ${{ matrix.case.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - { mode: move, os: Windows, runner: windows-latest }
+          - { mode: rollback, os: Windows, runner: windows-latest }
+          - { mode: move, os: macOS, runner: macos-15 }
+          - { mode: move, os: Linux, runner: ubuntu-24.04 }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: move-${{ matrix.case.os }}
+          path: packages
+          run-id: ${{ needs.plan.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Install what an AppImage needs
+        if: runner.os == 'Linux'
+        run: |
+          sudo sed -i -E 's#azure\.(archive|ports)\.ubuntu\.com#\1.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update
+          sudo apt-get install -y xvfb dbus-x11 imagemagick libfuse2t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 libmpv2 libjack-jackd2-0 libpipewire-0.3-0t64
+
+      - name: Move
+        if: runner.os != 'Linux'
+        run: node scripts/move-test.mjs ${{ matrix.case.mode }} packages
+      - name: Move under a virtual screen
+        if: runner.os == 'Linux'
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- node scripts/move-test.mjs ${{ matrix.case.mode }} packages
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: result-${{ matrix.case.mode }}-${{ matrix.case.os }}
+          path: move-test-out
+          if-no-files-found: ignore
