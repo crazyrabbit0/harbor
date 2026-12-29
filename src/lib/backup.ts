@@ -112,7 +112,7 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
   {
     key: "sessions",
     label: "Service sign-ins",
-    description: "Your saved Trakt, Simkl, MAL, AniList, and Letterboxd logins.",
+    description: "Your saved Trakt, Simkl, MAL, AniList, Letterboxd and manga server logins.",
     warning: true,
     patterns: [
       "harbor.trakt.session.v1",
@@ -120,6 +120,9 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
       "harbor.mal.session.v1",
       "harbor.anilist.session.v1",
       "harbor.letterboxd.session.v1",
+      "harbor.manga.suwayomi.servers.v1",
+      // The name of an older server is its address, which can have a login in it.
+      "harbor.manga.suwayomi.active.v1",
     ],
   },
   {
@@ -293,6 +296,49 @@ function isPortable(key: string): boolean {
   return true;
 }
 
+/** A whole address with a login in it. */
+function isLoginUrl(text: string): boolean {
+  // With a login in front it is an address whatever follows, otherwise a space makes it a text.
+  const address = /^[a-z][a-z0-9+.-]*:\/\/(?:[^/?#:]*:[^/?#]*@.+|\S+)$/i;
+  return address.test(text) && (urlHasSecrets(text) || text.includes(URL_SECRET_PLACEHOLDER));
+}
+
+function withoutLoginUrls(value: unknown): unknown {
+  if (typeof value === "string") return isLoginUrl(value) ? "" : value;
+  if (Array.isArray(value)) return value.map(withoutLoginUrls);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => !isLoginUrl(key))
+      .map(([key, inner]) => [key, withoutLoginUrls(inner)]),
+  );
+}
+
+/** Changes a stored list or set; what cannot be read goes, as nobody knows what is in it. */
+function rewrite(data: Record<string, string>, key: string, change: (value: unknown) => unknown) {
+  if (data[key] == null) return;
+  try {
+    data[key] = JSON.stringify(change(JSON.parse(data[key])));
+  } catch {
+    delete data[key];
+  }
+}
+
+/** Takes the logins of manga servers out of a file without the sign-ins. */
+function leaveMangaLoginsOut(data: Record<string, string>): void {
+  rewrite(data, "harbor.manga.sources.v1", (sources) =>
+    (sources as object[]).filter(
+      (source) => !Object.values(source).some((v) => typeof v === "string" && isLoginUrl(v)),
+    ),
+  );
+  for (const [key, text] of Object.entries(data)) {
+    if (sectionOf(key) !== "manga") continue;
+    const address = /[a-z]+:\/\/.*/i.exec(key)?.[0] ?? "";
+    if (isLoginUrl(text) || isLoginUrl(address)) delete data[key];
+    else if (text.includes("://") && /^\s*[[{]/.test(text)) rewrite(data, key, withoutLoginUrls);
+  }
+}
+
 export async function buildBackup(selected?: BackupSectionKey[]): Promise<Backup> {
   const sectionSet = selected && selected.length > 0 ? new Set<BackupSectionKey>(selected) : null;
   const data: Record<string, string> = {};
@@ -337,6 +383,7 @@ export async function buildBackup(selected?: BackupSectionKey[]): Promise<Backup
       }
     }
   }
+  if (sectionSet && !sectionSet.has("sessions")) leaveMangaLoginsOut(data);
   const includeBg = !sectionSet || sectionSet.has("theme");
   const bgImages: Record<string, string> = {};
   if (includeBg) {
