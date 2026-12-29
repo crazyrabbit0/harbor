@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { cachedAddonMeta, cachedCatalogRow, type CatalogLoad } from "@/lib/addon-catalog-cache";
 import { fitsIdPrefixes } from "@/lib/addon-id-prefixes";
 import { runLanes } from "@/lib/run-lanes";
@@ -105,7 +106,7 @@ function collapseEpisodeMetas(metas: Meta[]): Meta[] {
 }
 export function addonAccepts(addon: Addon, resource: string, type: string, id: string): boolean {
   const m = addon.manifest;
-  const resources = m.resources ?? [];
+  const resources = addonResources(m);
   const specific = resources.filter(
     (r): r is { name: string; types?: string[]; idPrefixes?: string[] } =>
       typeof r === "object" && r.name === resource,

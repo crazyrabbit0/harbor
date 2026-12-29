@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import "./_localstorage-stub.ts";
 import { pinnedPluginBase, pinnedPluginUrl } from "../src/lib/streams/addons.ts";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import * as addonDetect from "../src/lib/streams/addon-detect.ts";
 import * as addonPriority from "../src/lib/streams/addon-priority.ts";
 import * as pluginModule from "../src/lib/streams/plugins/addon.ts";
@@ -261,6 +262,7 @@ test("the picker reads the installed set even while the switch keeps plugins out
           withDebridKeys: (l: unknown[]) => [...l],
         },
         "@/lib/streams/addon-detect": addonDetect,
+        "@/lib/addon-resources": addonResources,
         "@/lib/streams/addon-priority": addonPriority,
         "@/lib/addons-store/reorder": {
           applyOrderToItems: (l: unknown[]) => l,

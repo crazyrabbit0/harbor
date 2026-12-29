@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import "./_localstorage-stub.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import * as addonDetect from "../src/lib/streams/addon-detect.ts";
 import * as addonPriority from "../src/lib/streams/addon-priority.ts";
 import { providesOwnRows } from "../src/lib/streams/plugins/runnable.ts";
@@ -298,6 +299,7 @@ const addonSources = {
     withDebridKeys: (list: unknown[]) => [...list],
   },
   "@/lib/streams/addon-detect": addonDetect,
+  "@/lib/addon-resources": addonResources,
   "@/lib/streams/addon-priority": addonPriority,
   "@/lib/addons-store/reorder": {
     applyOrderToItems: (l: unknown[]) => l,

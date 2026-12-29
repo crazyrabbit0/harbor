@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
 import "./_localstorage-stub.ts";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import type { Meta } from "../src/lib/cinemeta.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
 import { flushPromises } from "./helpers/hook-harness.ts";
@@ -26,6 +27,7 @@ const quiet = new Proxy(
 /** Runs one view or hook from source; every import that is not listed is quiet. */
 function view(file: string, known: Record<string, unknown>, settings = {}) {
   const mocks: Record<string, unknown> = {
+    "@/lib/addon-resources": addonResources,
     "@/lib/auth": { useAuth: () => ({ authKey: "k" }) },
     "@/lib/debrid/registry": { useDebridClients: () => [] },
     "@/lib/i18n": { useT: () => (key: string) => key },

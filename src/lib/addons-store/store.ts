@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { useEffect, useState } from "react";
 import { idPrefixList } from "@/lib/addon-id-prefixes";
 import type { Addon } from "@/lib/addons";
@@ -316,7 +317,7 @@ function manifestText(r: ResolvedAddon): string {
 }
 
 function hasResource(r: ResolvedAddon, name: string): boolean {
-  const rs = r.manifest?.resources ?? [];
+  const rs = addonResources(r.manifest);
   return rs.some((x) => (typeof x === "string" ? x === name : x.name === name));
 }
 

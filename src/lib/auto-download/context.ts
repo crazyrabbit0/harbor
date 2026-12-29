@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { activeSettingsSource } from "@/lib/profile-roster";
 import { fetchInstalledAddons, fetchManifestAt, filterEnabled } from "@/lib/addon-store";
 import { userAddons, withDebridKeys, type Addon } from "@/lib/addons";
@@ -33,7 +34,7 @@ export function readSettings(): Settings {
 }
 
 function hasResources(a: Addon): boolean {
-  return (a.manifest.resources ?? []).length > 0;
+  return addonResources(a.manifest).length > 0;
 }
 
 async function gatherStreamAddons(authKey: string | null, settings: Settings): Promise<Addon[]> {

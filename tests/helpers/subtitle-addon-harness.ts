@@ -7,6 +7,7 @@ import * as providerUrl from "../../src/lib/subtitles/provider-url.ts";
 import * as searchCache from "../../src/lib/subtitles/search-cache.ts";
 import * as streamHints from "../../src/lib/subtitles/stream-hints.ts";
 import * as menuUtils from "../../src/components/player/subtitle-menu/utils.ts";
+import * as addonResources from "../../src/lib/addon-resources.ts";
 import { addonAccepts } from "../../src/lib/addons.ts";
 import { hookHarness, loadModule } from "./hook-harness.ts";
 
@@ -32,6 +33,7 @@ export const subtitles = (list: unknown[]) =>
 /** Loads providers/addons.ts with the real manifest matching and a scripted safeFetch. */
 export function loadAddonProvider(fetch: FakeFetch) {
   return loadModule("src/lib/subtitles/providers/addons.ts", {
+    "@/lib/addon-resources": addonResources,
     "@/lib/addons": { addonAccepts },
     "@/lib/safe-fetch": { safeFetch: fetch },
     "@/lib/debug": { dlog: noop },
@@ -70,6 +72,7 @@ export function loadAddonSource(
   fetchManifestAt: (url: string) => Promise<unknown>,
 ) {
   return loadModule("src/lib/subtitles/addon-source.ts", {
+    "@/lib/addon-resources": addonResources,
     "@/lib/addons": { userAddons: async () => [] },
     "@/lib/addon-store": { fetchManifestAt, loadInstalled: () => installed },
     "@/lib/debug": { dlog: noop },

@@ -3,6 +3,7 @@ import "./_localstorage-stub.ts";
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import { DEFAULT } from "../src/lib/settings/defaults.ts";
 import * as exhausted from "../src/views/play-picker/exhausted-words.ts";
 import { hookHarness } from "./helpers/hook-harness.ts";
@@ -71,6 +72,7 @@ async function opens(first: string | null, plugins: object[] = []) {
     "src/views/play-picker/use-addons.ts",
     "run",
     {
+      "@/lib/addon-resources": addonResources,
       "@/lib/addons": addonsModule,
       "@/lib/addon-store": addonStore,
       "@/lib/addons-store/reorder": reorder,

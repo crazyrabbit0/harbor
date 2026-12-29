@@ -1,18 +1,16 @@
+import { addonResources } from "@/lib/addon-resources";
 import type { ResolvedAddon } from "@/lib/addons-store/store";
 import { t } from "@/lib/i18n";
 
-export function resourceLabels(
-  rs: NonNullable<ResolvedAddon["manifest"]>["resources"] | undefined,
-): string[] {
-  if (!rs) return [];
-  return rs.map((r) => (typeof r === "string" ? r : r.name));
+export function resourceLabels(manifest: ResolvedAddon["manifest"]): string[] {
+  return addonResources(manifest).map((r) => (typeof r === "string" ? r : r.name));
 }
 
 export function subtitleFromManifest(r: ResolvedAddon): string {
   const m = r.manifest;
   if (!m) return t("Loading…");
   if (m.description) return m.description.split(/[.\n]/)[0]?.slice(0, 90) ?? "";
-  const labels = resourceLabels(m.resources);
+  const labels = resourceLabels(m);
   return labels.join(" · ");
 }
 

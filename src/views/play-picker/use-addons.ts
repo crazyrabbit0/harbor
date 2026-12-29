@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { useEffect, useState } from "react";
 import {
   fetchInstalledAddons,
@@ -28,7 +29,7 @@ type Settings = ReturnType<typeof useSettings>["settings"];
 const loadPluginAutoCheck = () => import("@/lib/plugins/auto-check");
 
 function hasAnyResources(a: Addon): boolean {
-  return (a.manifest.resources ?? []).length > 0;
+  return addonResources(a.manifest).length > 0;
 }
 
 /** Addons that are never asked for streams, whatever they offer. */

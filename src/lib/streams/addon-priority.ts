@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import type { Addon } from "@/lib/addons";
 import { hostOf } from "@/lib/addons-store/reorder";
 import type { StreamPriorityEntry } from "@/lib/settings/types";
@@ -10,7 +11,7 @@ export function addonKey(a: Pick<Addon, "manifest" | "transportUrl">): string {
 }
 
 export function declaresStream(a: Pick<Addon, "manifest">): boolean {
-  return (a.manifest?.resources ?? []).some((r) =>
+  return addonResources(a.manifest).some((r) =>
     typeof r === "string" ? r === "stream" : r.name === "stream",
   );
 }

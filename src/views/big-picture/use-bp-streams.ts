@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { resolveAddonLogo } from "@/components/addon-logo";
 import type { Addon } from "@/lib/addons";
@@ -299,7 +300,7 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
     return addons.filter((a) => {
       const id = a.manifest?.id;
       if (!id) return false;
-      const hasStream = (a.manifest?.resources ?? []).some((r) =>
+      const hasStream = addonResources(a.manifest).some((r) =>
         typeof r === "string" ? r === "stream" : r.name === "stream",
       );
       return hasStream && !returned.has(id);

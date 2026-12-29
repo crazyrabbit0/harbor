@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { idPrefixList } from "@/lib/addon-id-prefixes";
 import { addonBasesForOrigin, type Addon } from "@/lib/addons";
 import { lruGet, lruSet } from "@/lib/cache";
@@ -46,10 +47,10 @@ function streamsOwnId(addon: Addon, meta: Meta): boolean {
   if (isStatusOnlyAddon(addon) || isStremioLocalAddon(addon) || isRetiredTorboxAddon(addon)) {
     return false;
   }
-  const { resources, idPrefixes, types } = addon.manifest;
+  const { idPrefixes, types } = addon.manifest;
   // The addon that listed the title is asked with the title's own id whatever its prefixes say.
   const listedIt = listed(addon, meta);
-  return (resources ?? []).some((resource) => {
+  return addonResources(addon.manifest).some((resource) => {
     const entry = typeof resource === "string" ? { name: resource, types } : resource;
     if (entry.name !== "stream") return false;
     if (listedIt && !entry.types?.length) return true;

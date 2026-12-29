@@ -30,7 +30,7 @@ TS parse/trust/score/rank, plus the stream-plugin subsystem. The Rust half and t
 - Accents, punctuation, "&" and a year in brackets make no difference to a looked-up name. Of several titles that fit, only one that has every accent and sign of the given name counts, as catalogs leave those out but add none; if that leaves more than one, there is no id.
 - Streams that only the stand-in IMDb id brought carry `imdbByTitle` and are the only ones of such a title that `pipeline.ts` puts through the title checks.
 - An IMDb id found by name has `verified: false`. It may search for streams and subtitles but is never written to a tracker or home server nor used for local files, home-server copies, the original language, subtitle timing, watched ticks, age ratings or to look up reported ads, so a new `PlayerSrc` carries `imdbIdVerified` next to `imdbId`. Only `false` marks a guess: sources saved without the mark count as verified.
-- Read a manifest's `idPrefixes` through `lib/addon-id-prefixes.ts`: some addons write a single prefix as text instead of a list.
+- Read a manifest's `idPrefixes` through `lib/addon-id-prefixes.ts`: some addons write a single prefix as text instead of a list. Read its `resources` through `addonResources` (`lib/addon-resources.ts`): some addons put `null` in the list, which crashes a reader that expects a name.
 - The addon that listed a series is asked with the episode's id (`catalogEpisodeStreamId`), a plugin with the bare id of its page.
 - Title matching is token-exact: "Dune" must not resolve as "Dune Part Two" (`plugins/extension/detail.ts`).
 - Plugin request headers must not carry CR, LF, NUL or DEL (`plugins/adapter.ts`).

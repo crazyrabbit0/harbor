@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { addonLogoSrc, resolveAddonLogo } from "@/components/addon-logo";
@@ -276,7 +277,7 @@ function PendingAddonsPill({
     return addons.filter((a) => {
       const id = a.manifest?.id;
       if (!id) return false;
-      const hasStream = (a.manifest?.resources ?? []).some((r) =>
+      const hasStream = addonResources(a.manifest).some((r) =>
         typeof r === "string" ? r === "stream" : r.name === "stream",
       );
       if (!hasStream) return false;

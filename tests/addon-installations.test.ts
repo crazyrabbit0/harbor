@@ -4,6 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 import { isAdultText } from "../src/lib/addons-store/adult-filter.ts";
 import * as addonIdPrefixes from "../src/lib/addon-id-prefixes.ts";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import type { Addon } from "../src/lib/addons.ts";
 
 function addon(transportUrl: string, id = "test.streams", adult = false): Addon {
@@ -46,6 +47,7 @@ async function catalog(local: Addon[], account: Addon[], adultsAllowed = false) 
     "@/lib/addon-store": { fetchInstalledAddons: async () => local },
     "@/lib/providers/stremio-addons": { listAddons: async () => ({ addons: [] }) },
     "@/lib/addon-id-prefixes": addonIdPrefixes,
+    "@/lib/addon-resources": addonResources,
     "./adult-filter": { isAdultText },
     "./community": { fetchCommunityAddons: async () => [], fetchManifest: async () => null },
     "./curated": { CURATED_ADDONS: [] },

@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { safeFetch as fetch, safeFetchLocal } from "@/lib/safe-fetch";
 import { fitsIdPrefixes } from "@/lib/addon-id-prefixes";
 import type { Addon } from "@/lib/addons";
@@ -393,7 +394,7 @@ function pickIdByDeclaredTypes(
 
 function streamTypesAcceptingId(addon: Addon, id: string): string[] {
   const m = addon.manifest;
-  const resources = m.resources ?? [];
+  const resources = addonResources(m);
   const streamResources = resources.filter(
     (r): r is { name: string; types?: string[]; idPrefixes?: string[] } =>
       typeof r === "object" && r.name === "stream",
@@ -413,7 +414,7 @@ function streamTypesAcceptingId(addon: Addon, id: string): string[] {
 
 function addonAcceptsId(addon: Addon, type: string, id: string): boolean {
   const m = addon.manifest;
-  const resources = m.resources ?? [];
+  const resources = addonResources(m);
   const streamResources = resources.filter(
     (r): r is { name: string; types?: string[]; idPrefixes?: string[] } =>
       typeof r === "object" && r.name === "stream",

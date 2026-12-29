@@ -159,9 +159,7 @@ export function AddonDetail({
   };
 
   const humanize = (v: string) => (v ? v.charAt(0).toUpperCase() + v.slice(1) : v);
-  const resources = resourceLabels(m?.resources ?? [])
-    .map(humanize)
-    .join(", ");
+  const resources = resourceLabels(m).map(humanize).join(", ");
   const types = (m?.types ?? []).map(humanize).join(", ");
   const idPrefixes = idPrefixList(m?.idPrefixes);
   const prefixValue =

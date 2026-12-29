@@ -1,3 +1,4 @@
+import { addonResources } from "@/lib/addon-resources";
 import { addonAccepts, type Addon } from "@/lib/addons";
 import { safeFetch } from "@/lib/safe-fetch";
 import { dlog } from "@/lib/debug";
@@ -57,7 +58,7 @@ function idPriority(id: string): number {
 }
 
 function declaresSubtitles(addon: Addon): boolean {
-  const resources = addon.manifest?.resources ?? [];
+  const resources = addonResources(addon.manifest);
   return resources.some((r) =>
     typeof r === "string" ? r === "subtitles" : r.name === "subtitles",
   );

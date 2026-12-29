@@ -1,10 +1,11 @@
+import { addonResources } from "@/lib/addon-resources";
 import { userAddons, type Addon } from "@/lib/addons";
 import { fetchManifestAt, loadInstalled, type InstalledAddon } from "@/lib/addon-store";
 import { dlog } from "@/lib/debug";
 import { SUBTITLE_PROVIDER_TIMEOUT_MS, withSubtitleTimeout } from "./autoload";
 
 function hasSubtitleResource(a: Addon): boolean {
-  const resources = a.manifest?.resources ?? [];
+  const resources = addonResources(a.manifest);
   const hasSubtitles = resources.some((r) =>
     typeof r === "string" ? r === "subtitles" : r.name === "subtitles",
   );

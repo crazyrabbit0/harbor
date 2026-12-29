@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import "./_localstorage-stub.ts";
 import * as addonIdPrefixes from "../src/lib/addon-id-prefixes.ts";
+import * as addonResources from "../src/lib/addon-resources.ts";
 import * as addonsModule from "../src/lib/addons.ts";
 import type { Addon } from "../src/lib/addons.ts";
 import * as cache from "../src/lib/cache.ts";
@@ -263,6 +264,7 @@ function titleSearch(reply: (url: string) => Promise<unknown>) {
     "src/lib/streams/title-imdb-lookup.ts",
     {
       "@/lib/addon-id-prefixes": addonIdPrefixes,
+      "@/lib/addon-resources": addonResources,
       "@/lib/addons": addonsModule,
       "@/lib/cache": cache,
       "@/lib/cinemeta": cinemeta,
